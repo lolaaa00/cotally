@@ -1,0 +1,63 @@
+// COTALLY API + indexer Worker. Free-plan compatible: one cron every 2 minutes, bounded subrequests.
+// D1 database IDs are filled in after `wrangler d1 create` (see DEPLOYMENT.md); never commit API tokens.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cotally-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "env": {
+    "local": {
+      "name": "cotally-api-local",
+      "vars": {
+        "ENVIRONMENT": "local",
+        "QIE_CHAIN_ID": "31337",
+        "QIE_RPC_URL": "http://127.0.0.1:8545",
+        "COTALLY_CONTRACT_ADDRESS": "",
+        "COTALLY_DEPLOYMENT_BLOCK": "0",
+        "ALLOWED_FRONTEND_ORIGIN": "http://localhost:3000,http://127.0.0.1:3000",
+        "INDEXER_BLOCK_BATCH_SIZE": "2000",
+        "INDEXER_CONFIRMATIONS": "0",
+        "INDEXER_MAX_RECEIPTS": "20",
+        "INDEXER_STALE_SECONDS": "600"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "cotally-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../database/migrations" }],
+      "triggers": { "crons": ["*/2 * * * *"] }
+    },
+    "testnet": {
+      "name": "cotally-api-testnet",
+      "vars": {
+        "ENVIRONMENT": "testnet",
+        "QIE_CHAIN_ID": "1983",
+        "QIE_RPC_URL": "https://rpc1testnet.qie.digital/",
+        "COTALLY_CONTRACT_ADDRESS": "",
+        "COTALLY_DEPLOYMENT_BLOCK": "0",
+        "ALLOWED_FRONTEND_ORIGIN": "https://cotally.pages.dev,http://localhost:3000",
+        "INDEXER_BLOCK_BATCH_SIZE": "2000",
+        "INDEXER_CONFIRMATIONS": "2",
+        "INDEXER_MAX_RECEIPTS": "20",
+        "INDEXER_STALE_SECONDS": "600"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "cotally-testnet", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../database/migrations" }],
+      "triggers": { "crons": ["*/2 * * * *"] }
+    },
+    "production": {
+      "name": "cotally-api-mainnet",
+      "vars": {
+        "ENVIRONMENT": "production",
+        "QIE_CHAIN_ID": "1990",
+        "QIE_RPC_URL": "https://rpc1mainnet.qie.digital/",
+        "COTALLY_CONTRACT_ADDRESS": "",
+        "COTALLY_DEPLOYMENT_BLOCK": "0",
+        "ALLOWED_FRONTEND_ORIGIN": "https://cotally.pages.dev",
+        "INDEXER_BLOCK_BATCH_SIZE": "2000",
+        "INDEXER_CONFIRMATIONS": "2",
+        "INDEXER_MAX_RECEIPTS": "20",
+        "INDEXER_STALE_SECONDS": "600"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "cotally-mainnet", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../database/migrations" }],
+      "triggers": { "crons": ["*/2 * * * *"] }
+    }
+  }
+}
