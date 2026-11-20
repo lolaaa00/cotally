@@ -1,0 +1,121 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:contracts
+      - name: Unit tests (shared, chain, api, web)
+        run: npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web
+      - run: npm run test:integration
+
+  contracts-security:
+    name: contracts + security (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run build --workspace=packages/contracts
+      - name: Install Slither
+        run: |
+          pip install slither-analyzer==0.11.3 solc-select
+          solc-select install 0.8.28
+          solc-select use 0.8.28
+      - run: npm run test:security
+      - name: Extended differential fuzz
+        run: npm run test --workspace=packages/contracts
+        env:
+          FUZZ_RUNS: "40"
+          FUZZ_STEPS: "120"
+      - name: Coverage
+        run: npm run test:coverage
+        continue-on-error: false
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-and-coverage
+          path: |
+            evidence/local/security.json
+            packages/contracts/coverage
+          retention-days: 14
+
+  e2e:
+    name: e2e (ubuntu, local chain)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=packages/contracts && npm run build --workspace=packages/shared && npm run build --workspace=packages/chain
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-report
+          path: tests/e2e/.artifacts
+          retention-days: 14
+
+  release-preflight:
+    name: release preflight (no secrets)
+    runs-on: ubuntu-latest
+    needs: [quality]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=packages/contracts && npm run build --workspace=packages/shared && npm run build --workspace=packages/chain
+      - name: Read-only Mainnet preflight (never broadcasts)
+        run: npm run prepare:mainnet
+      - run: npm run preflight && npm run release:report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-status
+          path: |
+            evidence/release-status.json
+            evidence/RELEASE_REPORT.md
+            evidence/mainnet/readiness.json
+          retention-days: 30
+# Mainnet deployment is intentionally NOT automated. There is no workflow that holds a Mainnet key.

@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "operation": "deploy:testnet",
+  "reason": "No authorised Testnet deployer key configured",
+  "missing": [
+    "QIE_TESTNET_DEPLOYER_PRIVATE_KEY (in .env, local only)",
+    "Testnet QIE from https://www.qie.digital/faucet"
+  ],
+  "resumeCommand": "npm run deploy:testnet",
+  "recordedAt": "2026-11-20T14:29:46.176Z",
+  "note": "No Testnet operation has been performed. Fields are populated only by real, receipt-verified runs."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "operation": "smoke:testnet",
+  "missing": [
+    "QIE_TESTNET_DEPLOYER_PRIVATE_KEY",
+    "a receipt-verified Testnet deployment (npm run deploy:testnet)"
+  ],
+  "resumeCommand": "npm run deploy:testnet && npm run smoke:testnet",
+  "recordedAt": "2026-11-20T14:29:46.620Z"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "missing": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID"
+  ],
+  "resumeCommand": "npm run deploy:pages",
+  "recordedAt": "2026-11-20T14:29:34.763Z"
+}

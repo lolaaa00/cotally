@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-11-20T14:29:33.551Z",
+  "platform": "darwin-x64",
+  "checks": [
+    {
+      "id": "node",
+      "status": "PASS",
+      "detail": "Node 22.23.1",
+      "fix": "Install Node.js >= 22.13.0 (e.g. nvm install 22)"
+    },
+    {
+      "id": "npm",
+      "status": "PASS",
+      "detail": "npm 10.9.8 (dependency changes: use npx npm@11 install — npm 10.9 has a peer-resolution crash on this tree; npm ci works on 10)"
+    },
+    {
+      "id": "git",
+      "status": "PASS",
+      "detail": "git version 2.50.1 (Apple Git-155)"
+    },
+    {
+      "id": "lockfile",
+      "status": "PASS",
+      "detail": "package-lock.json present (use npm ci)"
+    },
+    {
+      "id": "contract-artifacts",
+      "status": "PASS",
+      "detail": "compiled artifacts",
+      "fix": "npm run build --workspace=packages/contracts"
+    },
+    {
+      "id": "package-builds",
+      "status": "PASS",
+      "detail": "shared/chain dist",
+      "fix": "npm run build"
+    },
+    {
+      "id": "env-file",
+      "status": "INFO",
+      "detail": ".env (local only, never committed)",
+      "fix": "npm run setup:env"
+    },
+    {
+      "id": "testnet-signer",
+      "status": "BLOCKED",
+      "detail": "QIE_TESTNET_DEPLOYER_PRIVATE_KEY absent",
+      "fix": "Create a dedicated Testnet-only wallet, put its key in .env, fund it at https://www.qie.digital/faucet"
+    },
+    {
+      "id": "cloudflare",
+      "status": "BLOCKED",
+      "detail": "CLOUDFLARE_API_TOKEN absent, CLOUDFLARE_ACCOUNT_ID absent",
+      "fix": "Create a scoped API token (Workers, D1, Pages edit) in the Cloudflare dashboard"
+    },
+    {
+      "id": "testnet-rpc",
+      "status": "FAIL",
+      "detail": "https://rpc1testnet.qie.digital/ → The operation was aborted due to timeout",
+      "fix": "Check connectivity or set an alternative official QIE RPC URL"
+    },
+    {
+      "id": "mainnet-rpc",
+      "status": "PASS",
+      "detail": "https://rpc1mainnet.qie.digital/ → chain 1990",
+      "fix": "Check connectivity or set an alternative official QIE RPC URL"
+    },
+    {
+      "id": "slither",
+      "status": "INFO",
+      "detail": "not installed locally (runs in Ubuntu CI)",
+      "fix": "pip install slither-analyzer solc-select && solc-select install 0.8.28"
+    },
+    {
+      "id": "playwright",
+      "status": "PASS",
+      "detail": "Version 1.65.1",
+      "fix": "npx playwright install chromium"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Local secrets for `wrangler dev` (copy to .dev.vars; gitignored). Non-secret vars live in wrangler.jsonc.
+RATE_LIMIT_SALT=change-me-local-only

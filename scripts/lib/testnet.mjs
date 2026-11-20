@@ -32,6 +32,10 @@ export async function writeBlocked(op, reason, missing, resume) {
   for (const f of ["deployments", "transactions", "balance-reconciliation", "verification"]) {
     await writeJson(`evidence/testnet/${f}.json`, { ...blocked, note: "No Testnet operation has been performed. Fields are populated only by real, receipt-verified runs." });
   }
+  await (await import("node:fs/promises")).writeFile(
+    new URL("../../evidence/testnet/summary.md", import.meta.url),
+    `# QIE Testnet evidence\n\n- Status: **BLOCKED** (recorded ${blocked.recordedAt})\n- Operation: ${op}\n- Reason: ${reason}\n- Missing: ${missing.join("; ")}\n- Resume: \`${resume}\`\n\nNo Testnet deployment, transaction hash or explorer link exists yet. This file is regenerated from real receipts by \`npm run smoke:testnet\`.\n`,
+  );
   log(`BLOCKED: ${reason}\n  missing: ${missing.join(", ")}\n  resume: ${resume}`);
 }
 
