@@ -1,0 +1,260 @@
+import { test, expect, type Page } from "@playwright/test";
+import { installWallet, connect, rejectNext } from "./wallet";
+import { ACCOUNTS, chainTools, stack } from "./helpers";
+
+const USDC = 1_000_000n;
+let createdOrderId: string;
+
+async function openOrder(page: Page, id: string | bigint) {
+  await page.goto(`/order?id=31337:${id}`);
+  await expect(page.getByTestId("order-title")).toBeVisible();
+}
+
+test.describe.configure({ mode: "serial" });
+
+test("landing page renders, routes work directly, no fake stats", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Buy together. Unlock better prices.");
+  await expect(page.getByText("Payment rules, not delivery guarantees")).toBeVisible();
+  await expect(page.getByText(/No offers on Local development chain yet|Order #/).first()).toBeVisible();
+  for (const path of ["/explore", "/create", "/dashboard", "/help", "/terms", "/privacy", "/status", "/receipt?id=31337:999", "/order?id=bad"]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+  }
+  await expect(page.getByText("Invalid order link")).toBeVisible();
+  await page.screenshot({ path: "tests/e2e/.artifacts/landing.png", fullPage: true });
+});
+
+test("wallet unavailable: read-only browsing and clear guidance", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("connect-wallet").first().click();
+  await expect(page.getByText("No browser wallet detected")).toBeVisible();
+});
+
+test("rejected connection request is reported without state change", async ({ page }) => {
+  const s = stack();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.merchant.address });
+  await page.goto("/");
+  await rejectNext(page, "eth_requestAccounts");
+  await page.getByTestId("connect-wallet").first().click();
+  await page.getByTestId("connector-test.cotally.e2e").click();
+  await expect(page.getByText(/cancelled the request/i)).toBeVisible();
+  await expect(page.getByTestId("wallet-connected")).toHaveCount(0);
+});
+
+test("merchant creates an offer: validation, review, signed metadata, receipt-derived order ID", async ({ page }) => {
+  const s = stack();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.merchant.address });
+  await page.goto("/create");
+  await connect(page);
+  // Step 1
+  await page.getByTestId("next-step").click();
+  await expect(page.getByText("At least 3 characters").first()).toBeVisible();
+  await page.getByTestId("f-title").fill("Smart contract security workshop seat");
+  await page.getByTestId("f-description").fill("Two-hour live online workshop on reentrancy and token integration risks.");
+  await page.getByTestId("f-timeline").fill("Within 7 days of acceptance");
+  await page.getByTestId("f-fulfilment").fill("Calendar invite sent to the email you provide to the merchant.");
+  await page.getByTestId("f-terms").fill("Seats are non-transferable. Recording provided afterwards.");
+  await page.getByTestId("f-ack").check();
+  await page.getByTestId("next-step").click();
+  // Step 2: invalid tiers first
+  await page.getByTestId("f-tier-price-1").fill("95");
+  await expect(page.getByText(/Each tier price must be lower than the previous price/)).toBeVisible();
+  await page.getByTestId("next-step").click();
+  await expect(page.getByRole("heading", { name: "Pricing" })).toBeVisible(); // blocked
+  await page.getByTestId("f-tier-price-1").fill("80");
+  await expect(page.getByTestId("pricing-preview")).toContainText("800.00"); // 10 units x 80
+  await page.getByTestId("next-step").click();
+  // Step 3 timing defaults are valid
+  await page.getByTestId("next-step").click();
+  // Step 4 payout
+  await page.getByRole("button", { name: "Use connected wallet" }).click();
+  await page.getByTestId("f-confirm-payout").check();
+  await page.getByTestId("next-step").click();
+  // Step 5 review
+  await expect(page.getByTestId("review-base")).toHaveText(/^100\.00\s*mQUSDC$/);
+  await expect(page.getByTestId("review-tiers")).toHaveText("5+ → 90.00 · 10+ → 80.00");
+  await expect(page.getByTestId("review-hash")).toHaveText(/^0x[0-9a-f]{64}$/);
+  await page.getByTestId("f-confirm-immutable").check();
+  await page.getByTestId("create-submit").click();
+  await expect(page.getByTestId("create-success")).toBeVisible({ timeout: 60_000 });
+  const url = await page.getByTestId("share-url").textContent();
+  createdOrderId = /31337:(\d+)/.exec(url!)![1]!;
+  expect(Number(createdOrderId)).toBeGreaterThan(0);
+  await expect(page.getByText("Description not stored")).toHaveCount(0);
+});
+
+test("buyer: wrong network, insufficient balance, exact approval, rejected join, successful join", async ({ page }) => {
+  const s = stack();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.buyerA.address, chainId: 1983 });
+  await openOrder(page, createdOrderId);
+  await expect(page.getByTestId("integrity-verified")).toBeVisible();
+  await expect(page.getByTestId("tier-table")).toContainText("90.00");
+  await connect(page);
+  await expect(page.getByText("Wrong network")).toBeVisible();
+  await page.getByTestId("switch-network").click();
+  await expect(page.getByText("Wrong network")).toHaveCount(0);
+  await page.getByTestId("qty-input").fill("0");
+  await expect(page.getByText("Enter a whole number of units")).toBeVisible();
+  await page.getByTestId("qty-input").fill("21");
+  await expect(page.getByText(/Only 20 units remain/)).toBeVisible();
+  await page.getByTestId("qty-input").fill("3");
+  await expect(page.getByTestId("deposit-amount")).toHaveText(/^300\.00\s*mQUSDC$/);
+  await page.getByTestId("risk-ack").check();
+  await page.getByTestId("approve-button").click();
+  await expect(page.getByText("Approval confirmed")).toBeVisible();
+  await expect(page.getByTestId("allowance")).toHaveText("300.00");
+  // user cancels the deposit in the wallet
+  await rejectNext(page, "eth_sendTransaction");
+  await page.getByTestId("join-button").click();
+  await expect(page.getByText("Request cancelled")).toBeVisible();
+  await expect(page.getByTestId("buyer-position")).toHaveCount(0);
+  await page.getByTestId("join-button").click();
+  await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
+  await expect(page.getByTestId("position-units")).toHaveText("3");
+  await expect(page.getByTestId("funded-units")).toHaveText("3 / 20");
+});
+
+test("unfunded wallet sees insufficient balance and cannot sign", async ({ page }) => {
+  const s = stack();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.unfunded.address });
+  await openOrder(page, createdOrderId);
+  await connect(page);
+  await page.getByTestId("risk-ack").check();
+  await expect(page.getByText("Insufficient token balance")).toBeVisible();
+  await expect(page.getByTestId("approve-button")).toBeDisabled();
+});
+
+test("second buyer joins; page refresh keeps live on-chain state", async ({ page }) => {
+  const s = stack();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.buyerB.address });
+  await openOrder(page, createdOrderId);
+  await connect(page);
+  await page.getByTestId("qty-input").fill("2");
+  await expect(page.getByTestId("potential-rebate")).toHaveText(/^20\.00\s*mQUSDC$/); // 5 units -> 90, rebate 10 x 2
+  await page.getByTestId("risk-ack").check();
+  await page.getByTestId("approve-button").click();
+  await expect(page.getByText("Approval confirmed")).toBeVisible();
+  await page.getByTestId("join-button").click();
+  await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId("funded-units")).toHaveText("5 / 20");
+  await expect(page.getByTestId("current-price")).toHaveText(/^90\.00\s*mQUSDC$/);
+});
+
+test("merchant accepts after funding closes and withdraws; buyers claim rebates; receipt reconciles", async ({ page, browser }) => {
+  const t = chainTools();
+  const o = await t.order(BigInt(createdOrderId));
+  await t.travelTo(o.fundingDeadline + 1n);
+  await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.merchant.address });
+  await openOrder(page, createdOrderId);
+  await connect(page);
+  await page.getByTestId("accept-order").click();
+  await expect(page.getByText("Order accepted on-chain")).toBeVisible();
+  await page.getByTestId("claim-proceeds").click();
+  await expect(page.getByText("Proceeds transferred to the payout address")).toBeVisible();
+
+  const ctx = await browser.newContext();
+  const buyer = await ctx.newPage();
+  await installWallet(buyer, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.buyerA.address });
+  await openOrder(buyer, createdOrderId);
+  await connect(buyer);
+  await expect(buyer.getByTestId("claimable-rebate")).toHaveText(/^30\.00\s*mQUSDC$/);
+  await buyer.getByTestId("claim-rebate").click();
+  await expect(buyer.getByText("Rebate transferred to your wallet")).toBeVisible();
+  await expect(buyer.getByText("Rebate claimed.")).toBeVisible();
+
+  await t.indexNow();
+  await buyer.goto(`/receipt?id=31337:${createdOrderId}`);
+  await expect(buyer.getByTestId("r-clearing")).toContainText("90.00");
+  await expect(buyer.getByTestId("r-merchant")).toContainText("450.00");
+  await expect(buyer.getByTestId("r-rebates")).toContainText("50.00");
+  await expect(buyer.getByTestId("r-conservation")).toContainText("✓");
+  await expect(buyer.getByText("Financially accepted ≠ delivered")).toBeVisible();
+  await expect(buyer.getByTestId("receipt-events").locator("li")).toHaveCount(6, { timeout: 30_000 }); // created, 2 joins, accepted, proceeds, rebate
+  await buyer.screenshot({ path: "tests/e2e/.artifacts/receipt.png", fullPage: true });
+  await ctx.close();
+});
+
+test("failed minimum: buyer claims a full refund; dashboard lists the position", async ({ page }) => {
+  const t = chainTools();
+  const id = await t.createOrder({ min: 10, max: 20, base: 25n * USDC, tiers: [{ thresholdUnits: 10, pricePerUnit: 20n * USDC }] });
+  await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.buyerA.address });
+  await openOrder(page, id);
+  await connect(page);
+  await page.getByTestId("qty-input").fill("2");
+  await page.getByTestId("risk-ack").check();
+  await page.getByTestId("approve-button").click();
+  await expect(page.getByText("Approval confirmed")).toBeVisible();
+  await page.getByTestId("join-button").click();
+  await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
+  const o = await t.order(id);
+  await t.travelTo(o.fundingDeadline + 1n);
+  await page.reload();
+  await expect(page.getByTestId("status-detail")).toContainText("full refund");
+  await expect(page.getByTestId("claimable-refund")).toHaveText(/^50\.00\s*mQUSDC$/);
+  await page.getByTestId("claim-refund").click();
+  await expect(page.getByText("Refund transferred to your wallet")).toBeVisible();
+  await expect(page.getByText("Full refund claimed.")).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(page.getByTestId(`buyer-row-${id}`)).toContainText("Refund claimed");
+});
+
+test("API outage: on-chain terms and claims still work, metadata clearly unavailable", async ({ page }) => {
+  const t = chainTools();
+  const id = await t.createOrder({ min: 1, max: 5, base: 10n * USDC, tiers: [{ thresholdUnits: 2, pricePerUnit: 8n * USDC }] });
+  await page.route(`${t.s.apiUrl}/**`, (r) => r.abort());
+  await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.buyerB.address });
+  await openOrder(page, id);
+  await expect(page.getByText("Description service unavailable")).toBeVisible();
+  await expect(page.getByTestId("tier-table")).toContainText("8.00");
+  await connect(page);
+  await page.getByTestId("qty-input").fill("1");
+  await page.getByTestId("risk-ack").check();
+  await page.getByTestId("approve-button").click();
+  await expect(page.getByText("Approval confirmed")).toBeVisible();
+  await page.getByTestId("join-button").click();
+  await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
+  await page.goto("/explore");
+  await expect(page.getByTestId("offer-source")).toContainText("directly from the QIE contract");
+});
+
+test("tampered metadata is flagged and financial terms still come from chain", async ({ page }) => {
+  const s = stack();
+  await page.route(`${s.apiUrl}/api/v1/metadata/**`, async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.data.canonicalJson = body.data.canonicalJson.replace("Smart contract", "Guaranteed refund");
+    await route.fulfill({ response: res, json: body });
+  });
+  await openOrder(page, createdOrderId);
+  await expect(page.getByText("Integrity warning: description does not match the on-chain hash")).toBeVisible();
+  await expect(page.getByTestId("tier-table")).toContainText("90.00");
+});
+
+test("mobile viewport: checkout usable without horizontal overflow", async ({ browser }) => {
+  const s = stack();
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.buyerB.address });
+  for (const path of ["/", "/create", `/order?id=31337:${createdOrderId}`, `/receipt?id=31337:${createdOrderId}`]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${path} horizontal overflow`).toBeLessThanOrEqual(1);
+  }
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
+  await page.screenshot({ path: "tests/e2e/.artifacts/mobile-receipt.png", fullPage: true });
+  await ctx.close();
+});
+
+test("keyboard: skip link and focusable controls", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByText("Skip to content")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  const focused = await page.evaluate(() => document.activeElement?.tagName);
+  expect(["A", "BUTTON", "SELECT"]).toContain(focused);
+});

@@ -81,19 +81,28 @@ export function useWalletOrders(chainId: number | undefined, wallet: Address | u
     queryKey: ["wallet-orders", chainId, wallet],
     enabled: Boolean(dep?.ordersAddress && wallet && client),
     queryFn: async () => {
+      const c = client as PublicClient;
+      const head = await c.getBlockNumber();
+      const asBuyer = new Set<bigint>();
+      const asMerchant = new Set<bigint>();
+      let start: bigint | null = null;
+      let source: "indexer+chain" | "chain" = "chain";
       try {
         const { data, meta } = await apiFetch<{ asBuyer: string[]; asMerchant: string[] }>(`/wallets/${wallet}/orders?chainId=${chainId}`);
         const freshness = meta?.indexer as IndexerFreshness | undefined;
-        if (freshness && !freshness.stale) return { source: "indexer" as const, complete: true, asBuyer: data.asBuyer.map(BigInt), asMerchant: data.asMerchant.map(BigInt) };
+        if (freshness && !freshness.stale && freshness.lastIndexedBlock != null) {
+          data.asBuyer.forEach((id) => asBuyer.add(BigInt(id)));
+          data.asMerchant.forEach((id) => asMerchant.add(BigInt(id)));
+          // The index lags by up to one cron interval: scan the gap directly so recent activity is never missing.
+          start = BigInt(freshness.lastIndexedBlock) + 1n;
+          source = "indexer+chain";
+        }
       } catch {
-        /* fall back */
+        /* fall back to chain only */
       }
-      const c = client as PublicClient;
-      const head = await c.getBlockNumber();
       const earliest = head > LOG_CHUNK * BigInt(MAX_CHUNKS) ? head - LOG_CHUNK * BigInt(MAX_CHUNKS) : 0n;
-      const start = dep!.deploymentBlock > earliest ? dep!.deploymentBlock : earliest;
-      const asBuyer = new Set<bigint>();
-      const asMerchant = new Set<bigint>();
+      const chainFrom = dep!.deploymentBlock > earliest ? dep!.deploymentBlock : earliest;
+      if (start === null || start < chainFrom) start = chainFrom;
       for (let lo = start; lo <= head; lo += LOG_CHUNK + 1n) {
         const hi = lo + LOG_CHUNK > head ? head : lo + LOG_CHUNK;
         const [joined, created] = await Promise.all([
@@ -103,7 +112,12 @@ export function useWalletOrders(chainId: number | undefined, wallet: Address | u
         joined.forEach((l) => asBuyer.add(l.args.orderId!));
         created.forEach((l) => asMerchant.add(l.args.orderId!));
       }
-      return { source: "chain" as const, complete: start === dep!.deploymentBlock, asBuyer: [...asBuyer].sort((a, b) => Number(b - a)), asMerchant: [...asMerchant].sort((a, b) => Number(b - a)) };
+      return {
+        source,
+        complete: source === "indexer+chain" || chainFrom === dep!.deploymentBlock,
+        asBuyer: [...asBuyer].sort((a, b) => Number(b - a)),
+        asMerchant: [...asMerchant].sort((a, b) => Number(b - a)),
+      };
     },
   });
 }

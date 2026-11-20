@@ -1,11 +1,11 @@
 {
   "environment": "local",
   "chainId": 31337,
-  "rpcUrl": "http://127.0.0.1:8546",
+  "rpcUrl": "http://127.0.0.1:8547",
   "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
   "paymentToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
   "paymentTokenKind": "MockQUSDC (local test only)",
-  "deploymentTransaction": "0x184c5e8c35cf4b7cd418f8c843144c8b3f17734fdb5a8417c0bec6f03be067ee",
+  "deploymentTransaction": "0x2ce49fef6d42020759cd552086d9034fdde3e202e26bf0f48851eb115548e6e8",
   "deploymentBlock": 2,
   "tokenDeploymentTransaction": "0x67f1adb384992b9b09c48dea78f94d3ab1c1a6c433b988b7c739b5458481d955",
   "solcVersion": "0.8.28+commit.7893614a",
@@ -14,11 +14,11 @@
     "runs": 200
   },
   "evmVersion": "shanghai",
-  "abiSha256": "e100625ce1a076729d2ea37264d85f7eca420fb8d0838fc25d24449db136aaee",
-  "creationBytecodeSha256": "288047a94f55ff47b9032ac6c07ae7b52bd570cdda52b7848e3c5b717e8b71bd",
-  "deployedBytecodeSha256": "fca9274a639ea2710be2d89d7b63615ccc91d095393c5861133000140a2de6a3",
+  "abiSha256": "cc25f6483ff538bd9274536d1be74059368d74a7350b15f7218927bc26055383",
+  "creationBytecodeSha256": "40ade3cf7e159cdc763d066c327f83d867528a3203f6efc7f394408ccfe6c5a0",
+  "deployedBytecodeSha256": "458a224bacfa10451922a6b4df0b8b65ffbe03633d51cf52a4fb43b5ae49abc1",
   "immutableReferences": {
-    "1847": [
+    "991": [
       {
         "length": 32,
         "start": 700
@@ -41,18 +41,18 @@
       },
       {
         "length": 32,
-        "start": 3038
+        "start": 3049
       },
       {
         "length": 32,
-        "start": 3750
+        "start": 3761
       },
       {
         "length": 32,
-        "start": 6674
+        "start": 6763
       }
     ]
   },
-  "sourceCommit": "c314d83639385b6676ce5a96c3168f8d385cfe6c",
-  "deployedAt": "2026-11-20T13:17:53.862Z"
+  "sourceCommit": "2bb5e52541e5556dde973a9cdf06e846533e228b",
+  "deployedAt": "2026-11-20T14:13:08.290Z"
 }

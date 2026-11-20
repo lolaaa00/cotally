@@ -1,7 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useFieldArray, useForm, type FieldPath } from "react-hook-form";
+import { useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useAccount, usePublicClient, useSignMessage, useWriteContract } from "wagmi";
@@ -97,7 +97,12 @@ export function CreateOffer() {
   const [preError, setPreError] = useState<string | null>(null);
   const sym = tokenSymbol(chainId);
 
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  useEffect(() => {
+    const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 15_000);
+    return () => clearInterval(t);
+  }, []);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     mode: "onTouched",
@@ -110,21 +115,23 @@ export function CreateOffer() {
       payoutAddress: "", confirmPayout: false as unknown as true, confirmImmutable: false as unknown as true,
     },
   });
-  const { register, watch, formState: { errors }, trigger, setValue, getValues } = form;
+  const { register, formState: { errors }, trigger, setValue, getValues } = form;
   const tiersArray = useFieldArray({ control: form.control, name: "tiers" });
-  const v = watch();
+  // useWatch re-renders on every field change; terms are recomputed each render (no memo on mutable RHF values).
+  useWatch({ control: form.control });
+  const v = getValues();
 
-  const terms = useMemo(() => {
+  const terms = (() => {
     const base = safeAmount(v.basePrice);
     const tiers: PriceTier[] = (v.tiers ?? []).map((t) => ({ thresholdUnits: Number(t.threshold), pricePerUnit: safeAmount(t.price) ?? 0n }));
     if (base == null) return { base: null, tiers, issues: [{ field: "basePrice", message: "Invalid base price" }] };
     const issues = validateOfferTerms({
       baseUnitPrice: base, minUnits: Number(v.minUnits), maxUnits: Number(v.maxUnits), tiers,
       fundingDeadline: fromLocalInput(v.fundingDeadline), acceptanceDeadline: fromLocalInput(v.acceptanceDeadline),
-      nowSeconds: Math.floor(Date.now() / 1000), submissionBufferSeconds: 120,
+      nowSeconds: nowSec, submissionBufferSeconds: 120,
     });
     return { base, tiers, issues };
-  }, [v.basePrice, v.tiers, v.minUnits, v.maxUnits, v.fundingDeadline, v.acceptanceDeadline]);
+  })();
 
   const issuesFor = (prefix: string) => terms.issues.filter((i) => i.field.startsWith(prefix));
   const stepIssues = step === 1 ? terms.issues.filter((i) => !i.field.includes("Deadline")) : step === 2 ? terms.issues.filter((i) => i.field.includes("Deadline")) : [];
