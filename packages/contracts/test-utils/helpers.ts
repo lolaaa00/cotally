@@ -129,3 +129,7 @@ export function prng(seed: number) {
     bool: (p = 0.5) => next() < p,
   };
 }
+
+type Fixture = Awaited<ReturnType<typeof deployFixture>>;
+/** Custom error names declared by CotallyOrders (typed from the generated ABI). */
+export type OrdersError = Extract<Fixture["orders"]["abi"][number], { type: "error" }>["name"];

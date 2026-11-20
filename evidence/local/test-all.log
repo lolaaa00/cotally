@@ -1,0 +1,212 @@
+
+▶ build
+[37m[1m [22m[39m Generating static pages using 7 workers (0/12) ...
+[37m[1m [22m[39m Generating static pages using 7 workers (3/12) 
+[37m[1m [22m[39m Generating static pages using 7 workers (6/12) 
+[37m[1m [22m[39m Generating static pages using 7 workers (9/12) 
+[32m[1m✓[22m[39m Generating static pages using 7 workers (12/12) in 16.7s
+[37m[1m [22m[39m Finalizing page optimization ...
+
+[4mRoute (app)[24m
+┌ ○ /
+├ ○ /_not-found
+├ ○ /create
+├ ○ /dashboard
+├ ○ /explore
+├ ○ /help
+├ ○ /order
+├ ○ /privacy
+├ ○ /receipt
+├ ○ /status
+└ ○ /terms
+
+
+○  (Static)  prerendered as static content
+
+
+
+
+▶ typecheck
+> @cotally/api@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+▶ apps/web: npm run typecheck
+
+> @cotally/web@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+Summary:
+  PASS  packages/shared
+  PASS  packages/chain
+  FAIL  packages/contracts
+  PASS  apps/api
+  PASS  apps/web
+
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /Users/dami/Desktop/COTALLY/packages/contracts
+npm error workspace @cotally/contracts@0.1.0
+npm error location /Users/dami/Desktop/COTALLY/packages/contracts
+npm error command failed
+npm error command sh -c tsc --noEmit -p tsconfig.json
+
+
+▶ lint
+> @cotally/contracts@0.1.0 lint
+> solhint --max-warnings 0 "contracts/**/*.sol" && eslint test test-utils scripts
+
+
+
+▶ apps/api: npm run lint
+
+> @cotally/api@0.1.0 lint
+> eslint src test
+
+
+▶ apps/web: npm run lint
+
+> @cotally/web@0.1.0 lint
+> eslint .
+
+
+Summary:
+  PASS  packages/shared
+  PASS  packages/chain
+  PASS  packages/contracts
+  PASS  apps/api
+  PASS  apps/web
+
+
+
+▶ test:contracts
+    ✔ CT-006/CT-011 tier boundaries: price provisional until accepted, then fixed (FIN-05) (205ms)
+    ✔ FIN-06 acceptance: only merchant, only after close, strictly before deadline (CT-012, CT-013) (172ms)
+    ✔ acceptance succeeds at acceptanceDeadline - 1 and cannot be repeated (149ms)
+    ✔ CT-007 sold-out order can be accepted before the original funding deadline (132ms)
+    ✔ full accepted lifecycle: proceeds, rebates, exact balances (CT-014, CT-015, FIN-07, FIN-08) (359ms)
+    ✔ spec example: 5 buyers x 1 unit, tier at 5 -> 450 merchant / 10 each rebate (204ms)
+    ✔ CT-016 zero rebate when no tier is reached: not claimable, consistent views (172ms)
+    ✔ CT-010 failed minimum: full refunds, merchant gets nothing (FIN-09, CT-019) (220ms)
+    ✔ failed acceptance: minimum met but merchant missed deadline -> refunds only (177ms)
+    ✔ CT-020/CT-021 cancellation only by merchant with zero contributions (240ms)
+    ✔ CT-024 accounting is isolated across orders sharing buyers (FIN-12) (265ms)
+    ✔ CT-025 unsolicited token transfer does not inflate deposits or entitlements (195ms)
+    ✔ CT-028 largest allowed bounds: 10,000 units at max price, 8 tiers, bounded gas (177ms)
+    ✔ FIN-11 claim gas is independent of participant count (1085ms)
+
+  MockQUSDC (test-only token)
+    ✔ has 6 decimals, a clear test-only name and warning
+    ✔ faucet is capped per call and mint is owner-only
+    ✔ getClaimableAmount returns zero for wallets without a position (124ms)
+
+
+48 passing (48 nodejs)
+
+
+
+
+▶ test:unit
+
+
+ RUN  v4.1.12 /Users/dami/Desktop/COTALLY/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  15:42:16
+   Duration  58.10s (transform 25.00s, setup 47.89s, import 1.80s, tests 2.35s, environment 1ms)
+
+
+> @cotally/web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/dami/Desktop/COTALLY/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:43:16
+   Duration  3.17s (transform 471ms, setup 0ms, import 2.07s, tests 125ms, environment 1ms)
+
+
+
+
+▶ test:integration
+  ✓ T-02: buyer A joins 1 — 0x562adaa5cb4994b3974c5990de1c39ae7eba9856fdefa8e4401d3b567d3e9e8e (block 22)
+  ✓ T-02: buyer B joins 2 — 0x42f564f41b37bc07d1388e8ae80ee63bc0bf413d0602d0cff5d26e1b2a425d1c (block 23)
+  ✓ T-04 cancel after contribution rejected → AlreadyContributed
+
+T-03 failed merchant acceptance
+  ✓ T-03: createOrder — 0xe42667b6297a6a905acd0eff360f495b698dd868f962dd5d08341df6f9a244e2 (block 24)
+  ✓ T-03: buyer C joins 2 — 0xea042843c7946d646227f694b87cb5fc205cba2bc28282c5ae9c6af2b120c93a (block 25)
+  ✓ T-04 late contribution rejected → InvalidStatus
+  ✓ T-02 status FAILED_MINIMUM: funding closed below minimum
+  ✓ T-04 rebate on failed order rejected → InvalidStatus
+  ✓ T-04 merchant proceeds on failed order rejected → InvalidStatus
+  ✓ T-02: buyer A refund — 0x51f6be5d772e522389deef15799f55bcd1285be765692ced6d65c7fadcca1e28 (block 27)
+  ✓ T-02: buyer B refund — 0x8b24edfb6b9e92d4628adddbe0ffc2b35af5db5eb9d45ba4e2b1bb6b40f1f85b (block 28)
+  ✓ T-04 repeated refund rejected → AlreadyClaimed
+  ✓ T-02 full refunds reconcile: buyer balances restored exactly
+  ✓ T-04 late acceptance rejected → InvalidStatus
+  ✓ T-03 status FAILED_ACCEPTANCE: minimum met but acceptance window expired
+  ✓ T-03 merchant cannot withdraw → InvalidStatus
+  ✓ T-03: buyer C refund — 0xaa55dceee077a4c9ccbe5854337a45b857f84d66180c61446de1da6abb677255 (block 30)
+  ✓ T-03 refund reconciles: buyer balance restored exactly
+  ✓ F8 balance covers liabilities: held 0 >= liabilities 0
+
+Local lifecycle: 27/27 checks passed, 20 confirmed transactions.
+
+
+
+▶ test:security
+
+> cotally@0.1.0 test:security
+> node scripts/security-check.mjs
+
+PASS     solhint
+PASS     slither
+PASS     npmAudit
+Security gate: PASS
+
+
+
+▶ test:e2e
+[WebServer] 
+[WebServer] 
+[WebServer] ○  (Static)  prerendered as static content
+[WebServer] 
+[WebServer] E2E stack ready: web http://127.0.0.1:3100, api http://127.0.0.1:8788, rpc http://127.0.0.1:8547
+
+Running 13 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/cotally.spec.ts:15:1 › landing page renders, routes work directly, no fake stats (8.5s)
+  ✓   2 [chromium] › tests/e2e/cotally.spec.ts:28:1 › wallet unavailable: read-only browsing and clear guidance (2.9s)
+  ✓   3 [chromium] › tests/e2e/cotally.spec.ts:34:1 › rejected connection request is reported without state change (3.0s)
+  ✓   4 [chromium] › tests/e2e/cotally.spec.ts:45:1 › merchant creates an offer: validation, review, signed metadata, receipt-derived order ID (7.5s)
+  ✓   5 [chromium] › tests/e2e/cotally.spec.ts:87:1 › buyer: wrong network, insufficient balance, exact approval, rejected join, successful join (8.3s)
+  ✓   6 [chromium] › tests/e2e/cotally.spec.ts:118:1 › unfunded wallet sees insufficient balance and cannot sign (21.3s)
+  ✓   7 [chromium] › tests/e2e/cotally.spec.ts:128:1 › second buyer joins; page refresh keeps live on-chain state (8.7s)
+  ✓   8 [chromium] › tests/e2e/cotally.spec.ts:145:1 › merchant accepts after funding closes and withdraws; buyers claim rebates; receipt reconciles (13.0s)
+  ✓   9 [chromium] › tests/e2e/cotally.spec.ts:179:1 › failed minimum: buyer claims a full refund; dashboard lists the position (9.9s)
+  ✓  10 [chromium] › tests/e2e/cotally.spec.ts:203:1 › API outage: on-chain terms and claims still work, metadata clearly unavailable (9.5s)
+  ✓  11 [chromium] › tests/e2e/cotally.spec.ts:222:1 › tampered metadata is flagged and financial terms still come from chain (17.5s)
+  ✓  12 [chromium] › tests/e2e/cotally.spec.ts:235:1 › mobile viewport: checkout usable without horizontal overflow (8.4s)
+  ✓  13 [chromium] › tests/e2e/cotally.spec.ts:252:1 › keyboard: skip link and focusable controls (1.7s)
+
+  13 passed (5.1m)
+
+
+
+Summary:
+  PASS  build (64s) {}
+  FAIL  typecheck (147s) {}
+  PASS  lint (294s) {}
+  PASS  test:contracts (204s) {"nodeTestPassing":48,"failed":10}
+  PASS  test:unit (98s) {"vitestPassed":47}
+  PASS  test:integration (46s) {"failed":5,"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
+  PASS  test:security (62s) {}
+  PASS  test:e2e (309s) {"playwrightPassed":13}
+exit=1

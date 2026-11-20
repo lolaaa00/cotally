@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { zeroHash } from "viem";
-import { deployFixture, USDC, ZERO_ADDRESS, Status, OFFER_HASH } from "../test-utils/helpers.js";
+import { deployFixture, USDC, ZERO_ADDRESS, Status, OFFER_HASH, type OrdersError } from "../test-utils/helpers.js";
 
 describe("CotallyOrders — deployment and offer creation", () => {
   it("rejects a zero or code-less payment token at deployment (FIN-02)", async () => {
@@ -67,7 +67,7 @@ describe("CotallyOrders — deployment and offer creation", () => {
   it("CT-002 rejects zero price, hash, recipient and bad min/max", async () => {
     const f = await deployFixture();
     const m = { account: f.merchant.account };
-    const bad = async (o: Parameters<typeof f.defaultParams>[0], err: string, tiers = f.defaultTiers) =>
+    const bad = async (o: Parameters<typeof f.defaultParams>[0], err: OrdersError, tiers = f.defaultTiers) =>
       f.viem.assertions.revertWithCustomError(
         f.orders.write.createOrder([await f.defaultParams(o), tiers], m),
         f.orders,
@@ -89,7 +89,7 @@ describe("CotallyOrders — deployment and offer creation", () => {
     const f = await deployFixture();
     const m = { account: f.merchant.account };
     const p = await f.defaultParams();
-    const bad = (tiers: { thresholdUnits: number; pricePerUnit: bigint }[], err: string) =>
+    const bad = (tiers: { thresholdUnits: number; pricePerUnit: bigint }[], err: OrdersError) =>
       f.viem.assertions.revertWithCustomError(f.orders.write.createOrder([p, tiers], m), f.orders, err);
 
     await bad([], "InvalidTierCount");
@@ -122,7 +122,7 @@ describe("CotallyOrders — deployment and offer creation", () => {
       const p = await f.defaultParams({ fundingDeadline: ts + fd, acceptanceDeadline: ts + fd + ad });
       return f.orders.write.createOrder([p, tiers], m);
     };
-    const reverts = async (fd: bigint, ad: bigint, err: string) => {
+    const reverts = async (fd: bigint, ad: bigint, err: OrdersError) => {
       const ts = (await f.now()) + 1n;
       await f.networkHelpers.time.setNextBlockTimestamp(ts);
       const p = { ...(await f.defaultParams()), fundingDeadline: ts + fd, acceptanceDeadline: ts + fd + ad };
@@ -143,7 +143,7 @@ describe("CotallyOrders — deployment and offer creation", () => {
   it("FIN-01 exposes no function that mutates terms after creation", async () => {
     const f = await deployFixture();
     const writes = f.orders.abi
-      .filter((x) => x.type === "function" && x.stateMutability !== "view" && x.stateMutability !== "pure")
+      .filter((x) => x.type === "function" && !["view", "pure"].includes(String((x as { stateMutability?: string }).stateMutability)))
       .map((x) => (x as { name: string }).name)
       .sort();
     assert.deepEqual(writes, [

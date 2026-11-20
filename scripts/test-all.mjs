@@ -29,8 +29,8 @@ for (const [name, args] of steps) {
   if (m2.length) counts.vitestPassed = m2.reduce((a, x) => a + Number(x[1]), 0);
   const m3 = out.match(/(\d+) passed \(/);
   if (name === "test:e2e" && m3) counts.playwrightPassed = Number(m3[1]);
-  const fails = out.match(/(\d+) (failing|failed)/g);
-  if (fails) counts.failed = fails.map((x) => Number(x.split(" ")[0])).reduce((a, b) => a + b, 0);
+  const fails = out.match(/^\s*(\d+) (failing|failed)\s*$/gm);
+  if (fails) counts.failed = fails.map((x) => Number(x.trim().split(" ")[0])).reduce((a, b) => a + b, 0);
   const lc = out.match(/Local lifecycle: (\d+)\/(\d+) checks passed, (\d+) confirmed/);
   if (lc) Object.assign(counts, { lifecycleChecksPassed: Number(lc[1]), lifecycleChecks: Number(lc[2]), lifecycleTransactions: Number(lc[3]) });
   results.push({ step: name, command: `npm ${args.join(" ")}`, exitCode: res.status, status: res.status === 0 ? "PASS" : "FAIL", durationSec: Math.round((Date.now() - t) / 1000), counts });

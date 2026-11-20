@@ -11,5 +11,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["hardhat.config.ts", "test/**/*.ts", "test-utils/**/*.ts", "scripts/**/*.ts"]
+  "include": ["hardhat.config.ts", "test/**/*.ts", "test-utils/**/*.ts", "artifacts/**/*.d.ts"]
 }

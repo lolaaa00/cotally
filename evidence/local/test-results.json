@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-11-20T14:50:17.418Z",
+  "host": "darwin-x64 node v22.23.1",
+  "sourceCommit": "6aeb724339b5215176b44830db2eeb6d002778b2",
+  "workingTreeDirty": true,
+  "steps": [
+    {
+      "step": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 64,
+      "counts": {}
+    },
+    {
+      "step": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationSec": 147,
+      "counts": {}
+    },
+    {
+      "step": "lint",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 294,
+      "counts": {}
+    },
+    {
+      "step": "test:contracts",
+      "command": "npm run test:contracts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 204,
+      "counts": {
+        "nodeTestPassing": 48,
+        "failed": 10
+      }
+    },
+    {
+      "step": "test:unit",
+      "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 98,
+      "counts": {
+        "vitestPassed": 47
+      }
+    },
+    {
+      "step": "test:integration",
+      "command": "npm run test:integration",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 46,
+      "counts": {
+        "failed": 5,
+        "lifecycleChecksPassed": 27,
+        "lifecycleChecks": 27,
+        "lifecycleTransactions": 20
+      }
+    },
+    {
+      "step": "test:security",
+      "command": "npm run test:security",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 62,
+      "counts": {}
+    },
+    {
+      "step": "test:e2e",
+      "command": "npm run test:e2e",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 309,
+      "counts": {
+        "playwrightPassed": 13
+      }
+    }
+  ],
+  "playwrightStats": {
+    "startTime": "2026-11-20T14:45:13.246Z",
+    "duration": 303202.713,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
