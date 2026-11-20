@@ -3,20 +3,20 @@
   "testnet": {
     "chainIdExpected": 1983,
     "rpc": "https://rpc1testnet.qie.digital/",
-    "checkedAt": "2026-11-20T13:18:57.183Z",
+    "checkedAt": "2026-11-20T22:44:44.119Z",
     "eth_chainId": {
-      "error": "ECONNREFUSED"
+      "error": "UND_ERR_CONNECT_TIMEOUT"
     },
     "reachable": false
   },
   "mainnet": {
     "chainIdExpected": 1990,
     "rpc": "https://rpc1mainnet.qie.digital/",
-    "checkedAt": "2026-11-20T13:18:57.939Z",
+    "checkedAt": "2026-11-20T22:44:55.076Z",
     "eth_chainId": 1990,
     "reachable": true,
     "chainIdMatches": true,
-    "headBlock": 12043643,
+    "headBlock": 12053027,
     "observedSecondsPerBlock": 3.5,
     "baseFeePerGas": "0x3b9aca00",
     "gasPriceWei": "1125000000",

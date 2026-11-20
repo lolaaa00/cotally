@@ -1,0 +1,254 @@
+{
+  "specVersion": "1.0",
+  "generatedAt": "2026-11-20T22:45:12.892Z",
+  "sourceCommit": "8a388bbcb365ec60481005bb2d03ac0b2db347fb",
+  "workingTreeClean": false,
+  "achieved": [
+    "LOCAL_READY",
+    "TESTNET_READY"
+  ],
+  "overall": "BLOCKED",
+  "blocked": [
+    {
+      "gate": "TESTNET_VERIFIED",
+      "reason": "QIE Testnet RPC unreachable from this machine at last probe; No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist",
+      "missing": [
+        "QIE_TESTNET_DEPLOYER_PRIVATE_KEY (local .env only)",
+        "Testnet QIE gas from https://www.qie.digital/faucet",
+        "reachable QIE Testnet RPC (or QIE_TESTNET_RPC_URL)"
+      ],
+      "resumeCommand": "npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight",
+      "proofRequired": "chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json"
+    },
+    {
+      "gate": "MAINNET_CANDIDATE",
+      "reason": "Requires TESTNET_VERIFIED, Slither PASS, read-only Mainnet preflight and an independent security review",
+      "missing": [
+        "TESTNET_VERIFIED",
+        "independent security review sign-off"
+      ],
+      "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
+      "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
+    },
+    {
+      "gate": "MAINNET_VERIFIED",
+      "reason": "Mainnet deployment requires explicit human authorisation, real QIE gas and own QUSDC for the canary",
+      "missing": [
+        "explicit written authorisation naming chain 1990, QUSDC, signer and commit",
+        "QIE gas on the Mainnet deployer",
+        "small own-funds QUSDC for canary"
+      ],
+      "resumeCommand": "MAINNET_DEPLOY_AUTHORIZATION='<phrase from prepare:mainnet>' npm run deploy:mainnet -- --broadcast",
+      "proofRequired": "chain-1990 deployment receipt, verified source, reconciled canary receipts"
+    },
+    {
+      "gate": "SUBMISSION_READY",
+      "reason": "Needs MAINNET_VERIFIED plus live Cloudflare deployment and human review of the submission",
+      "missing": [
+        "MAINNET_VERIFIED",
+        "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_D1_DATABASE_ID",
+        "human submission on https://hackathon.qie.digital/"
+      ],
+      "resumeCommand": "npm run deploy:api && npm run deploy:pages && npm run preflight",
+      "proofRequired": "public URL, verified Mainnet contract, demo video produced by the team"
+    }
+  ],
+  "notRun": [
+    "mainnet.deploy",
+    "mainnet.verification",
+    "mainnet.canary",
+    "ci.remote"
+  ],
+  "checks": [
+    {
+      "id": "local.build",
+      "description": "npm build",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {}"
+    },
+    {
+      "id": "local.typecheck",
+      "description": "npm typecheck",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {}"
+    },
+    {
+      "id": "local.lint",
+      "description": "npm lint",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {}"
+    },
+    {
+      "id": "local.test:contracts",
+      "description": "npm test:contracts",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {\"nodeTestPassing\":48}"
+    },
+    {
+      "id": "local.test:unit",
+      "description": "npm test:unit",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {\"vitestPassed\":47}"
+    },
+    {
+      "id": "local.test:integration",
+      "description": "npm test:integration",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {\"lifecycleChecksPassed\":27,\"lifecycleChecks\":27,\"lifecycleTransactions\":20}"
+    },
+    {
+      "id": "local.test:e2e",
+      "description": "npm test:e2e",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "exit 0 {\"playwrightPassed\":13}"
+    },
+    {
+      "id": "local.results-current",
+      "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
+      "status": "PASS",
+      "evidence": "evidence/local/test-results.json",
+      "detail": "tested bf9f4fba196c610e223b915ea2300f4dbdbca4de; HEAD 8a388bbcb365ec60481005bb2d03ac0b2db347fb; code changed since: none"
+    },
+    {
+      "id": "security.solhint",
+      "description": "Solhint",
+      "status": "PASS",
+      "evidence": "evidence/local/security.json"
+    },
+    {
+      "id": "security.slither",
+      "description": "Slither static analysis (no High/Medium in CotallyOrders)",
+      "status": "PASS",
+      "evidence": "evidence/local/security.json"
+    },
+    {
+      "id": "security.npm-audit",
+      "description": "No high/critical advisories in shipped dependencies",
+      "status": "PASS",
+      "evidence": "evidence/local/security.json"
+    },
+    {
+      "id": "security.findings",
+      "description": "No open Critical/High in docs/security/FINDINGS.md",
+      "status": "PASS",
+      "evidence": "docs/security/FINDINGS.md"
+    },
+    {
+      "id": "external.independent-audit",
+      "description": "Independent professional security review",
+      "status": "BLOCKED",
+      "detail": "External requirement; automated checks are not an audit"
+    },
+    {
+      "id": "testnet.rpc",
+      "description": "QIE Testnet RPC reachable from the release environment",
+      "status": "FAIL",
+      "evidence": "evidence/local/qie-rpc-probe.json",
+      "detail": "unreachable at 2026-11-20T22:44:44.119Z: {\"error\":\"UND_ERR_CONNECT_TIMEOUT\"}"
+    },
+    {
+      "id": "testnet.deploy",
+      "description": "Receipt-verified Testnet deployment",
+      "status": "BLOCKED",
+      "evidence": "evidence/testnet/deployments.json",
+      "detail": "No authorised Testnet deployer key configured"
+    },
+    {
+      "id": "testnet.lifecycle",
+      "description": "Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle",
+      "status": "BLOCKED",
+      "evidence": "evidence/testnet/transactions.json"
+    },
+    {
+      "id": "testnet.source-verification",
+      "description": "Explorer source verification (Testnet)",
+      "status": "BLOCKED",
+      "evidence": "evidence/testnet/verification.json"
+    },
+    {
+      "id": "mainnet.readiness",
+      "description": "Read-only Mainnet preflight",
+      "status": "BLOCKED",
+      "evidence": "evidence/mainnet/readiness.json"
+    },
+    {
+      "id": "mainnet.deploy",
+      "description": "Authorised Mainnet deployment",
+      "status": "NOT_RUN",
+      "evidence": "packages/chain/deployments/mainnet.json"
+    },
+    {
+      "id": "mainnet.verification",
+      "description": "Mainnet source verification",
+      "status": "NOT_RUN",
+      "evidence": "packages/chain/deployments/mainnet.json"
+    },
+    {
+      "id": "mainnet.canary",
+      "description": "Real-value QUSDC canary (settlement + refund)",
+      "status": "NOT_RUN",
+      "evidence": "packages/chain/deployments/mainnet.json"
+    },
+    {
+      "id": "cloudflare.api",
+      "description": "Worker API deployed",
+      "status": "BLOCKED",
+      "evidence": "evidence/cloudflare/api-deploy.json"
+    },
+    {
+      "id": "cloudflare.pages",
+      "description": "Public frontend deployed",
+      "status": "BLOCKED",
+      "evidence": "evidence/cloudflare/pages-deploy.json"
+    },
+    {
+      "id": "ci.remote",
+      "description": "GitHub Actions run completed successfully",
+      "status": "NOT_RUN",
+      "evidence": "evidence/ci/remote-ci.json",
+      "detail": "REMOTE_CI_NOT_RUN unless a real run is recorded"
+    },
+    {
+      "id": "docs.README.md",
+      "description": "README.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.ARCHITECTURE.md",
+      "description": "ARCHITECTURE.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.SECURITY.md",
+      "description": "SECURITY.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.TESTING.md",
+      "description": "TESTING.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.DEPLOYMENT.md",
+      "description": "DEPLOYMENT.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.docs/ORIGINALITY.md",
+      "description": "docs/ORIGINALITY.md present",
+      "status": "PASS"
+    },
+    {
+      "id": "docs.docs/submission/SUBMISSION.md",
+      "description": "docs/submission/SUBMISSION.md present",
+      "status": "PASS"
+    }
+  ]
+}
