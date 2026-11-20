@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-20T22:45:12.892Z from `evidence/release-status.json` · commit `8a388bbcb365ec60481005bb2d03ac0b2db347fb` (uncommitted changes present)
+Generated 2026-11-20T22:58:35.957Z from `evidence/release-status.json` · commit `791a46a42e32a45c03f96bcfed46c3c6388db48f` (uncommitted changes present)
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -15,13 +15,13 @@ Generated 2026-11-20T22:45:12.892Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":47} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested bf9f4fba196c610e223b915ea2300f4dbdbca4de; HEAD 8a388bbcb365ec60481005bb2d03ac0b2db347fb; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested bf9f4fba196c610e223b915ea2300f4dbdbca4de; HEAD 791a46a42e32a45c03f96bcfed46c3c6388db48f; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
 | PASS | No open Critical/High in docs/security/FINDINGS.md |  |
 | BLOCKED | Independent professional security review | External requirement; automated checks are not an audit |
-| FAIL | QIE Testnet RPC reachable from the release environment | unreachable at 2026-11-20T22:44:44.119Z: {"error":"UND_ERR_CONNECT_TIMEOUT"} |
+| PASS | QIE Testnet RPC reachable from the release environment | chain 1983 |
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
@@ -55,9 +55,9 @@ Generated 2026-11-20T22:45:12.892Z from `evidence/release-status.json` · commit
 
 ### TESTNET_VERIFIED
 
-QIE Testnet RPC unreachable from this machine at last probe; No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist
+No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist
 
-- Missing: QIE_TESTNET_DEPLOYER_PRIVATE_KEY (local .env only); Testnet QIE gas from https://www.qie.digital/faucet; reachable QIE Testnet RPC (or QIE_TESTNET_RPC_URL)
+- Missing: QIE_TESTNET_DEPLOYER_PRIVATE_KEY (local .env only); Testnet QIE gas from https://www.qie.digital/faucet
 - Resume: `npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight`
 - Proof required: chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json
 

@@ -5,6 +5,28 @@ import { writeJson, log } from "./common.mjs";
 
 export const TESTNET_RPC = () => process.env.QIE_TESTNET_RPC_URL || "https://rpc1testnet.qie.digital/";
 
+/**
+ * Pick the first reachable official QIE Testnet endpoint that reports chain 1983. An explicitly configured
+ * QIE_TESTNET_RPC_URL is tried first. (rpc1–3testnet timed out repeatedly on 2026-11-20; rpc4/5 answered.)
+ */
+export async function resolveTestnetRpc() {
+  const candidates = [process.env.QIE_TESTNET_RPC_URL, ...[1, 2, 3, 4, 5].map((i) => `https://rpc${i}testnet.qie.digital/`)].filter(Boolean);
+  for (const url of [...new Set(candidates)]) {
+    try {
+      const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }), signal: AbortSignal.timeout(8000) });
+      const j = await res.json();
+      if (j.result && Number(BigInt(j.result)) === 1983) {
+        process.env.QIE_TESTNET_RPC_URL = url;
+        log(`Using QIE Testnet RPC ${url}`);
+        return url;
+      }
+    } catch {
+      /* try next */
+    }
+  }
+  return null;
+}
+
 export function testnetSigner() {
   const k = process.env.QIE_TESTNET_DEPLOYER_PRIVATE_KEY?.trim();
   if (!k) return null;

@@ -2,9 +2,10 @@
 // Requires QIE_TESTNET_DEPLOYER_PRIVATE_KEY in .env (local only) and faucet-funded native QIE.
 import { getAddress, encodeDeployData, formatEther } from "viem";
 import { loadEnvFile, loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256 } from "./lib/common.mjs";
-import { testnetSigner, clients, writeBlocked, TESTNET_RPC } from "./lib/testnet.mjs";
+import { testnetSigner, clients, writeBlocked, TESTNET_RPC, resolveTestnetRpc } from "./lib/testnet.mjs";
 
 await loadEnvFile();
+await resolveTestnetRpc();
 let key;
 try {
   key = testnetSigner();

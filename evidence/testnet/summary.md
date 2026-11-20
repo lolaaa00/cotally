@@ -1,6 +1,6 @@
 # QIE Testnet evidence
 
-- Status: **BLOCKED** (recorded 2026-11-20T14:29:46.176Z)
+- Status: **BLOCKED** (recorded 2026-11-20T22:57:16.022Z)
 - Operation: deploy:testnet
 - Reason: No authorised Testnet deployer key configured
 - Missing: QIE_TESTNET_DEPLOYER_PRIVATE_KEY (in .env, local only); Testnet QIE from https://www.qie.digital/faucet

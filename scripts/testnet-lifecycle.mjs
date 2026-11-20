@@ -2,10 +2,11 @@
 // Waits real chain time (~3–5 minutes). Every success = status-1 receipt + post-state/balance check.
 import { formatEther, parseEther } from "viem";
 import { loadEnvFile, readJson, writeJson, log, fail, gitCommit } from "./lib/common.mjs";
-import { testnetSigner, deriveKeys, clients, TESTNET_RPC } from "./lib/testnet.mjs";
+import { testnetSigner, deriveKeys, clients, TESTNET_RPC, resolveTestnetRpc } from "./lib/testnet.mjs";
 import { makeContext, runLifecycle } from "./lib/lifecycle.mjs";
 
 await loadEnvFile();
+await resolveTestnetRpc();
 const key = testnetSigner();
 const dep = await readJson("packages/chain/deployments/testnet.json");
 if (!key || dep?.status !== "DEPLOYED") {

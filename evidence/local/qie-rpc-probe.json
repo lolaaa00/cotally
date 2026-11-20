@@ -2,21 +2,33 @@
   "note": "Read-only probes. Results reflect RPC behaviour at the time of the run only.",
   "testnet": {
     "chainIdExpected": 1983,
-    "rpc": "https://rpc1testnet.qie.digital/",
-    "checkedAt": "2026-11-20T22:44:44.119Z",
-    "eth_chainId": {
-      "error": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    "reachable": false
+    "rpc": "https://rpc4testnet.qie.digital/",
+    "checkedAt": "2026-11-20T22:58:05.127Z",
+    "eth_chainId": 1983,
+    "reachable": true,
+    "chainIdMatches": true,
+    "headBlock": 9874246,
+    "observedSecondsPerBlock": 4.5,
+    "baseFeePerGas": "0x7",
+    "gasPriceWei": "7",
+    "getLogs_range_1000": "ok",
+    "getLogs_range_9999": "ok",
+    "getLogs_range_10000": "ok",
+    "getLogs_range_10001": "maximum [from, to] blocks distance: 10000",
+    "opcodes": {
+      "PUSH0_shanghai": true,
+      "TSTORE_cancun": false,
+      "MCOPY_cancun": false
+    }
   },
   "mainnet": {
     "chainIdExpected": 1990,
     "rpc": "https://rpc1mainnet.qie.digital/",
-    "checkedAt": "2026-11-20T22:44:55.076Z",
+    "checkedAt": "2026-11-20T22:58:16.815Z",
     "eth_chainId": 1990,
     "reachable": true,
     "chainIdMatches": true,
-    "headBlock": 12053027,
+    "headBlock": 12053249,
     "observedSecondsPerBlock": 3.5,
     "baseFeePerGas": "0x3b9aca00",
     "gasPriceWei": "1125000000",

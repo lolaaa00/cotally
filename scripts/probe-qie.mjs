@@ -3,6 +3,7 @@
 import { createPublicClient, http, getAddress } from "viem";
 import { qieTestnet, qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
 import { writeJson, log } from "./lib/common.mjs";
+import { resolveTestnetRpc } from "./lib/testnet.mjs";
 
 async function raw(url, method, params) {
   const t = Date.now();
@@ -51,7 +52,7 @@ async function probe(chain, rpc) {
 
 const results = {
   note: "Read-only probes. Results reflect RPC behaviour at the time of the run only.",
-  testnet: await probe(qieTestnet, "https://rpc1testnet.qie.digital/"),
+  testnet: await probe(qieTestnet, (await resolveTestnetRpc()) ?? "https://rpc1testnet.qie.digital/"),
   mainnet: await probe(qieMainnet, "https://rpc1mainnet.qie.digital/"),
 };
 

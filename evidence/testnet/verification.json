@@ -7,6 +7,6 @@
     "Testnet QIE from https://www.qie.digital/faucet"
   ],
   "resumeCommand": "npm run deploy:testnet",
-  "recordedAt": "2026-11-20T14:29:46.176Z",
+  "recordedAt": "2026-11-20T22:57:16.022Z",
   "note": "No Testnet operation has been performed. Fields are populated only by real, receipt-verified runs."
 }
