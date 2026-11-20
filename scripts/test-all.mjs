@@ -13,6 +13,8 @@ const steps = [
   ["test:security", ["run", "test:security"]],
   ["test:e2e", ["run", "test:e2e"]],
 ];
+// Record source state BEFORE running: the steps themselves rewrite files under evidence/.
+const { sha, dirty } = gitCommit();
 const only = process.argv.slice(2);
 const results = [];
 for (const [name, args] of steps) {
@@ -40,7 +42,6 @@ try {
   const j = JSON.parse(await readFile(r("tests/e2e/.artifacts/results.json"), "utf8"));
   e2eDetail = j.stats;
 } catch {}
-const { sha, dirty } = gitCommit();
 await writeJson("evidence/local/test-results.json", { generatedAt: new Date().toISOString(), host: `${process.platform}-${process.arch} node ${process.version}`, sourceCommit: sha, workingTreeDirty: dirty, steps: results, playwrightStats: e2eDetail });
 log("\nSummary:");
 for (const x of results) log(`  ${x.status}  ${x.step} (${x.durationSec}s) ${JSON.stringify(x.counts)}`);
