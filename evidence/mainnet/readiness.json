@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-11-20T22:44:27.066Z",
+  "readOnly": true,
+  "status": "BLOCKED",
+  "rpc": "https://rpc1mainnet.qie.digital/",
+  "constructorArgs": [
+    "0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5"
+  ],
+  "compiler": {
+    "solcVersion": "0.8.28+commit.7893614a",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "shanghai",
+    "abiSha256": "cc25f6483ff538bd9274536d1be74059368d74a7350b15f7218927bc26055383",
+    "creationBytecodeSha256": "40ade3cf7e159cdc763d066c327f83d867528a3203f6efc7f394408ccfe6c5a0",
+    "deployedBytecodeSha256": "458a224bacfa10451922a6b4df0b8b65ffbe03633d51cf52a4fb43b5ae49abc1",
+    "immutableReferences": {
+      "1847": [
+        {
+          "length": 32,
+          "start": 700
+        },
+        {
+          "length": 32,
+          "start": 1519
+        },
+        {
+          "length": 32,
+          "start": 1639
+        },
+        {
+          "length": 32,
+          "start": 1712
+        },
+        {
+          "length": 32,
+          "start": 2573
+        },
+        {
+          "length": 32,
+          "start": 3049
+        },
+        {
+          "length": 32,
+          "start": 3761
+        },
+        {
+          "length": 32,
+          "start": 6763
+        }
+      ]
+    }
+  },
+  "estimate": {
+    "gas": "2165694",
+    "gasPriceWei": "1125000000",
+    "costQIE": "0.00243640575"
+  },
+  "checks": [
+    {
+      "id": "chain-id",
+      "status": "PASS",
+      "detail": "eth_chainId = 1990"
+    },
+    {
+      "id": "qusdc-code",
+      "status": "PASS",
+      "detail": "QUSDC 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 bytecode 6096 bytes"
+    },
+    {
+      "id": "qusdc-decimals",
+      "status": "PASS",
+      "detail": "decimals = 6"
+    },
+    {
+      "id": "qusdc-symbol",
+      "status": "PASS",
+      "detail": "symbol = QUSDC (symbol alone is not trusted; address is pinned)"
+    },
+    {
+      "id": "compiler-settings",
+      "status": "PASS",
+      "detail": "solc 0.8.28+commit.7893614a, optimizer {\"enabled\":true,\"runs\":200}, evm shanghai"
+    },
+    {
+      "id": "deploy-cost-estimate",
+      "status": "PASS",
+      "detail": "~2165694 gas × 1125000000 wei = 0.00243640575 QIE (estimate only)"
+    },
+    {
+      "id": "deployer-gas-balance",
+      "status": "NOT_RUN",
+      "detail": "Set MAINNET_DEPLOYER_ADDRESS (public address only) to check gas balance"
+    },
+    {
+      "id": "source-commit",
+      "status": "FAIL",
+      "detail": "commit bf9f4fba196c610e223b915ea2300f4dbdbca4de (working tree has uncommitted changes)"
+    },
+    {
+      "id": "no-open-critical-high",
+      "status": "PASS",
+      "detail": "No open Critical/High findings recorded"
+    },
+    {
+      "id": "testnet-verified",
+      "status": "FAIL",
+      "detail": "Testnet lifecycle evidence status: BLOCKED"
+    },
+    {
+      "id": "mainnet-manifest-clean",
+      "status": "PASS",
+      "detail": "mainnet manifest status NOT_DEPLOYED"
+    },
+    {
+      "id": "no-mock-on-mainnet",
+      "status": "PASS",
+      "detail": "Mainnet payment token must be official QUSDC; MockQUSDC is never deployed to 1990"
+    },
+    {
+      "id": "independent-review",
+      "status": "NOT_RUN",
+      "detail": "Independent human/professional security review is an external requirement (not automatable)"
+    }
+  ],
+  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 signer=<DEPLOYER_ADDRESS> commit=bf9f4fba196c610e223b915ea2300f4dbdbca4de",
+  "bytecodeNote": "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit."
+}

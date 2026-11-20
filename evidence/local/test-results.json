@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-11-20T14:50:17.418Z",
+  "generatedAt": "2026-11-20T22:44:14.460Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "6aeb724339b5215176b44830db2eeb6d002778b2",
-  "workingTreeDirty": true,
+  "sourceCommit": "bf9f4fba196c610e223b915ea2300f4dbdbca4de",
+  "workingTreeDirty": false,
   "steps": [
     {
       "step": "build",
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 64,
+      "durationSec": 53,
       "counts": {}
     },
     {
       "step": "typecheck",
       "command": "npm run typecheck",
-      "exitCode": 1,
-      "status": "FAIL",
-      "durationSec": 147,
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSec": 40,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 294,
+      "durationSec": 33,
       "counts": {}
     },
     {
@@ -33,10 +33,9 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 204,
+      "durationSec": 74,
       "counts": {
-        "nodeTestPassing": 48,
-        "failed": 10
+        "nodeTestPassing": 48
       }
     },
     {
@@ -44,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 98,
+      "durationSec": 28,
       "counts": {
         "vitestPassed": 47
       }
@@ -54,9 +53,8 @@
       "command": "npm run test:integration",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 46,
+      "durationSec": 15,
       "counts": {
-        "failed": 5,
         "lifecycleChecksPassed": 27,
         "lifecycleChecks": 27,
         "lifecycleTransactions": 20
@@ -67,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 62,
+      "durationSec": 43,
       "counts": {}
     },
     {
@@ -75,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 309,
+      "durationSec": 221,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-20T14:45:13.246Z",
-    "duration": 303202.713,
+    "startTime": "2026-11-20T22:40:35.242Z",
+    "duration": 218967.22,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,

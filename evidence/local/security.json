@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T14:44:07.750Z",
+  "generatedAt": "2026-11-20T22:39:53.446Z",
   "tools": {
     "solhint": {
       "status": "PASS",
@@ -232,7 +232,7 @@
             "@nomicfoundation/hardhat-zod-utils",
             "zod"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         },
         {
           "name": "minimatch",
@@ -259,7 +259,7 @@
           "via": [
             "Zod can exhaust memory while validating oversized constrained collections"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         }
       ],
       "policy": "High/critical in production (shipped) dependencies block release. Dev-only tooling findings are listed in docs/security/FINDINGS.md with disposition."
