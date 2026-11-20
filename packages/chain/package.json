@@ -12,7 +12,10 @@
     },
     "./deployments/*.json": "./deployments/*.json"
   },
-  "files": ["dist", "deployments"],
+  "files": [
+    "dist",
+    "deployments"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",

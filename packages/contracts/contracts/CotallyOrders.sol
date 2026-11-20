@@ -123,7 +123,7 @@ contract CotallyOrders is ReentrancyGuard {
     uint256 public totalLiabilities;
 
     mapping(uint256 orderId => Order) private _orders;
-    mapping(uint256 orderId => Tier[]) private _tiers;
+    mapping(uint256 orderId => mapping(uint256 index => Tier)) private _tiers;
     mapping(uint256 orderId => mapping(address buyer => BuyerPosition)) private _positions;
 
     // ------------------------------------------------------------------------------------------
@@ -229,9 +229,8 @@ contract CotallyOrders is ReentrancyGuard {
         o.tierCount = uint8(tiers.length);
         o.createdAt = uint64(block.timestamp);
 
-        Tier[] storage stored = _tiers[orderId];
         for (uint256 i = 0; i < tiers.length; ++i) {
-            stored.push(tiers[i]);
+            _tiers[orderId][i] = tiers[i];
         }
 
         emit OrderCreated(
@@ -256,7 +255,7 @@ contract CotallyOrders is ReentrancyGuard {
         OrderStatus s = _status(o);
         if (s != OrderStatus.AWAITING_ACCEPTANCE) revert InvalidStatus(orderId, s);
 
-        uint128 price = _priceAt(orderId, o.baseUnitPrice, o.totalUnits);
+        uint128 price = _priceAt(orderId, o.tierCount, o.baseUnitPrice, o.totalUnits);
         uint256 entitlement = uint256(o.totalUnits) * uint256(price);
 
         o.accepted = true;
@@ -374,9 +373,13 @@ contract CotallyOrders is ReentrancyGuard {
         return _existing(orderId);
     }
 
-    function getTiers(uint256 orderId) external view returns (Tier[] memory) {
-        _existing(orderId);
-        return _tiers[orderId];
+    function getTiers(uint256 orderId) external view returns (Tier[] memory out) {
+        Order storage o = _existing(orderId);
+        uint256 n = o.tierCount;
+        out = new Tier[](n);
+        for (uint256 i = 0; i < n; ++i) {
+            out[i] = _tiers[orderId][i];
+        }
     }
 
     function getOrderStatus(uint256 orderId) external view returns (OrderStatus) {
@@ -393,13 +396,13 @@ contract CotallyOrders is ReentrancyGuard {
     function getClearingPrice(uint256 orderId) external view returns (uint128 price, bool isFinal) {
         Order storage o = _existing(orderId);
         if (o.accepted) return (o.clearingPrice, true);
-        return (_priceAt(orderId, o.baseUnitPrice, o.totalUnits), false);
+        return (_priceAt(orderId, o.tierCount, o.baseUnitPrice, o.totalUnits), false);
     }
 
     /// @notice Price per unit that would apply at a hypothetical funded quantity.
     function priceAtUnits(uint256 orderId, uint32 units) external view returns (uint128) {
         Order storage o = _existing(orderId);
-        return _priceAt(orderId, o.baseUnitPrice, units);
+        return _priceAt(orderId, o.tierCount, o.baseUnitPrice, units);
     }
 
     /// @notice Amounts `account` could claim right now as a buyer.
@@ -446,13 +449,12 @@ contract CotallyOrders is ReentrancyGuard {
         return OrderStatus.FAILED_ACCEPTANCE;
     }
 
-    function _priceAt(uint256 orderId, uint128 base, uint32 units) private view returns (uint128 price) {
+    function _priceAt(uint256 orderId, uint256 tierCount, uint128 base, uint32 units) private view returns (uint128 price) {
         price = base;
-        Tier[] storage t = _tiers[orderId];
-        uint256 n = t.length;
-        for (uint256 i = 0; i < n; ++i) {
-            if (units < t[i].thresholdUnits) break;
-            price = t[i].pricePerUnit;
+        for (uint256 i = 0; i < tierCount; ++i) {
+            Tier storage t = _tiers[orderId][i];
+            if (units < t.thresholdUnits) break;
+            price = t.pricePerUnit;
         }
     }
 

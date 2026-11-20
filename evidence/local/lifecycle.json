@@ -1,0 +1,445 @@
+{
+  "environment": "local-hardhat (chain 31337, simulated clock)",
+  "note": "Local simulation. Not evidence of QIE Testnet or Mainnet behaviour.",
+  "sourceCommit": "c314d83639385b6676ce5a96c3168f8d385cfe6c",
+  "startedAt": "2026-11-20T13:17:10.693Z",
+  "finishedAt": "2026-11-20T13:17:56.697Z",
+  "deployment": {
+    "environment": "local",
+    "chainId": 31337,
+    "rpcUrl": "http://127.0.0.1:8546",
+    "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "paymentToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "paymentTokenKind": "MockQUSDC (local test only)",
+    "deploymentTransaction": "0x184c5e8c35cf4b7cd418f8c843144c8b3f17734fdb5a8417c0bec6f03be067ee",
+    "deploymentBlock": 2,
+    "tokenDeploymentTransaction": "0x67f1adb384992b9b09c48dea78f94d3ab1c1a6c433b988b7c739b5458481d955",
+    "solcVersion": "0.8.28+commit.7893614a",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "shanghai",
+    "abiSha256": "e100625ce1a076729d2ea37264d85f7eca420fb8d0838fc25d24449db136aaee",
+    "creationBytecodeSha256": "288047a94f55ff47b9032ac6c07ae7b52bd570cdda52b7848e3c5b717e8b71bd",
+    "deployedBytecodeSha256": "fca9274a639ea2710be2d89d7b63615ccc91d095393c5861133000140a2de6a3",
+    "immutableReferences": {
+      "1847": [
+        {
+          "length": 32,
+          "start": 700
+        },
+        {
+          "length": 32,
+          "start": 1519
+        },
+        {
+          "length": 32,
+          "start": 1639
+        },
+        {
+          "length": 32,
+          "start": 1712
+        },
+        {
+          "length": 32,
+          "start": 2573
+        },
+        {
+          "length": 32,
+          "start": 3038
+        },
+        {
+          "length": 32,
+          "start": 3750
+        },
+        {
+          "length": 32,
+          "start": 6674
+        }
+      ]
+    },
+    "sourceCommit": "c314d83639385b6676ce5a96c3168f8d385cfe6c",
+    "deployedAt": "2026-11-20T13:17:53.862Z"
+  },
+  "status": "PASS",
+  "transactions": [
+    {
+      "label": "approve buyer2",
+      "functionName": "approve",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "hash": "0x540de8f5708ed2bb059d6eda8c946804bc31892ceaffb61a2e46a7a39ba8df2e",
+      "blockNumber": "9",
+      "status": "success",
+      "gasUsed": "46353"
+    },
+    {
+      "label": "approve buyer3",
+      "functionName": "approve",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "hash": "0xda5cce7e776a6604867280642dd02ff7ee332b2c37442b13d8daa0b88be57adf",
+      "blockNumber": "10",
+      "status": "success",
+      "gasUsed": "46353"
+    },
+    {
+      "label": "approve buyer4",
+      "functionName": "approve",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "hash": "0xb9fa693cffb9ca4092fd7992ab77f6cbe076f882a2140946682f51ea0654525f",
+      "blockNumber": "11",
+      "status": "success",
+      "gasUsed": "46353"
+    },
+    {
+      "label": "T-01: createOrder",
+      "functionName": "createOrder",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "hash": "0x462b901f1c7470686ce77add5b86dfe1a0957f3b93f11345384d5e1b79a143ea",
+      "blockNumber": "12",
+      "status": "success",
+      "gasUsed": "240320"
+    },
+    {
+      "label": "T-01: buyer A joins 1",
+      "functionName": "joinOrder",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "hash": "0xe6471f5a70f61b0793cc0338489c6d280230af0d77348010b31858fd8a212007",
+      "blockNumber": "13",
+      "status": "success",
+      "gasUsed": "171973"
+    },
+    {
+      "label": "T-01: buyer B joins 2",
+      "functionName": "joinOrder",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "hash": "0xa353e0a0d193433fe4cf86e7fd6036bdd0d9a3022517a109dd62dfa11051a254",
+      "blockNumber": "14",
+      "status": "success",
+      "gasUsed": "120673"
+    },
+    {
+      "label": "T-01: buyer C joins 3 (sells out)",
+      "functionName": "joinOrder",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "hash": "0x2bf90dc30da12d541cd3b7aa31ba456fe9ea1570a67cb5f921337e6e289ee120",
+      "blockNumber": "15",
+      "status": "success",
+      "gasUsed": "120673"
+    },
+    {
+      "label": "T-01: merchant accepts",
+      "functionName": "acceptOrder",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "hash": "0x3770d568df4870d9deb44e89b76684ba578cf8df8eebd6ab3bbffec5011b9002",
+      "blockNumber": "16",
+      "status": "success",
+      "gasUsed": "74546"
+    },
+    {
+      "label": "T-01: merchant claims proceeds",
+      "functionName": "claimMerchantProceeds",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "hash": "0xaca6f7718ddb7fb6c068f9de974c6a4a624240d14d5ba08d247ac9b1cf1c6e1f",
+      "blockNumber": "17",
+      "status": "success",
+      "gasUsed": "81218"
+    },
+    {
+      "label": "T-01: buyer A claims rebate",
+      "functionName": "claimRebate",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "hash": "0xd14390cfce6bf2656fa0319ae468d1fbcac773307cddea9c2a77005c5e50f367",
+      "blockNumber": "18",
+      "status": "success",
+      "gasUsed": "66282"
+    },
+    {
+      "label": "T-01: buyer B claims rebate",
+      "functionName": "claimRebate",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "hash": "0xa591b37e2f5b467ced9626720dd480d2567c72146be5626edde2adb4430829ec",
+      "blockNumber": "19",
+      "status": "success",
+      "gasUsed": "66282"
+    },
+    {
+      "label": "T-01: buyer C claims rebate",
+      "functionName": "claimRebate",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "hash": "0xbd76155af267d1fedc9c27c919ef1265f45b6f5b3509af34ceaf7096a5b5934c",
+      "blockNumber": "20",
+      "status": "success",
+      "gasUsed": "56682"
+    },
+    {
+      "label": "T-02: createOrder",
+      "functionName": "createOrder",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "hash": "0x405a8c366a602791b26679ab92220be43b9917fe36bd6719d0537236d95bd72f",
+      "blockNumber": "21",
+      "status": "success",
+      "gasUsed": "197567"
+    },
+    {
+      "label": "T-02: buyer A joins 1",
+      "functionName": "joinOrder",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "hash": "0x2f77171a6daf47afe8c5b47221af80cc8f9da086057b6f29482124a615ca67ba",
+      "blockNumber": "22",
+      "status": "success",
+      "gasUsed": "171973"
+    },
+    {
+      "label": "T-02: buyer B joins 2",
+      "functionName": "joinOrder",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "hash": "0x0d949e118e4e1a74acb1ca3965a29c9a4a1bbb9acc49e748f48d744f5a7350eb",
+      "blockNumber": "23",
+      "status": "success",
+      "gasUsed": "120673"
+    },
+    {
+      "label": "T-03: createOrder",
+      "functionName": "createOrder",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "hash": "0xd45510dc5dd319b78fed75106b9fccb9c07b78f85b9a0e6e6bc69cc41529d944",
+      "blockNumber": "24",
+      "status": "success",
+      "gasUsed": "197555"
+    },
+    {
+      "label": "T-03: buyer C joins 2",
+      "functionName": "joinOrder",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "hash": "0x0e4e49ba6a7e5423301dc344f39138bd8e00288a9981f44f245125404e114e1d",
+      "blockNumber": "25",
+      "status": "success",
+      "gasUsed": "137773"
+    },
+    {
+      "label": "T-02: buyer A refund",
+      "functionName": "claimRefund",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "hash": "0xe8f3b70c0fb3ceb5f61f644a803f9636aeeb791cddb5ad6316daac20e19773e8",
+      "blockNumber": "27",
+      "status": "success",
+      "gasUsed": "83743"
+    },
+    {
+      "label": "T-02: buyer B refund",
+      "functionName": "claimRefund",
+      "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "hash": "0x339c596cd9315d8b6779653affb7577b9a8d96a574e6ecb1cc1ca38761cd6b20",
+      "blockNumber": "28",
+      "status": "success",
+      "gasUsed": "66643"
+    },
+    {
+      "label": "T-03: buyer C refund",
+      "functionName": "claimRefund",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "hash": "0xedb099e4307aa5f7c51941bb7966e3af5790827949a19a0e846a65ae80b40764",
+      "blockNumber": "30",
+      "status": "success",
+      "gasUsed": "76350"
+    }
+  ],
+  "checks": [
+    {
+      "id": "T-01 sold-out closes funding",
+      "status": "PASS",
+      "detail": "status AWAITING_ACCEPTANCE immediately at max units"
+    },
+    {
+      "id": "T-04 oversubscription rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 non-merchant acceptance rejected",
+      "status": "PASS",
+      "detail": "reverted with NotMerchant",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 refund on qualifying order rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 proceeds before acceptance rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-01 clearing price",
+      "status": "PASS",
+      "detail": "6 units -> 80 QUSDC (got 80000000)"
+    },
+    {
+      "id": "T-01 merchant entitlement",
+      "status": "PASS",
+      "detail": "480000000 base units"
+    },
+    {
+      "id": "T-04 double merchant withdrawal rejected",
+      "status": "PASS",
+      "detail": "reverted with AlreadyClaimed",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 repeated rebate claim rejected",
+      "status": "PASS",
+      "detail": "reverted with AlreadyClaimed",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 rebate by non-participant rejected",
+      "status": "PASS",
+      "detail": "reverted with NoPosition",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-01 payout balance delta",
+      "status": "PASS",
+      "detail": "+480 QUSDC to fixed payout recipient"
+    },
+    {
+      "id": "T-01 buyer A net cost",
+      "status": "PASS",
+      "detail": "paid exactly 1 x 80"
+    },
+    {
+      "id": "T-01 buyer B net cost",
+      "status": "PASS",
+      "detail": "paid exactly 2 x 80"
+    },
+    {
+      "id": "T-01 buyer C net cost",
+      "status": "PASS",
+      "detail": "paid exactly 3 x 80"
+    },
+    {
+      "id": "T-01 contract holds nothing for order",
+      "status": "PASS",
+      "detail": "withdrawn 600 = deposits 600"
+    },
+    {
+      "id": "T-04 cancel after contribution rejected",
+      "status": "PASS",
+      "detail": "reverted with AlreadyContributed",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 late contribution rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-02 status FAILED_MINIMUM",
+      "status": "PASS",
+      "detail": "funding closed below minimum"
+    },
+    {
+      "id": "T-04 rebate on failed order rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 merchant proceeds on failed order rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-04 repeated refund rejected",
+      "status": "PASS",
+      "detail": "reverted with AlreadyClaimed",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-02 full refunds reconcile",
+      "status": "PASS",
+      "detail": "buyer balances restored exactly"
+    },
+    {
+      "id": "T-04 late acceptance rejected",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-03 status FAILED_ACCEPTANCE",
+      "status": "PASS",
+      "detail": "minimum met but acceptance window expired"
+    },
+    {
+      "id": "T-03 merchant cannot withdraw",
+      "status": "PASS",
+      "detail": "reverted with InvalidStatus",
+      "method": "eth_call simulation (no transaction broadcast)"
+    },
+    {
+      "id": "T-03 refund reconciles",
+      "status": "PASS",
+      "detail": "buyer balance restored exactly"
+    },
+    {
+      "id": "F8 balance covers liabilities",
+      "status": "PASS",
+      "detail": "held 0 >= liabilities 0"
+    }
+  ],
+  "results": {
+    "scenarios": {
+      "T-01": {
+        "orderId": "1",
+        "before": {
+          "contract": "0",
+          "payout": "100000000000",
+          "b": [
+            "100000000000",
+            "100000000000",
+            "100000000000"
+          ]
+        },
+        "after": {
+          "contract": "0",
+          "payout": "100480000000",
+          "b": [
+            "99920000000",
+            "99840000000",
+            "99760000000"
+          ]
+        },
+        "status": "PASS"
+      },
+      "T-02": {
+        "orderId": "2",
+        "before": [
+          "99920000000",
+          "99840000000"
+        ],
+        "after": [
+          "99920000000",
+          "99840000000"
+        ],
+        "status": "PASS"
+      },
+      "T-03": {
+        "orderId": "3",
+        "before": "99760000000",
+        "after": "99760000000",
+        "status": "PASS"
+      }
+    },
+    "liabilities": "0",
+    "contractBalance": "0"
+  }
+}

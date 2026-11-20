@@ -1,0 +1,54 @@
+{
+  "note": "Read-only probes. Results reflect RPC behaviour at the time of the run only.",
+  "testnet": {
+    "chainIdExpected": 1983,
+    "rpc": "https://rpc1testnet.qie.digital/",
+    "checkedAt": "2026-11-20T13:18:57.183Z",
+    "eth_chainId": {
+      "error": "ECONNREFUSED"
+    },
+    "reachable": false
+  },
+  "mainnet": {
+    "chainIdExpected": 1990,
+    "rpc": "https://rpc1mainnet.qie.digital/",
+    "checkedAt": "2026-11-20T13:18:57.939Z",
+    "eth_chainId": 1990,
+    "reachable": true,
+    "chainIdMatches": true,
+    "headBlock": 12043643,
+    "observedSecondsPerBlock": 3.5,
+    "baseFeePerGas": "0x3b9aca00",
+    "gasPriceWei": "1125000000",
+    "getLogs_range_1000": "ok",
+    "getLogs_range_9999": "ok",
+    "getLogs_range_10000": "ok",
+    "getLogs_range_10001": "maximum [from, to] blocks distance: 10000",
+    "opcodes": {
+      "PUSH0_shanghai": true,
+      "TSTORE_cancun": false,
+      "MCOPY_cancun": false
+    }
+  },
+  "qusdc": {
+    "address": "0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5",
+    "chainId": 1990,
+    "hasCode": true,
+    "runtimeBytecodeBytes": 6096,
+    "decimals": 6,
+    "symbol": "QUSDC",
+    "name": "QUSDC",
+    "totalSupplyBaseUnits": "8929088928",
+    "selectorsPresentInBytecode": {
+      "mint": true,
+      "burn": true,
+      "DEFAULT_ADMIN_ROLE": true,
+      "grantRole": true,
+      "pause": false,
+      "paused": false,
+      "blacklist": false
+    },
+    "interpretation": "Selector presence is a heuristic: mint/burn and AccessControl admin functions indicate privileged issuer controls (consistent with a bridged token). Absence of a selector does not prove the capability is absent.",
+    "acceptedAsDeploymentDependency": true
+  }
+}

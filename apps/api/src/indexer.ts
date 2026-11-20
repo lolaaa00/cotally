@@ -115,7 +115,7 @@ export async function runIndexer(db: D1Database, cfg: Config, rpc: Rpc): Promise
       .bind(cfg.chainId, contract)
       .first<{ last_scanned_block: number; last_scanned_hash: string | null }>();
     const startBlock = BigInt(Math.max(cfg.deploymentBlock - 1, 0));
-    let last = cursor ? BigInt(cursor.last_scanned_block) : startBlock;
+    const last = cursor ? BigInt(cursor.last_scanned_block) : startBlock;
 
     // Reorg detection: the block we last committed must still have the same hash.
     if (cursor?.last_scanned_hash) {

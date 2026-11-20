@@ -1,0 +1,154 @@
+"use client";
+import Link from "next/link";
+import { useAccount, usePublicClient, useWriteContract } from "wagmi";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { mockQusdcAbi } from "@cotally/chain";
+import type { Address, PublicClient } from "viem";
+import { readOrderView, useBuyer, useVerifiedDeployment } from "@/hooks/use-chain-reads";
+import { useWalletOrders } from "@/hooks/use-events";
+import { useTxFlow } from "@/hooks/use-tx-flow";
+import { useNetworkStore } from "@/lib/store";
+import { deploymentFor, tokenSymbol } from "@/lib/config";
+import { orderHref, receiptHref } from "@/lib/order-id";
+import { relativeTime } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
+import { Alert } from "./ui/alert";
+import { Skeleton } from "./ui/skeleton";
+import { Button } from "./ui/button";
+import { Amount } from "./amount";
+import { StatusBadge } from "./status-badge";
+import { WalletButton, NetworkGuard } from "./wallet";
+import { TxStatus } from "./tx-status";
+
+function useOrderViews(chainId: number, ids: bigint[]) {
+  const dep = deploymentFor(chainId);
+  const client = usePublicClient({ chainId: chainId as never }) as PublicClient | undefined;
+  return useQuery({
+    queryKey: ["order-views", chainId, ids.map(String).join(",")],
+    enabled: Boolean(client && dep?.ordersAddress && ids.length),
+    refetchInterval: 20_000,
+    queryFn: () => Promise.all(ids.slice(0, 50).map((id) => readOrderView(client!, chainId, dep!.ordersAddress!, id))),
+  });
+}
+
+function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: bigint; account: Address }) {
+  const views = useOrderViews(chainId, [orderId]);
+  const buyer = useBuyer(chainId, orderId, account);
+  const o = views.data?.[0];
+  const b = buyer.data;
+  const sym = tokenSymbol(chainId);
+  if (!o || !b) return <Skeleton className="h-16" />;
+  const claimable = b.claimableRebate + b.claimableRefund;
+  return (
+    <li className="grid gap-2 border-t py-3 text-sm first:border-0 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-center" data-testid={`buyer-row-${orderId}`}>
+      <div className="space-y-1">
+        <Link className="font-medium hover:underline" href={orderHref(chainId, orderId)}>Order #{orderId.toString()}</Link>
+        <div><StatusBadge status={o.status} /></div>
+      </div>
+      <div><span className="text-xs text-muted-foreground sm:hidden">Units </span><span className="tabular">{b.units}</span></div>
+      <div><span className="text-xs text-muted-foreground">Deposited </span><Amount value={b.deposited} symbol={sym} /></div>
+      <div>
+        <span className="text-xs text-muted-foreground">{o.accepted ? "Final price " : "Provisional "}</span>
+        <Amount value={o.currentPrice} />
+      </div>
+      <div className="flex flex-col items-start gap-1 sm:items-end">
+        {claimable > 0n ? (
+          <Link href={orderHref(chainId, orderId)} className="text-sm font-medium text-primary">Claim <Amount value={claimable} symbol={sym} /></Link>
+        ) : b.rebateClaimed || b.refundClaimed ? (
+          <span className="text-xs text-success">{b.refundClaimed ? "Refund claimed" : "Rebate claimed"}</span>
+        ) : (
+          <span className="text-xs text-muted-foreground">Nothing claimable now</span>
+        )}
+        <Link href={receiptHref(chainId, orderId)} className="text-xs text-muted-foreground hover:underline">Receipt</Link>
+      </div>
+    </li>
+  );
+}
+
+function MerchantRows({ chainId, ids }: { chainId: number; ids: bigint[] }) {
+  const views = useOrderViews(chainId, ids);
+  const sym = tokenSymbol(chainId);
+  if (views.isLoading) return <Skeleton className="h-24" />;
+  return (
+    <ul>
+      {views.data?.map((o) => (
+        <li key={o.orderId.toString()} className="grid gap-2 border-t py-3 text-sm first:border-0 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-center" data-testid={`merchant-row-${o.orderId}`}>
+          <div className="space-y-1">
+            <Link href={orderHref(chainId, o.orderId)} className="font-medium hover:underline">Order #{o.orderId.toString()}</Link>
+            <div><StatusBadge status={o.status} /></div>
+          </div>
+          <div className="tabular">{o.totalUnits} / {o.maxUnits} units <span className="text-xs text-muted-foreground">(min {o.minUnits})</span></div>
+          <div>
+            {o.status === "AWAITING_ACCEPTANCE" ? <span className="text-xs text-warning">Accept {relativeTime(o.acceptanceDeadline)}</span> : null}
+            {o.status === "OPEN" ? <span className="text-xs text-muted-foreground">Funding closes {relativeTime(o.fundingDeadline)}</span> : null}
+            {o.accepted ? <span className="text-xs">{o.merchantClaimed ? "Withdrawn " : "Claimable "}<Amount value={o.merchantEntitlement} symbol={sym} /></span> : null}
+          </div>
+          <Link href={orderHref(chainId, o.orderId)} className="text-sm font-medium text-primary">Manage</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TestFaucet({ chainId }: { chainId: number }) {
+  const dep = deploymentFor(chainId);
+  const verified = useVerifiedDeployment(chainId);
+  const qc = useQueryClient();
+  const { writeContractAsync } = useWriteContract();
+  const tx = useTxFlow({ key: `faucet:${chainId}`, chainId, onConfirmed: () => qc.invalidateQueries({ queryKey: ["buyer"] }) });
+  if (!dep || dep.isProductionValue || verified.data?.state !== "verified") return null;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Test tokens</CardTitle>
+        <CardDescription>MockQUSDC is a valueless test token on {dep.label}. It is not QUSDC.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <NetworkGuard chainId={chainId}>
+          <Button variant="outline" onClick={() => tx.run(() => writeContractAsync({ chainId: chainId as never, address: dep.tokenAddress!, abi: mockQusdcAbi, functionName: "faucet", args: [1_000n * 1_000_000n] }))} data-testid="faucet">
+            Mint 1,000 test mQUSDC
+          </Button>
+        </NetworkGuard>
+        <TxStatus state={tx.state} chainId={chainId} successText="Test tokens minted to your wallet." onReset={tx.reset} />
+      </CardContent>
+    </Card>
+  );
+}
+
+export function Dashboard() {
+  const { address } = useAccount();
+  const chainId = useNetworkStore((s) => s.viewChainId);
+  const dep = deploymentFor(chainId);
+  const orders = useWalletOrders(chainId, address);
+  if (!address) {
+    return (
+      <Card className="p-8 text-center">
+        <p className="font-medium">Connect a wallet to see your orders</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your positions are read directly from the contract; no account or sign-in is needed.</p>
+        <div className="mt-4 flex justify-center"><WalletButton /></div>
+      </Card>
+    );
+  }
+  if (!dep?.ordersAddress) return <Alert variant="info" title={`COTALLY is not deployed on ${dep?.label ?? "this network"}`}>{dep?.disabledReason}</Alert>;
+  return (
+    <div className="space-y-6">
+      {orders.data && !orders.data.complete ? <Alert variant="warning">Scanned only the most recent blocks directly from the chain because the indexer is unavailable. Older orders may be missing — open them by link.</Alert> : null}
+      <p className="text-xs text-muted-foreground" data-testid="dashboard-source">Order list source: {orders.data?.source === "indexer" ? "indexer (fresh)" : "direct chain logs"}. Balances and claimable amounts are always live contract reads.</p>
+      <Card>
+        <CardHeader><CardTitle>Orders you joined</CardTitle></CardHeader>
+        <CardContent>
+          {orders.isLoading ? <Skeleton className="h-24" /> : orders.isError ? <Alert variant="danger">Could not load your orders from the API or the chain.</Alert> : orders.data!.asBuyer.length === 0 ? <p className="text-sm text-muted-foreground">You have not joined any orders on {dep.label}.</p> : (
+            <ul>{orders.data!.asBuyer.map((id) => <BuyerRow key={id.toString()} chainId={chainId} orderId={id} account={address} />)}</ul>
+          )}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader><CardTitle>Offers you created</CardTitle></CardHeader>
+        <CardContent>
+          {orders.isLoading ? <Skeleton className="h-24" /> : orders.data && orders.data.asMerchant.length > 0 ? <MerchantRows chainId={chainId} ids={orders.data.asMerchant} /> : <p className="text-sm text-muted-foreground">No offers created from this wallet on {dep.label}. <Link href="/create" className="text-primary underline">Create one</Link>.</p>}
+        </CardContent>
+      </Card>
+      <TestFaucet chainId={chainId} />
+    </div>
+  );
+}

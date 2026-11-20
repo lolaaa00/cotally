@@ -369,6 +369,23 @@ export function createApp(deps: AppDeps = {}) {
     });
   });
 
+  app.get("/wallets/:wallet/orders", async (c) => {
+    const p = parse(z.object({ wallet: hexAddress }), c.req.param());
+    const q = parse(z.object({ chainId: z.coerce.number().int() }), c.req.query());
+    if (!p.ok || !q.ok) return fail(c, "BAD_REQUEST", !p.ok ? p.message : (q as { message: string }).message);
+    const bad = checkChain(c, q.data.chainId);
+    if (bad) return fail(c, "BAD_REQUEST", bad);
+    const cfg = c.var.cfg;
+    const w = p.data.wallet.toLowerCase();
+    const rows = await c.env.DB.prepare(
+      `SELECT DISTINCT order_id, event_name FROM chain_events WHERE chain_id=?1 AND contract_address=?2 AND actor=?3 AND event_name IN ('OrderJoined','OrderCreated') ORDER BY CAST(order_id AS INTEGER) DESC LIMIT 200`,
+    )
+      .bind(cfg.chainId, cfg.contractAddress, w)
+      .all<{ order_id: string; event_name: string }>();
+    const uniq = (name: string) => [...new Set(rows.results.filter((r) => r.event_name === name).map((r) => r.order_id))];
+    return ok(c, { asBuyer: uniq("OrderJoined"), asMerchant: uniq("OrderCreated") }, { indexer: await indexerFreshness(c) });
+  });
+
   app.get("/metrics/public", async (c) => {
     const q = parse(z.object({ chainId: z.coerce.number().int() }), c.req.query());
     if (!q.ok) return fail(c, "BAD_REQUEST", q.message);

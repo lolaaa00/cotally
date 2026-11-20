@@ -1,0 +1,58 @@
+{
+  "environment": "local",
+  "chainId": 31337,
+  "rpcUrl": "http://127.0.0.1:8546",
+  "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "paymentToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "paymentTokenKind": "MockQUSDC (local test only)",
+  "deploymentTransaction": "0x184c5e8c35cf4b7cd418f8c843144c8b3f17734fdb5a8417c0bec6f03be067ee",
+  "deploymentBlock": 2,
+  "tokenDeploymentTransaction": "0x67f1adb384992b9b09c48dea78f94d3ab1c1a6c433b988b7c739b5458481d955",
+  "solcVersion": "0.8.28+commit.7893614a",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "shanghai",
+  "abiSha256": "e100625ce1a076729d2ea37264d85f7eca420fb8d0838fc25d24449db136aaee",
+  "creationBytecodeSha256": "288047a94f55ff47b9032ac6c07ae7b52bd570cdda52b7848e3c5b717e8b71bd",
+  "deployedBytecodeSha256": "fca9274a639ea2710be2d89d7b63615ccc91d095393c5861133000140a2de6a3",
+  "immutableReferences": {
+    "1847": [
+      {
+        "length": 32,
+        "start": 700
+      },
+      {
+        "length": 32,
+        "start": 1519
+      },
+      {
+        "length": 32,
+        "start": 1639
+      },
+      {
+        "length": 32,
+        "start": 1712
+      },
+      {
+        "length": 32,
+        "start": 2573
+      },
+      {
+        "length": 32,
+        "start": 3038
+      },
+      {
+        "length": 32,
+        "start": 3750
+      },
+      {
+        "length": 32,
+        "start": 6674
+      }
+    ]
+  },
+  "sourceCommit": "c314d83639385b6676ce5a96c3168f8d385cfe6c",
+  "deployedAt": "2026-11-20T13:17:53.862Z"
+}

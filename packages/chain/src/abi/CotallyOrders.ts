@@ -992,7 +992,7 @@ export const cotallyOrdersAbi = [
           }
         ],
         "internalType": "struct CotallyOrders.Tier[]",
-        "name": "",
+        "name": "out",
         "type": "tuple[]"
       }
     ],

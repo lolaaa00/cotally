@@ -1,0 +1,158 @@
+"use client";
+import { useState } from "react";
+import { useAccount, usePublicClient, useWriteContract } from "wagmi";
+import { useQueryClient } from "@tanstack/react-query";
+import { cotallyOrdersAbi, erc20Abi } from "@cotally/chain";
+import { depositFor, formatTokenAmount, nextTier, priceAtUnits, rebateFor } from "@cotally/shared";
+import type { PublicClient } from "viem";
+import { formatEther } from "viem";
+import { useBuyer, readOrderView, type OrderView, type VerifiedDeployment } from "@/hooks/use-chain-reads";
+import { useTxFlow } from "@/hooks/use-tx-flow";
+import { friendlyError } from "@/lib/errors";
+import { tokenSymbol } from "@/lib/config";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Button } from "../ui/button";
+import { Input, Label } from "../ui/input";
+import { Alert } from "../ui/alert";
+import { Amount } from "../amount";
+import { TxStatus } from "../tx-status";
+import { NetworkGuard, WalletButton } from "../wallet";
+import { AddressDisplay } from "../address";
+
+export function Checkout({ o, verified }: { o: OrderView; verified: VerifiedDeployment }) {
+  const { address, chainId: walletChain } = useAccount();
+  const client = usePublicClient({ chainId: o.chainId as never }) as PublicClient | undefined;
+  const qc = useQueryClient();
+  const buyer = useBuyer(o.chainId, o.orderId, address);
+  const { writeContractAsync } = useWriteContract();
+  const [qtyText, setQtyText] = useState("1");
+  const [ack, setAck] = useState(false);
+  const [preflight, setPreflight] = useState<string | null>(null);
+  const sym = tokenSymbol(o.chainId);
+  const refresh = async () => {
+    await qc.invalidateQueries({ queryKey: ["order", o.chainId] });
+    await qc.invalidateQueries({ queryKey: ["buyer", o.chainId] });
+  };
+  const approveTx = useTxFlow({ key: `approve:${o.chainId}:${o.orderId}:${address ?? ""}`, chainId: o.chainId, onConfirmed: refresh });
+  const joinTx = useTxFlow({ key: `join:${o.chainId}:${o.orderId}:${address ?? ""}`, chainId: o.chainId, onConfirmed: refresh });
+
+  const remaining = o.maxUnits - o.totalUnits;
+  const qty = /^\d{1,5}$/.test(qtyText) ? Number(qtyText) : NaN;
+  const qtyError = !Number.isInteger(qty) || qty < 1 ? "Enter a whole number of units (at least 1)" : qty > remaining ? `Only ${remaining} unit${remaining === 1 ? "" : "s"} remain` : null;
+  const deposit = qtyError ? 0n : depositFor(o.baseUnitPrice, qty);
+  const priceIfClosedNow = qtyError ? o.currentPrice : priceAtUnits(o.baseUnitPrice, o.tiers, o.totalUnits + qty);
+  const potentialRebate = qtyError ? 0n : rebateFor(o.baseUnitPrice, priceIfClosedNow, qty);
+  const nt = nextTier(o.tiers, o.totalUnits + (qtyError ? 0 : qty));
+
+  if (verified.state !== "verified") {
+    return (
+      <Alert variant="warning" title="Checkout disabled on this network">
+        {verified.state === "loading" ? "Verifying contract deployment…" : verified.reason}
+      </Alert>
+    );
+  }
+
+  const b = buyer.data;
+  const needsApproval = b ? b.allowance < deposit : true;
+  const insufficient = b ? b.tokenBalance < deposit : false;
+  const noGas = b ? b.nativeBalance === 0n : false;
+  const busy = ["signing", "pending"].includes(approveTx.state.phase) || ["signing", "pending"].includes(joinTx.state.phase);
+
+  async function recheck(): Promise<string | null> {
+    if (!client || !address) return "Wallet not connected";
+    // Re-read live state immediately before asking for a signature (05_SECURITY §4).
+    const fresh = await readOrderView(client, o.chainId, o.contract, o.orderId);
+    if (fresh.status !== "OPEN") return "This order is no longer open for funding. The page has been refreshed.";
+    if (qty > fresh.maxUnits - fresh.totalUnits) return `Only ${fresh.maxUnits - fresh.totalUnits} units remain now.`;
+    if (fresh.baseUnitPrice !== o.baseUnitPrice) return "On-chain terms differ from what is displayed. Reload the page.";
+    return null;
+  }
+
+  async function approve() {
+    setPreflight(null);
+    const problem = await recheck();
+    if (problem) { setPreflight(problem); await refresh(); return; }
+    await approveTx.run(() =>
+      writeContractAsync({ chainId: o.chainId as never, address: verified.state === "verified" ? verified.token : "0x", abi: erc20Abi, functionName: "approve", args: [o.contract, deposit] }),
+    );
+  }
+
+  async function join() {
+    setPreflight(null);
+    const problem = await recheck();
+    if (problem) { setPreflight(problem); await refresh(); return; }
+    try {
+      await client!.simulateContract({ account: address!, address: o.contract, abi: cotallyOrdersAbi, functionName: "joinOrder", args: [o.orderId, qty] });
+    } catch (e) {
+      setPreflight(friendlyError(e).message);
+      return;
+    }
+    await joinTx.run(() => writeContractAsync({ chainId: o.chainId as never, address: o.contract, abi: cotallyOrdersAbi, functionName: "joinOrder", args: [o.orderId, qty] }));
+  }
+
+  return (
+    <Card data-testid="checkout">
+      <CardHeader>
+        <CardTitle>Join this order</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4 text-sm">
+        <div className="space-y-1.5">
+          <Label htmlFor="qty">Units</Label>
+          <Input id="qty" inputMode="numeric" value={qtyText} onChange={(e) => setQtyText(e.target.value.trim())} aria-invalid={Boolean(qtyError)} aria-describedby="qty-help" data-testid="qty-input" />
+          <p id="qty-help" className={qtyError ? "text-xs text-danger" : "text-xs text-muted-foreground"} role={qtyError ? "alert" : undefined}>
+            {qtyError ?? `${remaining} of ${o.maxUnits} units remaining`}
+          </p>
+        </div>
+        <dl className="space-y-2 rounded-lg bg-muted p-3">
+          <div className="flex justify-between gap-2"><dt>Your deposit now</dt><dd className="font-semibold" data-testid="deposit-amount"><Amount value={deposit} symbol={sym} /></dd></div>
+          <div className="flex justify-between gap-2 text-muted-foreground"><dt>Price if funding closed with your units</dt><dd><Amount value={priceIfClosedNow} symbol={sym} /></dd></div>
+          <div className="flex justify-between gap-2 text-muted-foreground"><dt>Potential rebate (not guaranteed)</dt><dd data-testid="potential-rebate"><Amount value={potentialRebate} symbol={sym} /></dd></div>
+          {nt ? <p className="text-xs text-muted-foreground">Next tier: {nt.thresholdUnits} total units → {formatTokenAmount(nt.pricePerUnit)} {sym} per unit.</p> : null}
+        </dl>
+        <p className="text-xs text-muted-foreground">
+          Your deposit is {formatTokenAmount(deposit)} {sym}. The discount is provisional until funding closes and the merchant accepts. You may have to return to claim a rebate or refund, which requires QIE gas. Merchant acceptance does not confirm delivery.
+        </p>
+
+        {!address ? (
+          <div className="space-y-2">
+            <p>Connect a wallet to join. Browsing needs no wallet.</p>
+            <WalletButton />
+          </div>
+        ) : (
+          <NetworkGuard chainId={o.chainId}>
+            {b ? (
+              <dl className="grid grid-cols-2 gap-2 text-xs">
+                <dt className="text-muted-foreground">Your {sym} balance</dt><dd className="text-right" data-testid="token-balance"><Amount value={b.tokenBalance} /></dd>
+                <dt className="text-muted-foreground">Approved for COTALLY</dt><dd className="text-right" data-testid="allowance"><Amount value={b.allowance} /></dd>
+                <dt className="text-muted-foreground">QIE for gas</dt><dd className="text-right tabular">{Number(formatEther(b.nativeBalance)).toFixed(4)}</dd>
+              </dl>
+            ) : null}
+            <div className="space-y-1 text-xs text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-1">You will sign for contract <AddressDisplay address={o.contract} chainId={o.chainId} label="COTALLY contract" /> on chain {o.chainId}</p>
+              <p className="flex flex-wrap items-center gap-1">Token <AddressDisplay address={verified.token} chainId={o.chainId} label="token" /> ({verified.symbol})</p>
+            </div>
+            {insufficient ? <Alert variant="danger" title="Insufficient token balance">You need <Amount value={deposit} symbol={sym} /> but hold <Amount value={b!.tokenBalance} symbol={sym} />.{o.chainId !== 1990 ? " On Testnet, use the MockQUSDC faucet on the dashboard." : ""}</Alert> : null}
+            {noGas ? <Alert variant="warning" title="No QIE for gas">Approvals and deposits need native QIE for fees.{o.chainId === 1983 ? " Get Testnet QIE from https://www.qie.digital/faucet." : ""}</Alert> : null}
+            <label className="flex items-start gap-2 text-xs">
+              <input type="checkbox" className="mt-0.5" checked={ack} onChange={(e) => setAck(e.target.checked)} data-testid="risk-ack" />
+              <span>I understand the final price depends on the final funded quantity, the order can fail (then I claim a refund), and on-chain acceptance does not guarantee delivery.</span>
+            </label>
+            {preflight ? <Alert variant="warning" live>{preflight}</Alert> : null}
+            <div className="flex flex-col gap-2 sm:flex-row">
+              {needsApproval ? (
+                <Button className="flex-1" disabled={Boolean(qtyError) || insufficient || busy || !ack || walletChain !== o.chainId} onClick={approve} data-testid="approve-button">
+                  1. Approve exactly {formatTokenAmount(deposit)} {sym}
+                </Button>
+              ) : null}
+              <Button className="flex-1" disabled={Boolean(qtyError) || insufficient || needsApproval || busy || !ack || walletChain !== o.chainId} onClick={join} data-testid="join-button">
+                {needsApproval ? "2. " : ""}Deposit and join
+              </Button>
+            </div>
+            <TxStatus state={approveTx.state} chainId={o.chainId} successText="Approval confirmed. You can now deposit." onReset={approveTx.reset} onRecheck={approveTx.recheck} />
+            <TxStatus state={joinTx.state} chainId={o.chainId} successText="Deposit confirmed on-chain. Your position below was re-read from the contract." onReset={joinTx.reset} onRecheck={joinTx.recheck} />
+          </NetworkGuard>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

@@ -8,7 +8,7 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "coverage": "hardhat test --coverage",
-    "lint": "solhint \"contracts/**/*.sol\"",
+    "lint": "solhint --max-warnings 0 \"contracts/**/*.sol\" && eslint test test-utils scripts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

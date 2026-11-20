@@ -7,7 +7,6 @@ import { USDC, Status } from "../test-utils/helpers.js";
 async function withToken(contractName: "FeeOnTransferToken" | "FalseReturnToken" | "PausableMockToken" | "NoReturnToken" | "ReentrantToken" | "DecimalsToken", args: unknown[] = []) {
   const { viem, networkHelpers } = await network.create();
   const [deployer, merchant, payout, b1, b2] = await viem.getWalletClients();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const token: any = await viem.deployContract(contractName as any, args as any);
   const orders = await viem.deployContract("CotallyOrders", [token.address]);
   for (const b of [b1, b2]) {
