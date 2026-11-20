@@ -1,0 +1,14 @@
+{
+  "CotallyOrders": {
+    "abiSha256": "e100625ce1a076729d2ea37264d85f7eca420fb8d0838fc25d24449db136aaee",
+    "bytecodeSha256": "288047a94f55ff47b9032ac6c07ae7b52bd570cdda52b7848e3c5b717e8b71bd",
+    "deployedBytecodeSha256": "fca9274a639ea2710be2d89d7b63615ccc91d095393c5861133000140a2de6a3",
+    "inputSourceName": "project/contracts/CotallyOrders.sol"
+  },
+  "MockQUSDC": {
+    "abiSha256": "3f9b9031b01ad86214590f79173538034935bf6778114bc4b8bb5e1602be8b78",
+    "bytecodeSha256": "a4b2382ba4b9d92a619eba705e3490bc5f4b837de34f23e3457f811af7821327",
+    "deployedBytecodeSha256": "8fae9bda10957a0a181c0c0b97b090f730a64b837896ded0a73b6357566e0b14",
+    "inputSourceName": "project/contracts/MockQUSDC.sol"
+  }
+}

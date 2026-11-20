@@ -1,0 +1,52 @@
+{
+  "name": "cotally",
+  "version": "0.1.0",
+  "private": true,
+  "description": "COTALLY — merchant-committed group procurement with deterministic on-chain settlement on QIE.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/chain",
+    "packages/contracts",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "setup:check": "node scripts/check-setup.mjs",
+    "setup:env": "node scripts/setup-env.mjs",
+    "clean": "node scripts/clean.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace=packages/contracts && npm run build --workspace=packages/shared && npm run build --workspace=packages/chain && npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "build:web": "npm run build --workspace=apps/web",
+    "lint": "node scripts/run-all.mjs lint",
+    "typecheck": "node scripts/run-all.mjs typecheck",
+    "test": "node scripts/run-all.mjs test",
+    "test:contracts": "npm run test --workspace=packages/contracts",
+    "test:coverage": "npm run coverage --workspace=packages/contracts",
+    "test:integration": "node scripts/local-lifecycle.mjs",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "test:security": "node scripts/security-check.mjs",
+    "test:all": "node scripts/test-all.mjs",
+    "db:migrate:local": "npm run db:migrate:local --workspace=apps/api",
+    "db:migrate:remote": "npm run db:migrate:remote --workspace=apps/api",
+    "deploy:local": "node scripts/deploy-local.mjs",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "verify:testnet": "node scripts/verify-testnet.mjs",
+    "smoke:testnet": "node scripts/testnet-lifecycle.mjs",
+    "deploy:api": "node scripts/deploy-cloudflare.mjs api",
+    "deploy:pages": "node scripts/deploy-cloudflare.mjs pages",
+    "prepare:mainnet": "node scripts/prepare-mainnet.mjs",
+    "deploy:mainnet": "node scripts/deploy-mainnet.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "release:report": "node scripts/release-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "typescript": "5.9.3"
+  }
+}

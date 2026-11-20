@@ -1,0 +1,23 @@
+{
+  "environment": "mainnet",
+  "chainId": 1990,
+  "status": "NOT_DEPLOYED",
+  "contractAddress": null,
+  "paymentToken": null,
+  "paymentTokenKind": "QUSDC (bridged USDC on QIE)",
+  "deploymentTransaction": null,
+  "deploymentBlock": null,
+  "tokenDeploymentTransaction": null,
+  "sourceCommit": null,
+  "compilerVersion": null,
+  "optimizer": null,
+  "evmVersion": null,
+  "abiSha256": null,
+  "runtimeBytecodeSha256": null,
+  "constructorArgs": null,
+  "sourceVerification": "NOT_RUN",
+  "deployedAt": null,
+  "rpcUrl": null,
+  "canary": "NOT_RUN",
+  "notes": "No deployment has been performed. This file is overwritten only by scripts/deploy-mainnet.mjs after a successful, receipt-verified deployment."
+}

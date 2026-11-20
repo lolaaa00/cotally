@@ -1,0 +1,31 @@
+node_modules/
+.DS_Store
+*.zip
+# env / secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+# build
+apps/web/.next/
+apps/web/out/
+apps/api/dist/
+packages/*/dist/
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/coverage/
+packages/contracts/types/
+.wrangler/
+apps/api/.wrangler/
+# test output
+test-results/
+playwright-report/
+tests/e2e/.artifacts/
+coverage/
+*.tsbuildinfo
+# local evidence scratch (real evidence lives in evidence/)
+evidence/local/runtime/
