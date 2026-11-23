@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-20T22:58:36.022Z",
-  "sourceCommit": "791a46a42e32a45c03f96bcfed46c3c6388db48f",
+  "generatedAt": "2026-11-23T16:41:53.822Z",
+  "sourceCommit": "d47b0bb4d025254807d3155d581d5f33ae536929",
   "blockers": [
     {
       "requirement": "QIE_TESTNET_DEPLOYER_PRIVATE_KEY",

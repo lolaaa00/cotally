@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-20T22:58:35.957Z from `evidence/release-status.json` · commit `791a46a42e32a45c03f96bcfed46c3c6388db48f` (uncommitted changes present)
+Generated 2026-11-23T16:41:53.814Z from `evidence/release-status.json` · commit `d47b0bb4d025254807d3155d581d5f33ae536929`
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -15,16 +15,17 @@ Generated 2026-11-20T22:58:35.957Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":47} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested bf9f4fba196c610e223b915ea2300f4dbdbca4de; HEAD 791a46a42e32a45c03f96bcfed46c3c6388db48f; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested b3a641a65283b0fe63fa4f61ba2f917b1223b597; HEAD d47b0bb4d025254807d3155d581d5f33ae536929; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
-| PASS | No open Critical/High in docs/security/FINDINGS.md |  |
+| FAIL | No open Critical/High in docs/security/FINDINGS.md |  |
 | BLOCKED | Independent professional security review | External requirement; automated checks are not an audit |
 | PASS | QIE Testnet RPC reachable from the release environment | chain 1983 |
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at b3a641a65283b0fe63fa4f61ba2f917b1223b597 |
 | BLOCKED | Read-only Mainnet preflight |  |
 | NOT_RUN | Authorised Mainnet deployment |  |
 | NOT_RUN | Mainnet source verification |  |
@@ -42,14 +43,14 @@ Generated 2026-11-20T22:58:35.957Z from `evidence/release-status.json` · commit
 
 ## Local test counts
 
-- build: PASS (53s) {}
-- typecheck: PASS (40s) {}
-- lint: PASS (33s) {}
-- test:contracts: PASS (74s) {"nodeTestPassing":48}
-- test:unit: PASS (28s) {"vitestPassed":47}
-- test:integration: PASS (15s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (43s) {}
-- test:e2e: PASS (221s) {"playwrightPassed":13}
+- build: PASS (27s) {}
+- typecheck: PASS (23s) {}
+- lint: PASS (18s) {}
+- test:contracts: PASS (26s) {"nodeTestPassing":48}
+- test:unit: PASS (19s) {"vitestPassed":47}
+- test:integration: PASS (5s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
+- test:security: PASS (7s) {}
+- test:e2e: PASS (57s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 
