@@ -2,7 +2,7 @@
 import { createPublicClient, http, encodeDeployData, formatEther, getAddress, isAddress } from "viem";
 import { readFile } from "node:fs/promises";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
-import { loadEnvFile, loadArtifact, buildInfo, gitCommit, readJson, writeJson, log, r } from "./lib/common.mjs";
+import { loadEnvFile, loadArtifact, buildInfo, gitCommit, readJson, writeJson, log, r, testnetWaiver, codeChangedSince } from "./lib/common.mjs";
 
 export async function mainnetReadiness() {
   await loadEnvFile();
@@ -55,7 +55,11 @@ export async function mainnetReadiness() {
   const openHigh = /\|\s*(Critical|High)\s*\|[^\n]*\|\s*Open\s*\|/i.test(findings);
   add("no-open-critical-high", findings.length > 0 && !openHigh, findings ? (openHigh ? "Open Critical/High finding present" : "No open Critical/High findings recorded") : "docs/security/FINDINGS.md missing");
   const tn = await readJson("evidence/testnet/balance-reconciliation.json");
-  add("testnet-verified", tn?.status === "PASS", `Testnet lifecycle evidence status: ${tn?.status ?? "missing"}`);
+  const waiver = await testnetWaiver();
+  if (tn?.status !== "PASS" && waiver.waived) checks.push({ id: "testnet-verified", status: "WAIVED", detail: `NOT verified on Testnet. ${waiver.detail}` });
+  else add("testnet-verified", tn?.status === "PASS", `Testnet lifecycle evidence status: ${tn?.status ?? "missing"} (${waiver.detail})`);
+  const local = await readJson("evidence/local/test-results.json");
+  add("local-gate", Boolean(local?.steps?.length >= 8 && local.steps.every((s) => s.status === "PASS") && !local.workingTreeDirty && codeChangedSince(local.sourceCommit).length === 0), `full local gate at ${local?.sourceCommit ?? "never"}`);
   const mm = await readJson("packages/chain/deployments/mainnet.json");
   add("mainnet-manifest-clean", mm?.status === "NOT_DEPLOYED" || mm?.paymentToken === MAINNET_QUSDC_ADDRESS, `mainnet manifest status ${mm?.status}`);
   add("no-mock-on-mainnet", !mm?.paymentToken || mm.paymentToken === MAINNET_QUSDC_ADDRESS, "Mainnet payment token must be official QUSDC; MockQUSDC is never deployed to 1990");

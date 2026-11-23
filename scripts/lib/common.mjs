@@ -70,14 +70,35 @@ export async function buildInfo() {
 
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
+/** `dirty` ignores evidence/, which the tooling itself rewrites; any code, config or manifest change still counts. */
 export function gitCommit() {
   try {
     const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
-    const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }).trim().length > 0;
+    const dirty = execFileSync("git", ["status", "--porcelain", "--", ".", ":(exclude)evidence"], { cwd: ROOT, encoding: "utf8" }).trim().length > 0;
     return { sha, dirty };
   } catch {
     return { sha: null, dirty: true };
   }
+}
+
+/** Code files changed between a recorded commit and HEAD (docs/evidence excluded). Non-empty = evidence is stale. */
+export function codeChangedSince(sha) {
+  try {
+    return execFileSync("git", ["diff", "--name-only", sha, "HEAD", "--", ".", ":(exclude)evidence", ":(exclude)docs", ":(exclude)*.md"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+  } catch {
+    return ["(git diff failed)"];
+  }
+}
+
+/** A Testnet waiver is a recorded owner decision. It never turns Testnet into PASS and needs a current, clean fork rehearsal. */
+export async function testnetWaiver() {
+  const w = await readJson("docs/decisions/testnet-waiver.json");
+  const f = await readJson("evidence/mainnet/fork-rehearsal.json");
+  if (w?.status !== "WAIVED") return { waived: false, detail: "no recorded owner waiver" };
+  if (f?.status !== "PASS" || f.workingTreeDirty || !f.sourceCommit) return { waived: false, detail: "waiver recorded, but no clean passing Mainnet-fork rehearsal" };
+  const changed = codeChangedSince(f.sourceCommit);
+  if (changed.length) return { waived: false, detail: `fork rehearsal is stale: ${changed.slice(0, 3).join(", ")}` };
+  return { waived: true, detail: `owner waiver ${w.decidedAt}; fork rehearsal PASS at ${f.sourceCommit}` };
 }
 
 export async function writeJson(rel, data) {

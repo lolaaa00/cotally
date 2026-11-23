@@ -6,7 +6,7 @@ import { writeJson, log } from "./common.mjs";
 export const TESTNET_RPC = () => process.env.QIE_TESTNET_RPC_URL || "https://rpc1testnet.qie.digital/";
 
 /**
- * Pick the first reachable official QIE Testnet endpoint that reports chain 1983. An explicitly configured
+ * Pick the first reachable qie.digital Testnet endpoint that reports chain 1983. Only rpc1testnet is documented by QIE; rpc2–5 are inferred. An explicitly configured
  * QIE_TESTNET_RPC_URL is tried first. (rpc1–3testnet timed out repeatedly on 2026-11-20; rpc4/5 answered.)
  */
 export async function resolveTestnetRpc() {

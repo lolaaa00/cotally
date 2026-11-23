@@ -19,7 +19,7 @@ export default function TermsPage() {
         <li>It does not verify merchant identity. Merchant profiles are self-described and unverified.</li>
         <li>It does not guarantee delivery, quality or fulfilment. Merchant acceptance is not evidence of delivery.</li>
         <li>It does not arbitrate disputes or reverse confirmed transactions.</li>
-        <li>It cannot protect against loss caused by the payment token itself (for example, if bridged QUSDC is paused, frozen, depegged or compromised).</li>
+        <li>It cannot protect against loss caused by the payment token itself (for example, a depeg or bridge failure). QUSDC&apos;s code also lets accounts holding its vault role burn tokens from any address, including deposits held by COTALLY. If that happened, refunds and payouts could fail and COTALLY could not prevent it.</li>
       </ul>
       <h2>Merchant responsibilities</h2>
       <p>Merchants are solely responsible for the accuracy of their offer description, for delivering what they sell, and for complying with consumer, tax and payment laws in their jurisdictions.</p>

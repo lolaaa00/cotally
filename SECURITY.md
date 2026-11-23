@@ -28,7 +28,7 @@ Threat analysis follows `COTALLY_SPEC_PACK/05_SECURITY_THREAT_MODEL.md`. Finding
 ## Residual risks (disclosed in product)
 
 1. A merchant can accept, withdraw and not deliver.
-2. QUSDC is bridged USDC with privileged issuer roles (mint, burn and AccessControl selectors were observed in its bytecode). A freeze or pause would block transfers, including claims.
+2. QUSDC is bridged USDC. Its verified code lets a `VAULT_ROLE` holder burn tokens from **any** address, including COTALLY's pool, and one admin account can grant that role. If that happened, claims would fail and COTALLY could not stop it (finding F-04, open).
 3. QIE RPC or chain availability. During this build, the Testnet RPC refused connections for hours.
 4. Phishing through look-alike links. The UI shows the full chain, contract and token before signing.
 

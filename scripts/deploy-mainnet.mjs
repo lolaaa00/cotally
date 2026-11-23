@@ -7,7 +7,7 @@
 import { createPublicClient, createWalletClient, http, getAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS } from "../packages/chain/dist/index.js";
-import { loadArtifact, buildInfo, gitCommit, writeJson, log, fail, sha256 } from "./lib/common.mjs";
+import { loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256 } from "./lib/common.mjs";
 import { mainnetReadiness } from "./prepare-mainnet.mjs";
 
 const broadcast = process.argv.includes("--broadcast");
@@ -22,6 +22,10 @@ if (readiness.status !== "MAINNET_CANDIDATE") fail("Mainnet readiness is not MAI
 const key = process.env.QIE_MAINNET_DEPLOYER_PRIVATE_KEY?.trim();
 if (!key || !/^0x[0-9a-fA-F]{64}$/.test(key)) fail("QIE_MAINNET_DEPLOYER_PRIVATE_KEY not provided for this invocation");
 const account = privateKeyToAccount(key);
+if (key.toLowerCase() === process.env.QIE_TESTNET_DEPLOYER_PRIVATE_KEY?.trim().toLowerCase()) fail("Refusing to reuse the Testnet key on Mainnet");
+if (process.env.MAINNET_DEPLOYER_ADDRESS?.toLowerCase() !== account.address.toLowerCase()) fail("MAINNET_DEPLOYER_ADDRESS must equal the signer so its gas balance is checked first");
+const existing = await readJson("packages/chain/deployments/mainnet.json");
+if (existing?.status === "DEPLOYED") fail(`Already deployed at ${existing.contractAddress}; refusing to deploy a second instance`);
 const { sha, dirty } = gitCommit();
 if (dirty) fail("Working tree is dirty; Mainnet deploys must come from a committed, reviewed source");
 const expected = `I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=${MAINNET_QUSDC_ADDRESS} signer=${account.address} commit=${sha}`;

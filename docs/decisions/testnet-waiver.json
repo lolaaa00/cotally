@@ -1,0 +1,10 @@
+{
+  "status": "WAIVED",
+  "decidedAt": "2026-11-23",
+  "decidedBy": "project owner, in chat",
+  "ownerWords": "so since i cant get a faucet rn let's migrate to mainnet fully no need working on testnet as faucet is unavailable",
+  "replaces": "QIE Testnet lifecycle (chain 1983)",
+  "compensatingControl": "npm run rehearse:mainnet-fork",
+  "notCovered": ["QIE consensus, gas market and transaction submission", "real wallet extensions on QIE", "explorer source verification", "indexer against live QIE logs"],
+  "doesNotWaive": ["independent security review", "open High findings", "explicit Mainnet authorisation phrase", "real-value canary"]
+}

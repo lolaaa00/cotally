@@ -84,7 +84,7 @@ export default function Home() {
             claiming proceeds. Only buy from merchants whose off-chain fulfilment you trust.
           </Alert>
           <Alert variant="info" title="Token and network risk">
-            Mainnet payments use QUSDC, which is USDC bridged to QIE — not Circle-issued native USDC. Its issuer, bridge and admin controls are outside COTALLY&apos;s control.
+            Mainnet payments use QUSDC, which is USDC bridged to QIE — not Circle-issued native USDC. Accounts holding QUSDC&apos;s vault role can burn tokens from any address, including deposits held by COTALLY, and COTALLY cannot prevent it.
             Claims require a transaction and native QIE for gas.
           </Alert>
         </div>

@@ -29,11 +29,9 @@ export default defineConfig({
     },
   },
   networks: {
-    hardhat: {
-      type: "edr-simulated",
-      chainType: "l1",
-      hardfork: "shanghai",
-    },
+    // Hardhat 3 uses "default" for network.create() and "node" for `hardhat node`. Both must run QIE's EVM version.
+    default: { type: "edr-simulated", chainType: "l1", hardfork: "shanghai" },
+    node: { type: "edr-simulated", chainType: "l1", hardfork: "shanghai" },
   },
   paths: {
     tests: { nodejs: "test" },

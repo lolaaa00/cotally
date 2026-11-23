@@ -1,6 +1,6 @@
 // npm run preflight — evidence-based release gate evaluation. Never advances a gate because code exists;
 // only recorded, real results count. Writes evidence/release-status.json and evidence/blockers.json.
-import { readJson, writeJson, gitCommit, exists, r, log } from "./lib/common.mjs";
+import { readJson, writeJson, gitCommit, exists, r, log, testnetWaiver } from "./lib/common.mjs";
 import { releaseStatusSchema } from "../packages/shared/dist/index.js";
 
 const { sha, dirty } = gitCommit();
@@ -45,6 +45,8 @@ add("testnet.rpc", "QIE Testnet RPC reachable from the release environment", pro
 add("testnet.deploy", "Receipt-verified Testnet deployment", tnDeploy?.status === "PASS" ? "PASS" : tnDeploy?.status === "BLOCKED" ? "BLOCKED" : "NOT_RUN", "evidence/testnet/deployments.json", tnDeploy?.reason);
 add("testnet.lifecycle", "Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle", tnTx?.status === "PASS" && tnBal?.status === "PASS" ? "PASS" : tnTx?.status === "FAIL" ? "FAIL" : tnTx?.status === "BLOCKED" ? "BLOCKED" : "NOT_RUN", "evidence/testnet/transactions.json");
 add("testnet.source-verification", "Explorer source verification (Testnet)", tnVerify?.status === "VERIFIED" ? "PASS" : tnVerify?.status === "BLOCKED" ? "BLOCKED" : "NOT_RUN", "evidence/testnet/verification.json");
+const waiver = await testnetWaiver();
+add("mainnet.fork-rehearsal", "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)", (await readJson("evidence/mainnet/fork-rehearsal.json"))?.status ?? "NOT_RUN", "evidence/mainnet/fork-rehearsal.json", waiver.detail);
 add("mainnet.readiness", "Read-only Mainnet preflight", readiness ? (readiness.status === "MAINNET_CANDIDATE" ? "PASS" : "BLOCKED") : "NOT_RUN", "evidence/mainnet/readiness.json");
 add("mainnet.deploy", "Authorised Mainnet deployment", mainnet?.status === "DEPLOYED" ? "PASS" : "NOT_RUN", "packages/chain/deployments/mainnet.json");
 add("mainnet.verification", "Mainnet source verification", mainnet?.sourceVerification === "VERIFIED" ? "PASS" : "NOT_RUN", "packages/chain/deployments/mainnet.json");
@@ -63,7 +65,8 @@ const testnetReady = localReady && (await exists(r("scripts/deploy-testnet.mjs")
 if (testnetReady) achieved.push("TESTNET_READY");
 const testnetVerified = testnetReady && is("testnet.deploy") && is("testnet.lifecycle");
 if (testnetVerified) achieved.push("TESTNET_VERIFIED");
-const candidate = testnetVerified && pass("security.") && is("mainnet.readiness");
+// A waiver lets the Mainnet gate be evaluated without Testnet; TESTNET_VERIFIED itself is never claimed.
+const candidate = testnetReady && (testnetVerified || waiver.waived) && pass("security.") && is("mainnet.readiness");
 if (candidate) achieved.push("MAINNET_CANDIDATE");
 const mainnetVerified = candidate && is("mainnet.deploy") && is("mainnet.verification") && is("mainnet.canary");
 if (mainnetVerified) achieved.push("MAINNET_VERIFIED");
