@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-23T16:41:53.814Z",
-  "sourceCommit": "d47b0bb4d025254807d3155d581d5f33ae536929",
+  "generatedAt": "2026-11-23T18:26:16.055Z",
+  "sourceCommit": "6688cec26defd8427356eff7f56ef94aa6c20b24",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -21,9 +21,8 @@
     },
     {
       "gate": "MAINNET_CANDIDATE",
-      "reason": "Requires TESTNET_VERIFIED, Slither PASS, read-only Mainnet preflight and an independent security review",
+      "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
       "missing": [
-        "TESTNET_VERIFIED",
         "independent security review sign-off"
       ],
       "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
@@ -113,7 +112,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested b3a641a65283b0fe63fa4f61ba2f917b1223b597; HEAD d47b0bb4d025254807d3155d581d5f33ae536929; code changed since: none"
+      "detail": "tested a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02; HEAD 6688cec26defd8427356eff7f56ef94aa6c20b24; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -136,7 +135,7 @@
     {
       "id": "security.findings",
       "description": "No open Critical/High in docs/security/FINDINGS.md",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": "docs/security/FINDINGS.md"
     },
     {
@@ -176,7 +175,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at b3a641a65283b0fe63fa4f61ba2f917b1223b597"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02"
     },
     {
       "id": "mainnet.readiness",
