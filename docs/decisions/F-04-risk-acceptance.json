@@ -1,0 +1,10 @@
+{
+  "finding": "F-04",
+  "severity": "High",
+  "status": "ACCEPTED_NOT_FIXED",
+  "decidedAt": "2026-11-23",
+  "decidedBy": "project owner, in chat",
+  "question": "Do you accept the QUSDC burn risk for launch?",
+  "ownerWords": "Accept the risk",
+  "doesNotCover": ["launching without an independent security review", "Mainnet deployment authorisation", "any other finding"]
+}

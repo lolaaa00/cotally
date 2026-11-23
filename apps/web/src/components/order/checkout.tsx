@@ -137,6 +137,11 @@ export function Checkout({ o, verified }: { o: OrderView; verified: VerifiedDepl
               <input type="checkbox" className="mt-0.5" checked={ack} onChange={(e) => setAck(e.target.checked)} data-testid="risk-ack" />
               <span>I understand the final price depends on the final funded quantity, the order can fail (then I claim a refund), and on-chain acceptance does not guarantee delivery.</span>
             </label>
+            {o.chainId === 1990 ? (
+              <Alert variant="warning" title="QUSDC issuer risk">
+                Accounts holding QUSDC&apos;s vault role can burn QUSDC from any address, including deposits held by COTALLY. If that happened, your refund or rebate could be unpayable and COTALLY could not prevent it. There has been no independent audit. Deposit only what you can afford to lose.
+              </Alert>
+            ) : null}
             {preflight ? <Alert variant="warning" live>{preflight}</Alert> : null}
             <div className="flex flex-col gap-2 sm:flex-row">
               {needsApproval ? (

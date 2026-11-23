@@ -2,7 +2,7 @@
 
 **Buy together. Unlock better prices.** Merchant-committed group purchasing with quantity-triggered uniform pricing and deterministic on-chain settlement on QIE.
 
-> **Status (23 Nov 2026):** implemented and tested locally, and rehearsed on a local Mainnet fork with real QUSDC. QIE Testnet was **waived by the owner** (faucet offline), so nothing is Testnet-verified. **Not deployed** anywhere and not publicly hosted. One High finding is open (F-04, QUSDC burn authority). No independent audit. No real users. See `evidence/RELEASE_REPORT.md`.
+> **Status (23 Nov 2026):** implemented and tested locally, and rehearsed on a local Mainnet fork with real QUSDC. QIE Testnet was **waived by the owner** (faucet offline), so nothing is Testnet-verified. **Not deployed** anywhere and not publicly hosted. One High finding is accepted by the owner but not fixed (F-04, QUSDC burn authority). No independent audit. No real users. See `evidence/RELEASE_REPORT.md`.
 
 ## What it does
 
