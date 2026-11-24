@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T18:24:17.411Z",
+  "generatedAt": "2026-11-24T16:49:43.672Z",
   "tools": {
     "solhint": {
       "status": "PASS",
@@ -7,145 +7,8 @@
       "output": []
     },
     "slither": {
-      "status": "PASS",
-      "version": "0.11.3",
-      "countsByImpact": {
-        "Low": 2,
-        "Informational": 16
-      },
-      "findings": [
-        {
-          "check": "timestamp",
-          "impact": "Low",
-          "confidence": "Medium",
-          "inCotally": true,
-          "description": "CotallyOrders._validateCreate(CotallyOrders.CreateOrderParams,CotallyOrders.Tier[]) (contracts/CotallyOrders.sol#479-510) uses timestamp for comparisons"
-        },
-        {
-          "check": "timestamp",
-          "impact": "Low",
-          "confidence": "Medium",
-          "inCotally": true,
-          "description": "CotallyOrders._status(CotallyOrders.Order) (contracts/CotallyOrders.sol#440-450) uses timestamp for comparisons"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getStringSlot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#111-115) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getAddressSlot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#66-70) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "SafeERC20._safeTransfer(IERC20,address,uint256,bool) (../../node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol#176-200) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getBooleanSlot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#75-79) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getUint256Slot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#93-97) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getBytesSlot(bytes) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#138-142) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getInt256Slot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#102-106) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "SafeERC20._safeTransferFrom(IERC20,address,address,uint256,bool) (../../node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol#212-244) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getBytesSlot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#129-133) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getBytes32Slot(bytes32) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#84-88) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "StorageSlot.getStringSlot(string) (../../node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#120-124) uses assembly"
-        },
-        {
-          "check": "assembly",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "SafeERC20._safeApprove(IERC20,address,uint256,bool) (../../node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol#255-279) uses assembly"
-        },
-        {
-          "check": "pragma",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": true,
-          "description": "4 different versions of Solidity are used:"
-        },
-        {
-          "check": "solc-version",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)"
-        },
-        {
-          "check": "solc-version",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)"
-        },
-        {
-          "check": "solc-version",
-          "impact": "Informational",
-          "confidence": "High",
-          "inCotally": false,
-          "description": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)"
-        }
-      ],
-      "triage": {
-        "timestamp": "Accepted by design: deadlines use block.timestamp; validator skew of seconds is immaterial against >=60s windows (documented in docs/security/FINDINGS.md).",
-        "assembly": "Inside OpenZeppelin SafeERC20/StorageSlot (audited dependency).",
-        "solc-version/pragma": "Informational; contracts pin 0.8.28 exactly; ranges are in OpenZeppelin dependencies."
-      }
+      "status": "NOT_RUN",
+      "reason": "slither not installed (pip install slither-analyzer solc-select; solc-select install 0.8.28). Runs in Ubuntu CI."
     },
     "npmAudit": {
       "status": "PASS",
@@ -232,7 +95,7 @@
             "@nomicfoundation/hardhat-zod-utils",
             "zod"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         },
         {
           "name": "minimatch",
@@ -259,11 +122,11 @@
           "via": [
             "Zod can exhaust memory while validating oversized constrained collections"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         }
       ],
       "policy": "High/critical in production (shipped) dependencies block release. Dev-only tooling findings are listed in docs/security/FINDINGS.md with disposition."
     }
   },
-  "status": "PASS"
+  "status": "INCOMPLETE"
 }
