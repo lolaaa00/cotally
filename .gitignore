@@ -29,3 +29,4 @@ coverage/
 *.tsbuildinfo
 # local evidence scratch (real evidence lives in evidence/)
 evidence/local/runtime/
+evidence/local/test-all.log
