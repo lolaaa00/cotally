@@ -237,12 +237,24 @@ test("mobile viewport: checkout usable without horizontal overflow", async ({ br
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await installWallet(page, { rpcUrl: s.rpcUrl, account: ACCOUNTS.buyerB.address });
-  for (const path of ["/", "/create", `/order?id=31337:${createdOrderId}`, `/receipt?id=31337:${createdOrderId}`]) {
-    await page.goto(path);
-    await page.waitForLoadState("networkidle");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, `${path} horizontal overflow`).toBeLessThanOrEqual(1);
+  // Wide fonts (Linux/Windows defaults) and the 320px minimum: macOS system-ui alone hid a real overflow found in CI.
+  const problems: string[] = [];
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 780 });
+    for (const path of ["/", "/create", "/explore", "/dashboard", "/status", `/order?id=31337:${createdOrderId}`, `/receipt?id=31337:${createdOrderId}`]) {
+      await page.goto(path);
+      await expect(page.locator("h1").first()).toBeVisible();
+      await page.waitForTimeout(700); // let live contract reads render
+      await page.addStyleTag({ content: "body, button, input, select { font-family: Verdana, 'DejaVu Sans', sans-serif !important; }" });
+      const r = await page.evaluate(() => {
+        const max = document.documentElement.clientWidth;
+        const wide = [...document.querySelectorAll("body *")].filter((el) => el.getBoundingClientRect().right > max + 1).map((el) => `${el.tagName}.${String(el.className).slice(0, 40)}`);
+        return { over: document.documentElement.scrollWidth - max, wide: wide.slice(-2) };
+      });
+      if (r.over > 1) problems.push(`${width}px ${path} overflows by ${r.over}px: ${r.wide.join(" | ")}`);
+    }
   }
+  expect(problems).toEqual([]);
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
   await page.screenshot({ path: "tests/e2e/.artifacts/mobile-receipt.png", fullPage: true });

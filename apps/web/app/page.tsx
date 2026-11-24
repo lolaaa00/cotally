@@ -77,7 +77,7 @@ export default function Home() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <NetworkFacts />
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <h2 className="flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="size-5 text-primary" aria-hidden /> What COTALLY does not do</h2>
           <Alert variant="warning" title="Payment rules, not delivery guarantees">
             Merchant acceptance finalises the <em>financial</em> order only. COTALLY has no shipping oracle or dispute process: it cannot force a merchant to deliver after

@@ -67,8 +67,8 @@ export function WalletButton() {
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); setError(null); }}>
       <DialogTrigger asChild>
-        <Button size="sm" data-testid="connect-wallet">
-          <Wallet /> Connect wallet
+        <Button size="sm" data-testid="connect-wallet" aria-label="Connect wallet">
+          <Wallet /> Connect<span className="hidden min-[400px]:inline">wallet</span>
         </Button>
       </DialogTrigger>
       <DialogContent title="Connect a wallet" description="Browser (injected) wallets detected on this device.">

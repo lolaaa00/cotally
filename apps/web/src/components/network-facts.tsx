@@ -7,7 +7,7 @@ import { Badge } from "./ui/badge";
 
 export function NetworkFacts() {
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader>
         <CardTitle>Networks and tokens in this build</CardTitle>
       </CardHeader>
@@ -29,7 +29,7 @@ export function NetworkFacts() {
             </div>
           );
         })}
-        <p className="text-xs text-muted-foreground">Official QUSDC on QIE Mainnet: {MAINNET_QUSDC_ADDRESS}</p>
+        <p className="text-xs text-muted-foreground">Official QUSDC on QIE Mainnet: <span className="break-all font-mono">{MAINNET_QUSDC_ADDRESS}</span></p>
       </CardContent>
     </Card>
   );

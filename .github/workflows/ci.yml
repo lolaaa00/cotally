@@ -92,7 +92,11 @@ jobs:
         if: always()
         with:
           name: e2e-report
-          path: tests/e2e/.artifacts
+          include-hidden-files: true
+          path: |
+            tests/e2e/.artifacts/*.png
+            tests/e2e/.artifacts/results.json
+            test-results
           retention-days: 14
 
   release-preflight:
