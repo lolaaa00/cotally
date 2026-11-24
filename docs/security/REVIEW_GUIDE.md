@@ -1,6 +1,6 @@
 # Independent review guide
 
-Thank you for reviewing COTALLY. No independent review has happened yet, and Mainnet deployment is blocked on it. The code was built with substantial AI assistance (see the commit trailers), so please assume nothing is correct because a test says so.
+Thank you for reviewing COTALLY. No independent review has happened yet, and Mainnet deployment is blocked on it. The code was built with substantial AI assistance, so please assume nothing is correct because a test says so.
 
 ## Scope
 
