@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-24T17:00:50.693Z",
-  "sourceCommit": "7dae34ab3d7491231f9c6483b4f26bb4b0b445cc",
+  "generatedAt": "2026-11-24T17:02:59.828Z",
+  "sourceCommit": "266720f060f7422e1f25624adea9d0b022dd7a58",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -23,8 +23,7 @@
       "gate": "MAINNET_CANDIDATE",
       "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
       "missing": [
-        "independent security review sign-off",
-        "Slither run (CI Ubuntu or local SLITHER_BIN)"
+        "independent security review sign-off"
       ],
       "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
       "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
@@ -53,7 +52,6 @@
     }
   ],
   "notRun": [
-    "security.slither",
     "mainnet.deploy",
     "mainnet.verification",
     "mainnet.canary",
@@ -114,7 +112,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 7dae34ab3d7491231f9c6483b4f26bb4b0b445cc; code changed since: none"
+      "detail": "tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 266720f060f7422e1f25624adea9d0b022dd7a58; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -125,7 +123,7 @@
     {
       "id": "security.slither",
       "description": "Slither static analysis (no High/Medium in CotallyOrders)",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "evidence": "evidence/local/security.json"
     },
     {

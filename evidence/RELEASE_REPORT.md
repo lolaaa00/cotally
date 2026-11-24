@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-24T17:00:50.693Z from `evidence/release-status.json` · commit `7dae34ab3d7491231f9c6483b4f26bb4b0b445cc`
+Generated 2026-11-24T17:02:59.828Z from `evidence/release-status.json` · commit `266720f060f7422e1f25624adea9d0b022dd7a58`
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -15,9 +15,9 @@ Generated 2026-11-24T17:00:50.693Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":47} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 7dae34ab3d7491231f9c6483b4f26bb4b0b445cc; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 266720f060f7422e1f25624adea9d0b022dd7a58; code changed since: none |
 | PASS | Solhint |  |
-| NOT_RUN | Slither static analysis (no High/Medium in CotallyOrders) |  |
+| PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
 | PASS | No open Critical/High in docs/security/FINDINGS.md |  |
 | BLOCKED | Independent professional security review | External requirement; automated checks are not an audit |
@@ -66,7 +66,7 @@ No authorised, faucet-funded Testnet deployer key; no Testnet deployment or life
 
 Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review
 
-- Missing: independent security review sign-off; Slither run (CI Ubuntu or local SLITHER_BIN)
+- Missing: independent security review sign-off
 - Resume: `npm run test:security && npm run prepare:mainnet && npm run preflight`
 - Proof required: evidence/mainnet/readiness.json status MAINNET_CANDIDATE
 
@@ -88,7 +88,6 @@ Needs MAINNET_VERIFIED plus live Cloudflare deployment and human review of the s
 
 ## Not run
 
-- security.slither
 - mainnet.deploy
 - mainnet.verification
 - mainnet.canary
