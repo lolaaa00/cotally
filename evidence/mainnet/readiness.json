@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T18:26:15.069Z",
+  "generatedAt": "2026-11-24T17:00:49.066Z",
   "readOnly": true,
   "status": "BLOCKED",
   "rpc": "https://rpc1mainnet.qie.digital/",
@@ -97,7 +97,7 @@
     {
       "id": "source-commit",
       "status": "PASS",
-      "detail": "commit 6688cec26defd8427356eff7f56ef94aa6c20b24"
+      "detail": "commit 7dae34ab3d7491231f9c6483b4f26bb4b0b445cc"
     },
     {
       "id": "no-open-critical-high",
@@ -107,12 +107,12 @@
     {
       "id": "testnet-verified",
       "status": "WAIVED",
-      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02"
+      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at 6954c2093d94f95cbcc00a38da81ca3cdee8da17"
     },
     {
       "id": "local-gate",
       "status": "PASS",
-      "detail": "full local gate at a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02"
+      "detail": "full local gate at 6954c2093d94f95cbcc00a38da81ca3cdee8da17"
     },
     {
       "id": "mainnet-manifest-clean",
@@ -130,6 +130,6 @@
       "detail": "Independent human/professional security review is an external requirement (not automatable)"
     }
   ],
-  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 signer=<DEPLOYER_ADDRESS> commit=6688cec26defd8427356eff7f56ef94aa6c20b24",
+  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 signer=<DEPLOYER_ADDRESS> commit=7dae34ab3d7491231f9c6483b4f26bb4b0b445cc",
   "bytecodeNote": "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit."
 }

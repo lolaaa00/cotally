@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-23T18:26:16.055Z from `evidence/release-status.json` · commit `6688cec26defd8427356eff7f56ef94aa6c20b24`
+Generated 2026-11-24T17:00:50.693Z from `evidence/release-status.json` · commit `7dae34ab3d7491231f9c6483b4f26bb4b0b445cc`
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -15,9 +15,9 @@ Generated 2026-11-23T18:26:16.055Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":47} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02; HEAD 6688cec26defd8427356eff7f56ef94aa6c20b24; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 7dae34ab3d7491231f9c6483b4f26bb4b0b445cc; code changed since: none |
 | PASS | Solhint |  |
-| PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
+| NOT_RUN | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
 | PASS | No open Critical/High in docs/security/FINDINGS.md |  |
 | BLOCKED | Independent professional security review | External requirement; automated checks are not an audit |
@@ -25,7 +25,7 @@ Generated 2026-11-23T18:26:16.055Z from `evidence/release-status.json` · commit
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at a2d82e7b9bcac8cb30a00bd73435ebdd5984ee02 |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 6954c2093d94f95cbcc00a38da81ca3cdee8da17 |
 | BLOCKED | Read-only Mainnet preflight |  |
 | NOT_RUN | Authorised Mainnet deployment |  |
 | NOT_RUN | Mainnet source verification |  |
@@ -43,14 +43,14 @@ Generated 2026-11-23T18:26:16.055Z from `evidence/release-status.json` · commit
 
 ## Local test counts
 
-- build: PASS (32s) {}
-- typecheck: PASS (26s) {}
-- lint: PASS (18s) {}
-- test:contracts: PASS (28s) {"nodeTestPassing":48}
-- test:unit: PASS (16s) {"vitestPassed":47}
-- test:integration: PASS (5s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (13s) {}
-- test:e2e: PASS (67s) {"playwrightPassed":13}
+- build: PASS (290s) {}
+- typecheck: PASS (413s) {}
+- lint: PASS (200s) {}
+- test:contracts: PASS (50s) {"nodeTestPassing":48}
+- test:unit: PASS (17s) {"vitestPassed":47}
+- test:integration: PASS (6s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
+- test:security: PASS (10s) {}
+- test:e2e: PASS (121s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 
@@ -66,7 +66,7 @@ No authorised, faucet-funded Testnet deployer key; no Testnet deployment or life
 
 Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review
 
-- Missing: independent security review sign-off
+- Missing: independent security review sign-off; Slither run (CI Ubuntu or local SLITHER_BIN)
 - Resume: `npm run test:security && npm run prepare:mainnet && npm run preflight`
 - Proof required: evidence/mainnet/readiness.json status MAINNET_CANDIDATE
 
@@ -88,6 +88,7 @@ Needs MAINNET_VERIFIED plus live Cloudflare deployment and human review of the s
 
 ## Not run
 
+- security.slither
 - mainnet.deploy
 - mainnet.verification
 - mainnet.canary
