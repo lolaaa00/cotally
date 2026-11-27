@@ -1,6 +1,6 @@
 // npm run preflight — evidence-based release gate evaluation. Never advances a gate because code exists;
 // only recorded, real results count. Writes evidence/release-status.json and evidence/blockers.json.
-import { readJson, writeJson, gitCommit, exists, r, log, testnetWaiver } from "./lib/common.mjs";
+import { readJson, writeJson, gitCommit, exists, r, log, testnetWaiver, codeChangedSince } from "./lib/common.mjs";
 import { releaseStatusSchema } from "../packages/shared/dist/index.js";
 
 const { sha, dirty } = gitCommit();
@@ -53,7 +53,13 @@ add("mainnet.verification", "Mainnet source verification", mainnet?.sourceVerifi
 add("mainnet.canary", "Real-value QUSDC canary (settlement + refund)", mainnet?.canary === "PASS" ? "PASS" : "NOT_RUN", "packages/chain/deployments/mainnet.json");
 add("cloudflare.api", "Worker API deployed", api?.status === "DEPLOYED" ? "PASS" : api?.status === "BLOCKED" ? "BLOCKED" : "NOT_RUN", "evidence/cloudflare/api-deploy.json");
 add("cloudflare.pages", "Public frontend deployed", pages?.status === "DEPLOYED" ? "PASS" : pages?.status === "BLOCKED" ? "BLOCKED" : "NOT_RUN", "evidence/cloudflare/pages-deploy.json");
-add("ci.remote", "GitHub Actions run completed successfully", ci?.status === "PASS" ? "PASS" : "NOT_RUN", "evidence/ci/remote-ci.json", "REMOTE_CI_NOT_RUN unless a real run is recorded");
+{
+  // A recorded green run only counts while no code has changed since the commit it tested.
+  const ciChanged = ci?.status === "PASS" && ci.headSha ? codeChangedSince(ci.headSha) : null;
+  const ciCurrent = ciChanged !== null && ciChanged.length === 0;
+  add("ci.remote", "GitHub Actions run completed successfully for the current code", ciCurrent ? "PASS" : "NOT_RUN", "evidence/ci/remote-ci.json",
+    ciCurrent ? `${ci.runUrl} (commit ${ci.headSha.slice(0, 7)})` : ci?.status === "PASS" ? `recorded run ${ci.runUrl} tested ${String(ci.headSha).slice(0, 7)}; code changed since: ${ciChanged.slice(0, 3).join(", ")}` : "REMOTE_CI_NOT_RUN unless a real run is recorded");
+}
 for (const d of ["README.md", "ARCHITECTURE.md", "SECURITY.md", "TESTING.md", "DEPLOYMENT.md", "docs/ORIGINALITY.md", "docs/submission/SUBMISSION.md"]) add(`docs.${d}`, `${d} present`, (await exists(r(d))) ? "PASS" : "FAIL");
 
 const pass = (prefix) => checks.filter((c) => c.id.startsWith(prefix)).every((c) => c.status === "PASS");

@@ -19,10 +19,10 @@ export default function Home() {
       <section className="grid gap-8 pt-4 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div className="space-y-5">
           <p className="text-sm font-medium text-primary">Group procurement on QIE</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Buy together. Unlock better prices.</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">Together, we buy better.</h1>
           <p className="max-w-xl text-lg text-muted-foreground text-pretty">
-            COTALLY turns a merchant&apos;s quantity discount into an enforceable on-chain offer. Buyers fund independently, the final group size sets one price for everyone,
-            and rebates or refunds are paid by contract rules — not by whoever collected the money.
+            Buyers pool committed demand; merchants get volume they can plan around. COTALLY checks every possible group size so a discount never makes the merchant worse off,
+            then locks the terms on QIE. The final group size sets one price for everyone, and rebates or refunds are paid by contract rules, not by whoever collected the money.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/explore" className={buttonVariants({ size: "lg" })}>
@@ -43,12 +43,16 @@ export default function Home() {
             <tbody className="divide-y">
               <tr><td className="py-2">1 – 4</td><td>100 QUSDC (deposit)</td></tr>
               <tr><td className="py-2">5 – 9</td><td>90 QUSDC</td></tr>
-              <tr><td className="py-2">10+</td><td>80 QUSDC</td></tr>
+              <tr><td className="py-2">10+</td><td>81 QUSDC</td></tr>
             </tbody>
           </table>
           <p className="mt-4 text-muted-foreground">
             Five buyers each fund 1 unit and deposit 100. Funding closes at 5 units, the merchant accepts and withdraws 450, and each buyer withdraws a 10 rebate.
             If fewer than the minimum fund, everyone reclaims 100.
+          </p>
+          <p className="mt-3 border-l-2 border-danger pl-3 text-muted-foreground">
+            Why 81 and not a round 80? At 80, the tenth buyer would cut the merchant&apos;s takings from 810 to 800, because the new price applies to all ten units.
+            COTALLY catches these cliffs before an offer goes live and suggests the smallest fix.
           </p>
         </div>
       </section>

@@ -18,6 +18,7 @@ import {
   formatTokenAmount,
   validateOfferTerms,
   LIMITS,
+  type OfferSchedule,
   type PriceTier,
 } from "@cotally/shared";
 import { useVerifiedDeployment } from "@/hooks/use-chain-reads";
@@ -35,6 +36,8 @@ import { Alert } from "../ui/alert";
 import { TxStatus } from "../tx-status";
 import { NetworkGuard, WalletButton } from "../wallet";
 import { AddressDisplay, CopyButton, TxLink } from "../address";
+import { PriceLadder } from "../price-ladder";
+import { EconomicsPanel } from "./economics-panel";
 
 const amountStr = z.string().trim().refine((s) => { try { return parseTokenAmount(s) > 0n; } catch { return false; } }, "Enter a positive amount with at most 6 decimals");
 const intStr = (min: number, max: number) => z.coerce.number().int("Whole numbers only").min(min).max(max);
@@ -132,6 +135,14 @@ export function CreateOffer() {
     });
     return { base, tiers, issues };
   })();
+
+  const pricingIssues = terms.issues.filter((i) => !i.field.includes("Deadline"));
+  const schedule: OfferSchedule | null = terms.base && pricingIssues.length === 0 ? { baseUnitPrice: terms.base, minUnits: Number(v.minUnits), maxUnits: Number(v.maxUnits), tiers: terms.tiers } : null;
+  const applySchedule = (s: OfferSchedule) => {
+    setValue("minUnits", s.minUnits, { shouldValidate: true });
+    setValue("maxUnits", s.maxUnits, { shouldValidate: true });
+    tiersArray.replace(s.tiers.map((t) => ({ threshold: t.thresholdUnits, price: formatTokenAmount(t.pricePerUnit, 6, { minFraction: 0, group: false }) })));
+  };
 
   const issuesFor = (prefix: string) => terms.issues.filter((i) => i.field.startsWith(prefix));
   const stepIssues = step === 1 ? terms.issues.filter((i) => !i.field.includes("Deadline")) : step === 2 ? terms.issues.filter((i) => i.field.includes("Deadline")) : [];
@@ -346,6 +357,10 @@ export function CreateOffer() {
                 <Button type="button" variant="outline" size="sm" onClick={() => tiersArray.append({ threshold: Number(v.maxUnits) || 1, price: "" })} disabled={tiersArray.fields.length >= LIMITS.MAX_TIERS}><Plus /> Add tier</Button>
               </fieldset>
               {stepIssues.filter((i) => !i.field.startsWith("tiers.")).map((i) => <p key={i.field} className="text-xs text-danger" role="alert" data-testid="terms-issue">{i.message}</p>)}
+              {terms.base && stepIssues.length === 0 ? (
+                <PriceLadder baseUnitPrice={terms.base} tiers={terms.tiers} minUnits={Number(v.minUnits)} maxUnits={Number(v.maxUnits)} funded={0} symbol={sym} className="pt-2" />
+              ) : null}
+              <EconomicsPanel schedule={schedule} symbol={sym} onApply={applySchedule} />
               {terms.base && stepIssues.length === 0 ? (
                 <table className="w-full text-sm tabular" data-testid="pricing-preview">
                   <caption className="mb-2 text-left text-xs text-muted-foreground">Exact outcome if funding closes at each tier boundary (example: a buyer with 1 unit)</caption>

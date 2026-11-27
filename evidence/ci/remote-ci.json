@@ -1,5 +1,19 @@
 {
-  "status": "NOT_RUN",
-  "reason": "REMOTE_CI_NOT_RUN: repository has not been pushed to GitHub from this environment (no GitHub remote/authentication). Workflow files are committed in .github/workflows/ci.yml.",
-  "resumeCommand": "git remote add origin <repo-url> && git push -u origin main"
+  "status": "PASS",
+  "provider": "GitHub Actions",
+  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/45445586073",
+  "runId": 45445586073,
+  "attempt": 2,
+  "headSha": "c246aefe301c17a606077d6346350696745855e5",
+  "conclusion": "success",
+  "jobs": {
+    "quality (ubuntu-latest)": "success",
+    "quality (windows-latest)": "success",
+    "quality (macos-latest)": "success",
+    "contracts + security (ubuntu)": "success",
+    "e2e (ubuntu, local chain)": "success",
+    "release preflight (no secrets)": "success"
+  },
+  "notes": "Attempt 1 failed only because no macOS runner was assigned; attempt 2 re-ran the macOS and release jobs and all six jobs succeeded. The release preflight job succeeds when it produces its report; that report was BLOCKED. On that run its fork-rehearsal staleness check failed because the job used a shallow checkout; fixed afterwards with fetch-depth 0.",
+  "recordedAt": "2026-11-27"
 }

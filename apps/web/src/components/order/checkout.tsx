@@ -19,13 +19,12 @@ import { TxStatus } from "../tx-status";
 import { NetworkGuard, WalletButton } from "../wallet";
 import { AddressDisplay } from "../address";
 
-export function Checkout({ o, verified }: { o: OrderView; verified: VerifiedDeployment }) {
+export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; verified: VerifiedDeployment; qtyText: string; setQtyText: (s: string) => void }) {
   const { address, chainId: walletChain } = useAccount();
   const client = usePublicClient({ chainId: o.chainId as never }) as PublicClient | undefined;
   const qc = useQueryClient();
   const buyer = useBuyer(o.chainId, o.orderId, address);
   const { writeContractAsync } = useWriteContract();
-  const [qtyText, setQtyText] = useState("1");
   const [ack, setAck] = useState(false);
   const [preflight, setPreflight] = useState<string | null>(null);
   const sym = tokenSymbol(o.chainId);

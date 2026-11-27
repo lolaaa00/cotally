@@ -14,7 +14,7 @@ test.describe.configure({ mode: "serial" });
 
 test("landing page renders, routes work directly, no fake stats", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Buy together. Unlock better prices.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Together, we buy better.");
   await expect(page.getByText("Payment rules, not delivery guarantees")).toBeVisible();
   await expect(page.getByText(/No offers on Local development chain yet|Order #/).first()).toBeVisible();
   for (const path of ["/explore", "/create", "/dashboard", "/help", "/terms", "/privacy", "/status", "/receipt?id=31337:999", "/order?id=bad"]) {
@@ -64,6 +64,19 @@ test("merchant creates an offer: validation, review, signed metadata, receipt-de
   await expect(page.getByRole("heading", { name: "Pricing" })).toBeVisible(); // blocked
   await page.getByTestId("f-tier-price-1").fill("80");
   await expect(page.getByTestId("pricing-preview")).toContainText("800.00"); // 10 units x 80
+  // Economics check: 9 units earn 810 but 10 earn 800, so the 10-unit tier is a cliff even before costs.
+  await expect(page.getByTestId("eco-issue")).toHaveCount(1);
+  await expect(page.getByTestId("eco-issue")).toContainText("When unit 10 is funded your estimated revenue falls from 810 to 800");
+  await expect(page.getByTestId("eco-corrections")).toHaveText("Tier at 10 units: 80 → 81 mQUSDC");
+  // With fixed costs of 300 and 20 per unit, 3 units earn 3·(100−20) = 240 < 300, so the minimum must rise to 4.
+  await page.getByTestId("eco-fixed").fill("300");
+  await page.getByTestId("eco-variable").fill("20");
+  await expect(page.getByTestId("eco-corrections")).toContainText("Minimum to succeed: 3 → 4 units"); // 4·80 = 320 ≥ 300
+  await page.getByTestId("eco-fixed").fill("");
+  await page.getByTestId("eco-variable").fill("");
+  await page.getByTestId("eco-apply").click();
+  await expect(page.getByTestId("f-tier-price-1")).toHaveValue("81");
+  await expect(page.getByTestId("eco-verdict")).toContainText("Correction applied. No cliffs");
   await page.getByTestId("next-step").click();
   // Step 3 timing defaults are valid
   await page.getByTestId("next-step").click();
@@ -73,7 +86,7 @@ test("merchant creates an offer: validation, review, signed metadata, receipt-de
   await page.getByTestId("next-step").click();
   // Step 5 review
   await expect(page.getByTestId("review-base")).toHaveText(/^100\.00\s*mQUSDC$/);
-  await expect(page.getByTestId("review-tiers")).toHaveText("5+ → 90.00 · 10+ → 80.00");
+  await expect(page.getByTestId("review-tiers")).toHaveText("5+ → 90.00 · 10+ → 81.00");
   await expect(page.getByTestId("review-hash")).toHaveText(/^0x[0-9a-f]{64}$/);
   await page.getByTestId("f-confirm-immutable").check();
   await page.getByTestId("create-submit").click();
@@ -100,6 +113,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByText(/Only 20 units remain/)).toBeVisible();
   await page.getByTestId("qty-input").fill("3");
   await expect(page.getByTestId("deposit-amount")).toHaveText(/^300\.00\s*mQUSDC$/);
+  // The ladder previews the buyer's 3 units against the committed schedule (2 more after them reach 90).
+  await expect(page.getByTestId("price-ladder")).toContainText("2 more units after yours lowers everyone's price to 90.00 mQUSDC");
+  await page.screenshot({ path: "tests/e2e/.artifacts/checkout.png", fullPage: true });
   await page.getByTestId("risk-ack").check();
   await page.getByTestId("approve-button").click();
   await expect(page.getByText("Approval confirmed")).toBeVisible();

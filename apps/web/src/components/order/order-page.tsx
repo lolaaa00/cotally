@@ -19,6 +19,7 @@ import { CopyButton } from "../address";
 import { IntegrityBanner, MerchantProfile, OfferDescription, TermsTable } from "./offer-details";
 import { Checkout } from "./checkout";
 import { BuyerPosition, MerchantPanel } from "./settlement";
+import { PriceLadder } from "../price-ladder";
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -37,6 +38,7 @@ export function OrderPageClient() {
   const verified = useVerifiedDeployment(ref?.chainId);
   const meta = useOfferMetadata(order.data?.offerHash);
   const now = useNow();
+  const [qtyText, setQtyText] = useState("1");
 
   if (!ref) return <Alert variant="danger" title="Invalid order link">Order links look like <code>/order?id=1983:12</code> (chain ID, then order ID).</Alert>;
   if (!dep) return <Alert variant="danger" title="Network not enabled">Chain {ref.chainId} is not enabled in this build.</Alert>;
@@ -57,7 +59,6 @@ export function OrderPageClient() {
   const chainNow = o.chainTime + BigInt(Math.max(0, Math.floor((now - (order.dataUpdatedAt || now)) / 1000)));
   const liveStatus = STATUS_KEYS[deriveStatus(o, chainNow)]!;
   const sym = tokenSymbol(o.chainId);
-  const pct = Math.round((o.totalUnits / o.maxUnits) * 100);
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
   return (
@@ -93,9 +94,16 @@ export function OrderPageClient() {
                 <span className="text-muted-foreground">Funded</span>
                 <span className="tabular text-lg font-semibold" data-testid="funded-units">{o.totalUnits} / {o.maxUnits}</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Units funded" aria-valuemin={0} aria-valuemax={o.maxUnits} aria-valuenow={o.totalUnits}>
-                <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
-              </div>
+              <PriceLadder
+                baseUnitPrice={o.baseUnitPrice}
+                tiers={o.tiers}
+                minUnits={o.minUnits}
+                maxUnits={o.maxUnits}
+                funded={o.totalUnits}
+                preview={liveStatus === "OPEN" && /^\d{1,5}$/.test(qtyText) ? Math.min(Number(qtyText), o.maxUnits - o.totalUnits) : 0}
+                symbol={sym}
+                final={o.priceIsFinal}
+              />
               <p className="text-xs text-muted-foreground">Minimum {o.minUnits} units {o.totalUnits >= o.minUnits ? "reached" : `· ${o.minUnits - o.totalUnits} more needed`}</p>
               <div className="flex justify-between"><span className="text-muted-foreground">{o.priceIsFinal ? "Final clearing price" : "Current provisional price"}</span><span data-testid="current-price"><Amount value={o.currentPrice} symbol={sym} /></span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Total deposits held</span><Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} /></div>
@@ -103,7 +111,7 @@ export function OrderPageClient() {
               {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="text-xs">Merchant acceptance window ends {relativeTime(o.acceptanceDeadline, now)}. If it passes, all buyers can claim full refunds.</p> : null}
             </CardContent>
           </Card>
-          {liveStatus === "OPEN" ? <Checkout o={o} verified={verified.data ?? { state: "loading" }} /> : null}
+          {liveStatus === "OPEN" ? <Checkout o={o} verified={verified.data ?? { state: "loading" }} qtyText={qtyText} setQtyText={setQtyText} /> : null}
           <BuyerPosition o={o} verified={verified.data ?? { state: "loading" }} />
           <MerchantPanel o={o} verified={verified.data ?? { state: "loading" }} />
           {verified.data?.state === "failed" ? <Alert variant="danger" title="Deployment verification failed">{verified.data.reason}. Financial actions are disabled.</Alert> : null}
