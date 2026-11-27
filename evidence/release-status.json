@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-24T17:02:59.828Z",
-  "sourceCommit": "266720f060f7422e1f25624adea9d0b022dd7a58",
+  "generatedAt": "2026-11-27T22:55:02.162Z",
+  "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -91,7 +91,7 @@
       "description": "npm test:unit",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "exit 0 {\"vitestPassed\":47}"
+      "detail": "exit 0 {\"vitestPassed\":55}"
     },
     {
       "id": "local.test:integration",
@@ -112,7 +112,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 6954c2093d94f95cbcc00a38da81ca3cdee8da17; HEAD 266720f060f7422e1f25624adea9d0b022dd7a58; code changed since: none"
+      "detail": "tested ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; HEAD ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -175,7 +175,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 6954c2093d94f95cbcc00a38da81ca3cdee8da17"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba"
     },
     {
       "id": "mainnet.readiness",
@@ -215,10 +215,10 @@
     },
     {
       "id": "ci.remote",
-      "description": "GitHub Actions run completed successfully",
+      "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "REMOTE_CI_NOT_RUN unless a real run is recorded"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/45445586073 tested c246aef; code changed since: .github/workflows/ci.yml, .gitignore, apps/web/app/globals.css"
     },
     {
       "id": "docs.README.md",

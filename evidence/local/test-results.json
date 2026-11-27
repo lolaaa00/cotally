@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-24T16:51:53.914Z",
+  "generatedAt": "2026-11-27T22:54:08.849Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "6954c2093d94f95cbcc00a38da81ca3cdee8da17",
+  "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 290,
+      "durationSec": 68,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 413,
+      "durationSec": 86,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 200,
+      "durationSec": 74,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 50,
+      "durationSec": 96,
       "counts": {
         "nodeTestPassing": 48
       }
@@ -43,9 +43,9 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 17,
+      "durationSec": 15,
       "counts": {
-        "vitestPassed": 47
+        "vitestPassed": 55
       }
     },
     {
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 10,
+      "durationSec": 18,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 121,
+      "durationSec": 75,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-24T16:49:55.238Z",
-    "duration": 118603.32500000001,
+    "startTime": "2026-11-27T22:52:56.777Z",
+    "duration": 71960.241,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,
