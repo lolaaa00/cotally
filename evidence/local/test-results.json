@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T16:53:27.064Z",
+  "generatedAt": "2026-11-28T17:02:29.378Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
+  "sourceCommit": "155006b4baf30c05446222d945dabd89bbdecbfa",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 26,
+      "durationSec": 24,
       "counts": {}
     },
     {
@@ -43,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 16,
+      "durationSec": 15,
       "counts": {
         "vitestPassed": 55
       }
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 13,
+      "durationSec": 12,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 64,
+      "durationSec": 67,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-28T16:52:23.761Z",
-    "duration": 63231.89,
+    "startTime": "2026-11-28T17:01:23.353Z",
+    "duration": 65940.496,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,

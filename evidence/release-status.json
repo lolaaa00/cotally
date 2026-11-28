@@ -1,11 +1,12 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T16:54:35.560Z",
-  "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
+  "generatedAt": "2026-11-28T17:03:14.963Z",
+  "sourceCommit": "155006b4baf30c05446222d945dabd89bbdecbfa",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
-    "TESTNET_READY"
+    "TESTNET_READY",
+    "MAINNET_CANDIDATE"
   ],
   "overall": "BLOCKED",
   "blocked": [
@@ -18,13 +19,6 @@
       ],
       "resumeCommand": "npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight",
       "proofRequired": "chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json"
-    },
-    {
-      "gate": "MAINNET_CANDIDATE",
-      "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
-      "missing": [],
-      "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
-      "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
     },
     {
       "gate": "MAINNET_VERIFIED",
@@ -110,7 +104,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 11c0d8b83059fa93e3e830ff5bd898f286433451; HEAD 11c0d8b83059fa93e3e830ff5bd898f286433451; code changed since: none"
+      "detail": "tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD 155006b4baf30c05446222d945dabd89bbdecbfa; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -174,12 +168,12 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 11c0d8b83059fa93e3e830ff5bd898f286433451"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa"
     },
     {
       "id": "mainnet.readiness",
       "description": "Read-only Mainnet preflight",
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": "evidence/mainnet/readiness.json"
     },
     {

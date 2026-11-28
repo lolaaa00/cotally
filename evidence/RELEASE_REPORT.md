@@ -1,8 +1,8 @@
 # COTALLY release report
 
-Generated 2026-11-28T16:54:35.560Z from `evidence/release-status.json` · commit `11c0d8b83059fa93e3e830ff5bd898f286433451`
+Generated 2026-11-28T17:03:14.963Z from `evidence/release-status.json` · commit `155006b4baf30c05446222d945dabd89bbdecbfa`
 
-**Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
+**Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY, MAINNET_CANDIDATE
 
 ## Checks
 
@@ -15,7 +15,7 @@ Generated 2026-11-28T16:54:35.560Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 11c0d8b83059fa93e3e830ff5bd898f286433451; HEAD 11c0d8b83059fa93e3e830ff5bd898f286433451; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD 155006b4baf30c05446222d945dabd89bbdecbfa; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
@@ -25,8 +25,8 @@ Generated 2026-11-28T16:54:35.560Z from `evidence/release-status.json` · commit
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 11c0d8b83059fa93e3e830ff5bd898f286433451 |
-| BLOCKED | Read-only Mainnet preflight |  |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa |
+| PASS | Read-only Mainnet preflight |  |
 | NOT_RUN | Authorised Mainnet deployment |  |
 | NOT_RUN | Mainnet source verification |  |
 | NOT_RUN | Real-value QUSDC canary (settlement + refund) |  |
@@ -44,13 +44,13 @@ Generated 2026-11-28T16:54:35.560Z from `evidence/release-status.json` · commit
 ## Local test counts
 
 - build: PASS (25s) {}
-- typecheck: PASS (26s) {}
+- typecheck: PASS (24s) {}
 - lint: PASS (18s) {}
 - test:contracts: PASS (27s) {"nodeTestPassing":53}
-- test:unit: PASS (16s) {"vitestPassed":55}
+- test:unit: PASS (15s) {"vitestPassed":55}
 - test:integration: PASS (5s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (13s) {}
-- test:e2e: PASS (64s) {"playwrightPassed":13}
+- test:security: PASS (12s) {}
+- test:e2e: PASS (67s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 
@@ -61,14 +61,6 @@ No authorised, faucet-funded Testnet deployer key; no Testnet deployment or life
 - Missing: QIE_TESTNET_DEPLOYER_PRIVATE_KEY (local .env only); Testnet QIE gas from https://www.qie.digital/faucet
 - Resume: `npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight`
 - Proof required: chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json
-
-### MAINNET_CANDIDATE
-
-Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review
-
-- Missing: 
-- Resume: `npm run test:security && npm run prepare:mainnet && npm run preflight`
-- Proof required: evidence/mainnet/readiness.json status MAINNET_CANDIDATE
 
 ### MAINNET_VERIFIED
 
