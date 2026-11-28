@@ -34,9 +34,9 @@ Also on 27 November: the pricing check and its correction in the offer wizard, t
 
 ## Owner decisions needed
 
-1. Approve the exposure caps (or give different numbers).
+1. Exposure caps: APPROVED by the owner on 28 November (50 QUSDC per order, 200 QUSDC total; intended unit prices around 0.01 QUSDC).
 2. Record the review: either the reviewer's own findings and sign-off for a named commit, or your written waiver.
-3. Run the Mainnet deployment yourself with the printed phrase, then the canary with two new buyer wallets holding 0.20 QUSDC and a little QIE each.
+3. Run the Mainnet deployment yourself with the printed phrase, then the canary with two new buyer wallets holding 0.02 QUSDC and a little QIE each.
 4. Approve creating the free-tier Cloudflare resources (D1 `cotally-mainnet`, Worker `cotally-api-mainnet`, Pages project `cotally`) on your account, and decide when to make the repository public.
 
 The human team must also write the team contribution statement, record the demo video and submit on hackathon.qie.digital.

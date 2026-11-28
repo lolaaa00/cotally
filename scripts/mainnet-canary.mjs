@@ -6,13 +6,13 @@
 //   QIE_MAINNET_DEPLOYER_PRIVATE_KEY   merchant (creates, accepts, receives proceeds as payout address)
 //   CANARY_BUYER_1_PRIVATE_KEY         buyer 1
 //   CANARY_BUYER_2_PRIVATE_KEY         buyer 2
-// Each wallet needs a little native QIE for gas. Buyer 1 needs 0.20 QUSDC and buyer 2 needs 0.20 QUSDC.
+// Each wallet needs a little native QIE for gas. Buyer 1 needs 0.02 QUSDC and buyer 2 needs 0.02 QUSDC.
 //
 // Scenarios (amounts in QUSDC):
-//   A accepted:          base 0.10, min 1, max 2, tier 2 → 0.08. B1 1 unit, B2 1 unit (sells out). Merchant accepts,
-//                        proceeds 0.16 paid to payout, each buyer claims a 0.02 rebate.
-//   B failed minimum:    base 0.10, min 2, max 3, tier 3 → 0.09. B1 1 unit. Funding closes; B1 claims a 0.10 refund.
-//   C failed acceptance: base 0.10, min 1, max 2, tier 2 → 0.09. B2 1 unit. Merchant never accepts; B2 claims 0.10.
+//   A accepted:          base 0.01, min 1, max 2, tier 2 → 0.008. B1 1 unit, B2 1 unit (sells out). Merchant accepts,
+//                        proceeds 0.016 paid to payout, each buyer claims a 0.002 rebate.
+//   B failed minimum:    base 0.01, min 2, max 3, tier 3 → 0.009. B1 1 unit. Funding closes; B1 claims a 0.01 refund.
+//   C failed acceptance: base 0.01, min 1, max 2, tier 2 → 0.009. B2 1 unit. Merchant never accepts; B2 claims 0.01.
 // Every transaction is recorded with its receipt; every balance change is reconciled exactly.
 // These are team-operated canary transactions, not customer activity.
 import { createPublicClient, createWalletClient, http, decodeEventLog, getAddress, formatUnits, keccak256, toHex } from "viem";
@@ -22,7 +22,7 @@ import { commitOffer, OFFER_SCHEMA_ID, DELIVERY_DISCLAIMER } from "../packages/s
 import { loadEnvFile, loadArtifact, readJson, writeJson, log, fail } from "./lib/common.mjs";
 
 const Q = (n) => BigInt(Math.round(n * 1e6)); // QUSDC base units (6 decimals); only used for literal constants below
-const PRINCIPAL_CEILING = Q(0.4); // most QUSDC that can leave the buyer wallets at any moment
+const PRINCIPAL_CEILING = Q(0.04); // most QUSDC that can leave the buyer wallets at any moment
 const FUND_WINDOW = 180n; // seconds; contract minimum is 60
 const ACCEPT_GAP = 90n; // seconds after funding deadline; contract minimum is 60
 
@@ -62,12 +62,12 @@ const plan = {
   contract,
   wallets: Object.fromEntries(Object.entries(acct).map(([k, a]) => [k, a.address])),
   balances: Object.fromEntries(Object.entries(before).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([x, y]) => [x, typeof y === "bigint" ? (x === "qie" ? formatUnits(y, 18) : formatUnits(y, 6)) : y]))])),
-  needs: { b1: "0.20 QUSDC + gas", b2: "0.20 QUSDC + gas", merchant: "gas only" },
+  needs: { b1: "0.02 QUSDC + gas", b2: "0.02 QUSDC + gas", merchant: "gas only" },
 };
 log(JSON.stringify(plan, null, 2));
 const short = [];
-if (before.b1.qusdc < Q(0.2)) short.push("buyer1 needs 0.20 QUSDC");
-if (before.b2.qusdc < Q(0.2)) short.push("buyer2 needs 0.20 QUSDC");
+if (before.b1.qusdc < Q(0.02)) short.push("buyer1 needs 0.02 QUSDC");
+if (before.b2.qusdc < Q(0.02)) short.push("buyer2 needs 0.02 QUSDC");
 for (const k of ["merchant", "b1", "b2"]) if (before[k].qie < 10n ** 15n) short.push(`${k} needs at least 0.001 QIE for gas`);
 if (before.solvency.deficit > 0n) short.push("contract reports a deficit; canary refused");
 if (!broadcast) {
@@ -127,14 +127,14 @@ const out = { scenarios: {} };
 let failure = null;
 try {
   // Create B and C first so their deadlines run while A settles.
-  const B = await create("B create (failed minimum)", meta("COTALLY canary B — failed minimum", 3), Q(0.1), 2, 3, { thresholdUnits: 3, pricePerUnit: Q(0.09) }, FUND_WINDOW);
-  const Cc = await create("C create (failed acceptance)", meta("COTALLY canary C — failed acceptance", 2), Q(0.1), 1, 2, { thresholdUnits: 2, pricePerUnit: Q(0.09) }, FUND_WINDOW);
-  await approve("b1", Q(0.1), "B buyer1 approve exactly 0.10"); await C("b1", "joinOrder", [B.id, 1], "B buyer1 join 1 unit");
-  await approve("b2", Q(0.1), "C buyer2 approve exactly 0.10"); await C("b2", "joinOrder", [Cc.id, 1], "C buyer2 join 1 unit");
+  const B = await create("B create (failed minimum)", meta("COTALLY canary B — failed minimum", 3), Q(0.01), 2, 3, { thresholdUnits: 3, pricePerUnit: Q(0.009) }, FUND_WINDOW);
+  const Cc = await create("C create (failed acceptance)", meta("COTALLY canary C — failed acceptance", 2), Q(0.01), 1, 2, { thresholdUnits: 2, pricePerUnit: Q(0.009) }, FUND_WINDOW);
+  await approve("b1", Q(0.01), "B buyer1 approve exactly 0.01"); await C("b1", "joinOrder", [B.id, 1], "B buyer1 join 1 unit");
+  await approve("b2", Q(0.01), "C buyer2 approve exactly 0.01"); await C("b2", "joinOrder", [Cc.id, 1], "C buyer2 join 1 unit");
 
-  const A = await create("A create (accepted)", meta("COTALLY canary A — accepted with rebate", 2), Q(0.1), 1, 2, { thresholdUnits: 2, pricePerUnit: Q(0.08) }, 600n);
-  await approve("b1", Q(0.1), "A buyer1 approve exactly 0.10"); await C("b1", "joinOrder", [A.id, 1], "A buyer1 join 1 unit");
-  await approve("b2", Q(0.1), "A buyer2 approve exactly 0.10"); await C("b2", "joinOrder", [A.id, 1], "A buyer2 join 1 unit (sells out)");
+  const A = await create("A create (accepted)", meta("COTALLY canary A — accepted with rebate", 2), Q(0.01), 1, 2, { thresholdUnits: 2, pricePerUnit: Q(0.008) }, 600n);
+  await approve("b1", Q(0.01), "A buyer1 approve exactly 0.01"); await C("b1", "joinOrder", [A.id, 1], "A buyer1 join 1 unit");
+  await approve("b2", Q(0.01), "A buyer2 approve exactly 0.01"); await C("b2", "joinOrder", [A.id, 1], "A buyer2 join 1 unit (sells out)");
   const [priceA, finalA] = await pub.readContract({ address: contract, abi: orders.abi, functionName: "getClearingPrice", args: [A.id] });
   await C("merchant", "acceptOrder", [A.id], "A merchant accept");
   const payoutBefore = await bal(acct.merchant.address);
@@ -160,11 +160,11 @@ try {
 const after = await snapshot();
 const d = (k) => after[k].qusdc - before[k].qusdc;
 const checks = [
-  ["A clearing price 0.08 after sell-out", out.scenarios.A?.provisionalPriceBeforeAccept === Q(0.08)],
-  ["A merchant proceeds exactly 0.16", out.scenarios.A?.merchantProceeds === Q(0.16)],
-  ["buyer1 net −0.08 (A 0.10 − 0.02 rebate; B refunded)", d("b1") === -Q(0.08)],
-  ["buyer2 net −0.08 (A 0.10 − 0.02 rebate; C refunded)", d("b2") === -Q(0.08)],
-  ["merchant net +0.16", d("merchant") === Q(0.16)],
+  ["A clearing price 0.008 after sell-out", out.scenarios.A?.provisionalPriceBeforeAccept === Q(0.008)],
+  ["A merchant proceeds exactly 0.016", out.scenarios.A?.merchantProceeds === Q(0.016)],
+  ["buyer1 net −0.008 (A 0.01 − 0.002 rebate; B refunded)", d("b1") === -Q(0.008)],
+  ["buyer2 net −0.008 (A 0.01 − 0.002 rebate; C refunded)", d("b2") === -Q(0.008)],
+  ["merchant net +0.016", d("merchant") === Q(0.016)],
   ["contract QUSDC unchanged", d("contract") === 0n],
   ["no outstanding liabilities from the canary", after.solvency.liabilities === before.solvency.liabilities && after.solvency.deficit === 0n],
   ["duplicate claims refused (simulation)", [out.scenarios.A?.duplicateRebate, out.scenarios.A?.duplicateProceeds, out.scenarios.B?.duplicateRefund, out.scenarios.C?.duplicateRefund].every((x) => x?.pass)],

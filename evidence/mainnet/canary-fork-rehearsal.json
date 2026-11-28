@@ -35,16 +35,16 @@
   },
   "after": {
     "merchant": {
-      "qusdc": "160000",
-      "qie": "9999994837085839579729"
+      "qusdc": "16000",
+      "qie": "9999994824820533647167"
     },
     "b1": {
-      "qusdc": "220000",
-      "qie": "9999999411896036997820"
+      "qusdc": "292000",
+      "qie": "9999999412335733685012"
     },
     "b2": {
-      "qusdc": "220000",
-      "qie": "9999999488509801909658"
+      "qusdc": "292000",
+      "qie": "9999999490055841287265"
     },
     "contract": {
       "qusdc": "0"
@@ -56,22 +56,22 @@
     }
   },
   "qusdcDeltas": {
-    "merchant": "160000",
-    "b1": "-80000",
-    "b2": "-80000",
+    "merchant": "16000",
+    "b1": "-8000",
+    "b2": "-8000",
     "contract": "0"
   },
   "qieGasSpent": {
-    "merchant": "0.000826481660420271",
-    "b1": "0.00058810396300218",
-    "b2": "0.000511490198090342"
+    "merchant": "0.000838746966352833",
+    "b1": "0.000587664266314988",
+    "b2": "0.000509944158712735"
   },
   "scenarios": {
     "A": {
       "orderId": "3",
-      "provisionalPriceBeforeAccept": "80000",
+      "provisionalPriceBeforeAccept": "8000",
       "finalBeforeAccept": false,
-      "merchantProceeds": "160000",
+      "merchantProceeds": "16000",
       "duplicateRebate": {
         "expected": "AlreadyClaimed",
         "result": "AlreadyClaimed",
@@ -113,23 +113,23 @@
   },
   "checks": [
     {
-      "id": "A clearing price 0.08 after sell-out",
+      "id": "A clearing price 0.008 after sell-out",
       "status": "PASS"
     },
     {
-      "id": "A merchant proceeds exactly 0.16",
+      "id": "A merchant proceeds exactly 0.016",
       "status": "PASS"
     },
     {
-      "id": "buyer1 net −0.08 (A 0.10 − 0.02 rebate; B refunded)",
+      "id": "buyer1 net −0.008 (A 0.01 − 0.002 rebate; B refunded)",
       "status": "PASS"
     },
     {
-      "id": "buyer2 net −0.08 (A 0.10 − 0.02 rebate; C refunded)",
+      "id": "buyer2 net −0.008 (A 0.01 − 0.002 rebate; C refunded)",
       "status": "PASS"
     },
     {
-      "id": "merchant net +0.16",
+      "id": "merchant net +0.016",
       "status": "PASS"
     },
     {
@@ -155,11 +155,11 @@
       "who": "merchant",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
       "functionName": "createOrder",
-      "hash": "0xc881d63575f52f9e9f39a2ce823a9c09afeab222da6a2383b7fc6caa3f71948e",
+      "hash": "0xf69da3ac677935541f9181d517a9f73a90228d7ed8956768891aeac1fab666ee",
       "status": "success",
-      "block": "12237442",
-      "gasUsed": "192941",
-      "effectiveGasPrice": "1300706147",
+      "block": "12237885",
+      "gasUsed": "192917",
+      "effectiveGasPrice": "1343664168",
       "events": [
         {
           "event": "OrderCreated",
@@ -168,15 +168,15 @@
             "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "payoutRecipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "offerHash": "0x8fc2c7a6acc31872b4e66a6a47cb9927726a76bc30ecd9a522445edf205b888f",
-            "baseUnitPrice": "100000",
+            "baseUnitPrice": "10000",
             "minUnits": 2,
             "maxUnits": 3,
-            "fundingDeadline": "1795882115",
-            "acceptanceDeadline": "1795882205",
+            "fundingDeadline": "1795883717",
+            "acceptanceDeadline": "1795883807",
             "tiers": [
               {
                 "thresholdUnits": 3,
-                "pricePerUnit": "90000"
+                "pricePerUnit": "9000"
               }
             ]
           }
@@ -188,11 +188,11 @@
       "who": "merchant",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
       "functionName": "createOrder",
-      "hash": "0x7950c95af2a6d9d56b129fd95ea010a66ed8b87fff64e9e5520f4481f1fa1f4c",
+      "hash": "0x7a4397c0f37917f3a1af4458599892845840e65007ac289e6053f921d133eb47",
       "status": "success",
-      "block": "12237444",
-      "gasUsed": "175841",
-      "effectiveGasPrice": "1230231099",
+      "block": "12237887",
+      "gasUsed": "175817",
+      "effectiveGasPrice": "1263121257",
       "events": [
         {
           "event": "OrderCreated",
@@ -201,15 +201,15 @@
             "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "payoutRecipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "offerHash": "0xb51edad3edf4391ed71230aea8fcd83d4d10b53ba8ef2bf54ed4193e7e529724",
-            "baseUnitPrice": "100000",
+            "baseUnitPrice": "10000",
             "minUnits": 1,
             "maxUnits": 2,
-            "fundingDeadline": "1795882119",
-            "acceptanceDeadline": "1795882209",
+            "fundingDeadline": "1795883721",
+            "acceptanceDeadline": "1795883811",
             "tiers": [
               {
                 "thresholdUnits": 2,
-                "pricePerUnit": "90000"
+                "pricePerUnit": "9000"
               }
             ]
           }
@@ -217,14 +217,14 @@
       ]
     },
     {
-      "label": "B buyer1 approve exactly 0.10",
+      "label": "B buyer1 approve exactly 0.01",
       "who": "b1",
       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
       "functionName": "approve",
-      "hash": "0xa40da01806fffdded357a22221974f5c712828e1e6002480c85a192f35d5356c",
+      "hash": "0x6e2711022c4aaefef0167f4ae622aff73c40d8a850d6023a442dc52fdd02030c",
       "status": "success",
-      "block": "12237446",
-      "gasUsed": "46961",
+      "block": "12237890",
+      "gasUsed": "46949",
       "effectiveGasPrice": "1176272748",
       "events": []
     },
@@ -235,7 +235,7 @@
       "functionName": "joinOrder",
       "hash": "0x33b15ee82d2c84634b3074adb5f52b2ad1bdd13fab3d1f3a19590bfdbbef3857",
       "status": "success",
-      "block": "12237448",
+      "block": "12237892",
       "gasUsed": "168731",
       "effectiveGasPrice": "1134959245",
       "events": [
@@ -245,7 +245,7 @@
             "orderId": "1",
             "buyer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
             "units": 1,
-            "amount": "100000",
+            "amount": "10000",
             "buyerTotalUnits": 1,
             "orderTotalUnits": 1
           }
@@ -253,14 +253,14 @@
       ]
     },
     {
-      "label": "C buyer2 approve exactly 0.10",
+      "label": "C buyer2 approve exactly 0.01",
       "who": "b2",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
       "functionName": "approve",
-      "hash": "0xf4c116e6099d2c4fdb835b0e9a41d6a63db66f38e4f11f28e2057e635e0be4f4",
+      "hash": "0xe66fb3bf4bdb15bb6f9201a64a4783c89237ab214cdf2761a22e900abe2ce05b",
       "status": "success",
-      "block": "12237450",
-      "gasUsed": "46961",
+      "block": "12237894",
+      "gasUsed": "46949",
       "effectiveGasPrice": "1103329332",
       "events": []
     },
@@ -269,11 +269,11 @@
       "who": "b2",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
       "functionName": "joinOrder",
-      "hash": "0x123b7d9237bbc9308b66ef5bf6c439dbe4404b63384865f6b5fbee2cef74ef21",
+      "hash": "0x227ea2f4969fca553c531306e47c1e5683d1a8a3d53acaa8d64daad8dcf44715",
       "status": "success",
-      "block": "12237451",
+      "block": "12237896",
       "gasUsed": "134531",
-      "effectiveGasPrice": "1090413448",
+      "effectiveGasPrice": "1079111767",
       "events": [
         {
           "event": "OrderJoined",
@@ -281,7 +281,7 @@
             "orderId": "2",
             "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
             "units": 1,
-            "amount": "100000",
+            "amount": "10000",
             "buyerTotalUnits": 1,
             "orderTotalUnits": 1
           }
@@ -293,11 +293,11 @@
       "who": "merchant",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
       "functionName": "createOrder",
-      "hash": "0x5c8c6fe88074cafc926186e326ab6652c26e224a6bcd0105cc67e0ca1ee5c2ad",
+      "hash": "0x493b32fbd3939c4db6fcbabd32b08a1b25e5aa72aa928fd3412599e62e6d587e",
       "status": "success",
-      "block": "12237453",
-      "gasUsed": "175841",
-      "effectiveGasPrice": "1069223417",
+      "block": "12237898",
+      "gasUsed": "175817",
+      "effectiveGasPrice": "1060570489",
       "events": [
         {
           "event": "OrderCreated",
@@ -306,15 +306,15 @@
             "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "payoutRecipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "offerHash": "0xe782a130c7dda658dba307d43b34a2dc8c7e611c47f2fc882bad28e39c753c0a",
-            "baseUnitPrice": "100000",
+            "baseUnitPrice": "10000",
             "minUnits": 1,
             "maxUnits": 2,
-            "fundingDeadline": "1795882557",
-            "acceptanceDeadline": "1795882647",
+            "fundingDeadline": "1795884163",
+            "acceptanceDeadline": "1795884253",
             "tiers": [
               {
                 "thresholdUnits": 2,
-                "pricePerUnit": "80000"
+                "pricePerUnit": "8000"
               }
             ]
           }
@@ -322,15 +322,15 @@
       ]
     },
     {
-      "label": "A buyer1 approve exactly 0.10",
+      "label": "A buyer1 approve exactly 0.01",
       "who": "b1",
       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
       "functionName": "approve",
-      "hash": "0x4cef5d2cb75009b74542918cfc5b303fcc0d7f060909bf99ba3cfa2e915125ca",
+      "hash": "0x0fdcd70a11a42697c0dfe4fd0091524e92d546f43379aa011d8cb7b69475d8b9",
       "status": "success",
-      "block": "12237455",
-      "gasUsed": "46961",
-      "effectiveGasPrice": "1052999800",
+      "block": "12237900",
+      "gasUsed": "46949",
+      "effectiveGasPrice": "1046374824",
       "events": []
     },
     {
@@ -338,11 +338,11 @@
       "who": "b1",
       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
       "functionName": "joinOrder",
-      "hash": "0xb47ee88da491a276502bb87257f5ed32c7945cf3782deb9de3c8abdfc5637465",
+      "hash": "0x1224fefcf99348ab117b543e3c22f28c5e907580ddbe421f72998f6d28271260",
       "status": "success",
-      "block": "12237457",
+      "block": "12237901",
       "gasUsed": "134531",
-      "effectiveGasPrice": "1040578099",
+      "effectiveGasPrice": "1040578098",
       "events": [
         {
           "event": "OrderJoined",
@@ -350,7 +350,7 @@
             "orderId": "3",
             "buyer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
             "units": 1,
-            "amount": "100000",
+            "amount": "10000",
             "buyerTotalUnits": 1,
             "orderTotalUnits": 1
           }
@@ -358,15 +358,15 @@
       ]
     },
     {
-      "label": "A buyer2 approve exactly 0.10",
+      "label": "A buyer2 approve exactly 0.01",
       "who": "b2",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
       "functionName": "approve",
-      "hash": "0xb476256edabcac496d59a07e5e90d83e6e1314b9b694c2dd953d88afba47dea0",
+      "hash": "0x42b214c74c4d476ed8f8edb3f855c0ecfe29843f7d62b66952ff01cbaabd14df",
       "status": "success",
-      "block": "12237459",
-      "gasUsed": "46961",
-      "effectiveGasPrice": "1031067886",
+      "block": "12237903",
+      "gasUsed": "46949",
+      "effectiveGasPrice": "1031067885",
       "events": []
     },
     {
@@ -374,11 +374,11 @@
       "who": "b2",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
       "functionName": "joinOrder",
-      "hash": "0x5cada82eb7e48d67aede845520e9386abddabc6a230eba9c17dc48f728fb3ef5",
+      "hash": "0x5f7a7ced76b7daab599bc7049c533ee351daab986c5bd365c8b0ca18b58ed58e",
       "status": "success",
-      "block": "12237461",
+      "block": "12237905",
       "gasUsed": "117431",
-      "effectiveGasPrice": "1023786426",
+      "effectiveGasPrice": "1023786425",
       "events": [
         {
           "event": "OrderJoined",
@@ -386,7 +386,7 @@
             "orderId": "3",
             "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
             "units": 1,
-            "amount": "100000",
+            "amount": "10000",
             "buyerTotalUnits": 1,
             "orderTotalUnits": 2
           }
@@ -398,11 +398,11 @@
       "who": "merchant",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
       "functionName": "acceptOrder",
-      "hash": "0x72584ce1bf8ae5c92f45166eb613695bc7c8ff3723bc980d0fad0c3f3f601ad1",
+      "hash": "0x8d57a3210664caaca0bbbfe6819c3d44ccf7f4e45977a4bde167bcfd035ef810",
       "status": "success",
-      "block": "12237463",
+      "block": "12237907",
       "gasUsed": "69473",
-      "effectiveGasPrice": "1018211626",
+      "effectiveGasPrice": "1018211625",
       "events": [
         {
           "event": "OrderAccepted",
@@ -410,9 +410,9 @@
             "orderId": "3",
             "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "totalUnits": 2,
-            "clearingPrice": "80000",
-            "merchantEntitlement": "160000",
-            "totalRebates": "40000"
+            "clearingPrice": "8000",
+            "merchantEntitlement": "16000",
+            "totalRebates": "4000"
           }
         }
       ]
@@ -422,11 +422,11 @@
       "who": "merchant",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
       "functionName": "claimMerchantProceeds",
-      "hash": "0x33792c0dc0bdebb5f74d8684ff1963de148fbbf68884cad1559a3e7bf96d74d1",
+      "hash": "0x73ac4189aa24fef4c5e13b3f8837f0482422ccbf44b804536d14b245e18749c6",
       "status": "success",
-      "block": "12237464",
+      "block": "12237909",
       "gasUsed": "98870",
-      "effectiveGasPrice": "1015935247",
+      "effectiveGasPrice": "1013943341",
       "events": [
         {
           "event": "MerchantProceedsClaimed",
@@ -434,7 +434,7 @@
             "orderId": "3",
             "payoutRecipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
             "caller": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-            "amount": "160000"
+            "amount": "16000"
           }
         }
       ]
@@ -444,18 +444,18 @@
       "who": "b1",
       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
       "functionName": "claimRebate",
-      "hash": "0xa74b622bc79a557da52017d732119fc79874f5eb1619373749b6957077b926af",
+      "hash": "0x58a3d68c1af79b9e43b821fa37d54450e32cab699e1f72dd6cda236332428ca3",
       "status": "success",
-      "block": "12237466",
+      "block": "12237911",
       "gasUsed": "66812",
-      "effectiveGasPrice": "1012200504",
+      "effectiveGasPrice": "1010675441",
       "events": [
         {
           "event": "RebateClaimed",
           "args": {
             "orderId": "3",
             "buyer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "amount": "20000"
+            "amount": "2000"
           }
         }
       ]
@@ -467,7 +467,7 @@
       "functionName": "claimRebate",
       "hash": "0x8b3e344c98898b10a5aa199b4f5c4c1a04fd4775f3665070731d25da68c49029",
       "status": "success",
-      "block": "12237468",
+      "block": "12237912",
       "gasUsed": "66812",
       "effectiveGasPrice": "1009341053",
       "events": [
@@ -476,7 +476,7 @@
           "args": {
             "orderId": "3",
             "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-            "amount": "20000"
+            "amount": "2000"
           }
         }
       ]
@@ -486,18 +486,18 @@
       "who": "b1",
       "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
       "functionName": "claimRefund",
-      "hash": "0x33e6e6acb99308738ed3c7ee2b3a187d632b87f4d8006b5e31f4193fc5a7a589",
+      "hash": "0xde010c5f60d8b3296af8a77ba695100fe7171e09453932bbea65fee8a1573014",
       "status": "success",
-      "block": "12237533",
+      "block": "12237978",
       "gasUsed": "84295",
-      "effectiveGasPrice": "1000001592",
+      "effectiveGasPrice": "1000001393",
       "events": [
         {
           "event": "RefundClaimed",
           "args": {
             "orderId": "1",
             "buyer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-            "amount": "100000"
+            "amount": "10000"
           }
         }
       ]
@@ -509,7 +509,7 @@
       "functionName": "claimRefund",
       "hash": "0x8916871c74186212620e73c1cf3531e50ab638ac2ee84b376f5a3b8702b11356",
       "status": "success",
-      "block": "12237580",
+      "block": "12238025",
       "gasUsed": "76902",
       "effectiveGasPrice": "1000000007",
       "events": [
@@ -518,11 +518,11 @@
           "args": {
             "orderId": "2",
             "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-            "amount": "100000"
+            "amount": "10000"
           }
         }
       ]
     }
   ],
-  "finishedAt": "2026-11-28T16:10:21.517Z"
+  "finishedAt": "2026-11-28T16:37:08.205Z"
 }

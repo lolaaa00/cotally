@@ -74,13 +74,13 @@ The script writes the transaction hash to `evidence/mainnet/deploy-broadcast.jso
 
 ### Mainnet canary (own funds, team-operated)
 
-`npm run canary:mainnet` uses three project wallets from `.env`: the deployer as merchant, plus `CANARY_BUYER_1_PRIVATE_KEY` and `CANARY_BUYER_2_PRIVATE_KEY`. Each needs a little QIE for gas, and each buyer needs 0.20 QUSDC. Without flags it prints balances, readiness and the exact `MAINNET_CANARY_AUTHORIZATION` phrase (it binds the contract, the three addresses and a 0.40 QUSDC ceiling). With `--broadcast` and the phrase it runs:
+`npm run canary:mainnet` uses three project wallets from `.env`: the deployer as merchant, plus `CANARY_BUYER_1_PRIVATE_KEY` and `CANARY_BUYER_2_PRIVATE_KEY`. Each needs a little QIE for gas, and each buyer needs 0.02 QUSDC. Without flags it prints balances, readiness and the exact `MAINNET_CANARY_AUTHORIZATION` phrase (it binds the contract, the three addresses and a 0.04 QUSDC ceiling). With `--broadcast` and the phrase it runs:
 
-- an accepted order (two buyers, sells out, 0.10 → 0.08, merchant 0.16, rebates 0.02 each),
+- an accepted order (two buyers, sells out, 0.01 → 0.008, merchant 0.016, rebates 0.002 each),
 - a failed-minimum order and a failed-acceptance order with refunds,
 - read-only checks that duplicate claims and late acceptance are refused,
 
-then reconciles every QUSDC balance exactly and writes `evidence/mainnet/canary.json`. Only a full PASS sets `canary: "PASS"` in the manifest. Net cost: about 0.16 QUSDC moves from the buyers to the merchant wallet (both team wallets), plus gas. The same script passed on a local chain-1990 fork (`evidence/mainnet/canary-fork-rehearsal.json`, `FORK_PASS`; not Mainnet transactions).
+then reconciles every QUSDC balance exactly and writes `evidence/mainnet/canary.json`. Only a full PASS sets `canary: "PASS"` in the manifest. Net cost: 0.016 QUSDC moves from the buyers to the merchant wallet (both team wallets), plus gas. The same script passed on a local chain-1990 fork (`evidence/mainnet/canary-fork-rehearsal.json`, `FORK_PASS`; not Mainnet transactions).
 
 ### Hosting (Cloudflare free tier)
 
