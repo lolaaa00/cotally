@@ -66,7 +66,7 @@ function mainnet(): ChainDeployment {
   const configuredToken = addr(env.mainnetQusdc) ?? MAINNET_QUSDC_ADDRESS;
   let reason: string | null = null;
   if (configuredToken.toLowerCase() !== MAINNET_QUSDC_ADDRESS.toLowerCase()) reason = "Configured Mainnet token is not the official QUSDC address. Mainnet disabled.";
-  else if (!orders) reason = "COTALLY is not yet deployed on QIE Mainnet in this build, so no real-value checkout is available.";
+  else if (!orders) reason = "COTALLY is not deployed on QIE Mainnet in this build, so no real-value checkout is available.";
   else if (env.mainnetEnabled !== "true") reason = "Mainnet checkout is disabled until deployment verification and the real-value canary have passed.";
   return {
     chainId: QIE_MAINNET_ID,

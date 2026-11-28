@@ -80,7 +80,7 @@ try {
     await impersonated(vaults[0], "burn", [address, held]);
     // Exposure control: after the burn the pool is short, so new deposits must be refused.
     let joinAfterBurn = "succeeded";
-    try { await pub.simulateContract({ account: ctx.accounts[3], address, abi: orders.abi, functionName: "joinOrder", args: [id, 1] }); } catch (e) { joinAfterBurn = /PoolInsolvent/.test(String(e.shortMessage ?? e.message) + JSON.stringify(e.cause?.data ?? "")) || e.cause?.data?.errorName === "PoolInsolvent" ? "PoolInsolvent" : `reverted: ${e.shortMessage ?? e.message}`; }
+    try { await pub.simulateContract({ account: ctx.accounts[3], address, abi: orders.abi, functionName: "joinOrder", args: [id, 1] }); } catch (e) { joinAfterBurn = /PoolInsolvent/.test(String(e.shortMessage ?? e.message) + JSON.stringify(e.cause?.data ?? "", (_k, v) => (typeof v === "bigint" ? v.toString() : v))) || e.cause?.data?.errorName === "PoolInsolvent" ? "PoolInsolvent" : `reverted: ${e.shortMessage ?? e.message}`; }
     const [, , deficit] = await pub.readContract({ address, abi: orders.abi, functionName: "solvency" });
     ctx.checks.push({ id: "F-04 new deposits refused after issuer burn", status: joinAfterBurn === "PoolInsolvent" && deficit > 0n ? "PASS" : "FAIL", detail: `join simulation: ${joinAfterBurn}; deficit ${deficit}` });
     await rpc("evm_setNextBlockTimestamp", [toHex(now + 301n)]); await rpc("evm_mine", []);
