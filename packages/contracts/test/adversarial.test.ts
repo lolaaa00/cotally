@@ -2,13 +2,13 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { network } from "hardhat";
 import { decodeErrorResult, keccak256, toHex } from "viem";
-import { USDC, Status } from "../test-utils/helpers.js";
+import { USDC, Status, TEST_CAPS } from "../test-utils/helpers.js";
 
 async function withToken(contractName: "FeeOnTransferToken" | "FalseReturnToken" | "PausableMockToken" | "NoReturnToken" | "ReentrantToken" | "DecimalsToken", args: unknown[] = []) {
   const { viem, networkHelpers } = await network.create();
   const [deployer, merchant, payout, b1, b2] = await viem.getWalletClients();
   const token: any = await viem.deployContract(contractName as any, args as any);
-  const orders = await viem.deployContract("CotallyOrders", [token.address]);
+  const orders = await viem.deployContract("CotallyOrders", [token.address, ...TEST_CAPS]);
   for (const b of [b1, b2]) {
     await token.write.mint([b.account.address, 10_000n * USDC]);
     await token.write.approve([orders.address, 2n ** 255n], { account: b.account });

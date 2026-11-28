@@ -1,8 +1,8 @@
 {
   "CotallyOrders": {
-    "abiSha256": "cc25f6483ff538bd9274536d1be74059368d74a7350b15f7218927bc26055383",
-    "bytecodeSha256": "40ade3cf7e159cdc763d066c327f83d867528a3203f6efc7f394408ccfe6c5a0",
-    "deployedBytecodeSha256": "458a224bacfa10451922a6b4df0b8b65ffbe03633d51cf52a4fb43b5ae49abc1",
+    "abiSha256": "40dde2a01bb01095f9925006d8f407f056f032b1d41fbd95119cd45f7a28ead5",
+    "bytecodeSha256": "4baae7a2bb4c782addae56cef7e64703c5fb65ff16cbdb930748814d50b7cf9c",
+    "deployedBytecodeSha256": "6d16fc7356ed937a8301a72b97df1f5d0b67de1402e1f5c747c280449ed89724",
     "inputSourceName": "project/contracts/CotallyOrders.sol"
   },
   "MockQUSDC": {

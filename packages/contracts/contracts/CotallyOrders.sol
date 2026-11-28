@@ -9,6 +9,12 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 /// @notice Merchant-committed group purchase offers with quantity-triggered uniform pricing and
 ///         pull-based settlement. One immutable payment token per deployment. No owner, no upgrade,
 ///         no fees, no administrative withdrawal.
+/// @dev    Exposure limits (immutable, set at deployment): every order's maximum potential deposits
+///         (baseUnitPrice × maxUnits) are capped, and so is the total outstanding liability across all
+///         orders. New deposits are refused while the contract's token balance is below its recorded
+///         liabilities (e.g. after a privileged token burn). These limits reduce how much value is exposed
+///         to the payment token's issuer controls; they cannot restore burned tokens, and during a deficit
+///         claims are paid first-come, first-served until the balance runs out.
 /// @dev    Financial entitlements only. Acceptance of an order is NOT evidence that any product or
 ///         service was delivered.
 ///
@@ -115,6 +121,12 @@ contract CotallyOrders is ReentrancyGuard {
     /// @notice The only token this deployment accepts. Immutable.
     IERC20 public immutable paymentToken;
 
+    /// @notice Largest allowed `baseUnitPrice × maxUnits` for any single order, in token base units.
+    uint256 public immutable maxOrderDeposit;
+
+    /// @notice Largest allowed `totalLiabilities` after any deposit, in token base units.
+    uint256 public immutable maxTotalLiabilities;
+
     /// @notice Number of orders created; order IDs are 1..orderCount.
     uint256 public orderCount;
 
@@ -195,14 +207,24 @@ contract CotallyOrders is ReentrancyGuard {
     error AlreadyClaimed();
     error NoPosition();
     error NothingToClaim();
+    error InvalidExposureCaps();
+    error OrderDepositCapExceeded(uint256 potentialDeposits, uint256 cap);
+    error LiabilityCapExceeded(uint256 liabilitiesAfter, uint256 cap);
+    error PoolInsolvent(uint256 balance, uint256 liabilities);
 
     // ------------------------------------------------------------------------------------------
     // Constructor
     // ------------------------------------------------------------------------------------------
 
-    constructor(IERC20 token) {
+    /// @param token                The only accepted payment token.
+    /// @param maxOrderDeposit_     Cap on any order's potential deposits (baseUnitPrice × maxUnits).
+    /// @param maxTotalLiabilities_ Cap on total outstanding liabilities; must be at least `maxOrderDeposit_`.
+    constructor(IERC20 token, uint256 maxOrderDeposit_, uint256 maxTotalLiabilities_) {
         if (address(token) == address(0) || address(token).code.length == 0) revert InvalidPaymentToken();
+        if (maxOrderDeposit_ == 0 || maxTotalLiabilities_ < maxOrderDeposit_) revert InvalidExposureCaps();
         paymentToken = token;
+        maxOrderDeposit = maxOrderDeposit_;
+        maxTotalLiabilities = maxTotalLiabilities_;
     }
 
     // ------------------------------------------------------------------------------------------
@@ -309,9 +331,15 @@ contract CotallyOrders is ReentrancyGuard {
 
         uint256 amount = uint256(units) * uint256(o.baseUnitPrice);
 
+        // Exposure controls: refuse new money into a pool that is already short, and keep total
+        // outstanding liabilities within the deployment cap.
+        uint256 beforeBal = paymentToken.balanceOf(address(this));
+        if (beforeBal < totalLiabilities) revert PoolInsolvent(beforeBal, totalLiabilities);
+        uint256 liabilitiesAfter = totalLiabilities + amount;
+        if (liabilitiesAfter > maxTotalLiabilities) revert LiabilityCapExceeded(liabilitiesAfter, maxTotalLiabilities);
+
         // Balance-delta check rejects fee-on-transfer / deflationary behaviour. State is written only after
         // the exact amount is confirmed received; nonReentrant prevents re-entry during the transfer.
-        uint256 beforeBal = paymentToken.balanceOf(address(this));
         paymentToken.safeTransferFrom(msg.sender, address(this), amount);
         uint256 received = paymentToken.balanceOf(address(this)) - beforeBal;
         if (received != amount) revert UnsupportedTokenBehaviour(amount, received);
@@ -368,6 +396,13 @@ contract CotallyOrders is ReentrancyGuard {
     // ------------------------------------------------------------------------------------------
     // Views
     // ------------------------------------------------------------------------------------------
+
+    /// @notice Token balance held, total recorded liabilities and any shortfall (0 when fully backed).
+    function solvency() external view returns (uint256 balance, uint256 liabilities, uint256 deficit) {
+        balance = paymentToken.balanceOf(address(this));
+        liabilities = totalLiabilities;
+        deficit = balance < liabilities ? liabilities - balance : 0;
+    }
 
     function getOrder(uint256 orderId) external view returns (Order memory) {
         return _existing(orderId);
@@ -485,6 +520,8 @@ contract CotallyOrders is ReentrancyGuard {
         if (p.baseUnitPrice == 0 || p.baseUnitPrice > MAX_UNIT_PRICE) revert InvalidBasePrice();
         if (p.minUnits == 0 || p.maxUnits < p.minUnits || p.maxUnits > MAX_UNITS) revert InvalidUnitBounds();
         if (tiers.length == 0 || tiers.length > MAX_TIERS) revert InvalidTierCount();
+        uint256 potential = uint256(p.baseUnitPrice) * uint256(p.maxUnits);
+        if (potential > maxOrderDeposit) revert OrderDepositCapExceeded(potential, maxOrderDeposit);
 
         // solhint-disable-next-line not-rely-on-time
         uint256 nowTs = block.timestamp;

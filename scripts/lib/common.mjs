@@ -101,6 +101,52 @@ export async function testnetWaiver() {
   return { waived: true, detail: `owner waiver ${w.decidedAt}; fork rehearsal PASS at ${f.sourceCommit}` };
 }
 
+/** Caps used for local, Testnet and fork lifecycle deployments: high enough never to bind in those tests. */
+export const LOCAL_CAPS = [10n ** 24n, 10n ** 24n];
+
+/** Mainnet exposure caps from docs/decisions/exposure-caps.json. Only an APPROVED record is usable for a broadcast. */
+export async function exposureCaps() {
+  const d = await readJson("docs/decisions/exposure-caps.json");
+  if (!d) return { approved: false, args: null, detail: "no exposure-cap decision (docs/decisions/exposure-caps.json)" };
+  let order, total;
+  try { order = BigInt(d.maxOrderDeposit); total = BigInt(d.maxTotalLiabilities); } catch { return { approved: false, args: null, detail: "caps are not integers in token base units" }; }
+  if (order <= 0n || total < order) return { approved: false, args: null, detail: "invalid caps: need 0 < maxOrderDeposit <= maxTotalLiabilities" };
+  const human = `maxOrderDeposit=${order} maxTotalLiabilities=${total}`;
+  if (d.status !== "APPROVED" || !d.approvedAt || !d.ownerWords) return { approved: false, args: [order, total], detail: `caps ${d.status ?? "unset"}, not approved by the owner (${human})` };
+  return { approved: true, args: [order, total], detail: `approved ${d.approvedAt}: ${human}` };
+}
+
+/**
+ * Independent review gate. Reads docs/decisions/independent-review.json:
+ *  - SIGNED_OFF counts only with a named reviewer, a reviewed commit, the reviewer's own sign-off words, a scope that
+ *    includes the contract's security, and no contract source change since the reviewed commit.
+ *  - WAIVED is an owner risk decision in the owner's own words. It never becomes PASS and is reported as "no review".
+ * Anything else (including PENDING_OWNER_DECISION) blocks Mainnet.
+ */
+export async function independentReview() {
+  const rv = await readJson("docs/decisions/independent-review.json");
+  if (!rv) return { state: "NONE", detail: "no review record (docs/decisions/independent-review.json)" };
+  if (rv.status === "SIGNED_OFF") {
+    const so = rv.signOff ?? {};
+    const missing = [!rv.reviewer && "reviewer", !rv.reviewedCommit && "reviewedCommit", !so.reviewerWords && "signOff.reviewerWords", !so.date && "signOff.date", !(rv.scope ?? []).includes("contract-security") && "scope contract-security"].filter(Boolean);
+    if (missing.length) return { state: "INVALID", detail: `sign-off record incomplete: ${missing.join(", ")}` };
+    let changed;
+    try {
+      changed = execFileSync("git", ["diff", "--name-only", rv.reviewedCommit, "HEAD", "--", "packages/contracts/contracts"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+    } catch {
+      changed = ["(git diff failed)"];
+    }
+    if (changed.length) return { state: "STALE", detail: `contract changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
+    return { state: "SIGNED_OFF", detail: `signed off by ${rv.reviewer} on ${so.date} at ${String(rv.reviewedCommit).slice(0, 7)}` };
+  }
+  if (rv.status === "WAIVED") {
+    const w = rv.ownerWaiver ?? {};
+    if (!w.ownerWords || !w.decidedAt) return { state: "INVALID", detail: "waiver record lacks the owner's own words or date" };
+    return { state: "WAIVED", detail: `NO independent security review. Owner accepted the risk on ${w.decidedAt}` };
+  }
+  return { state: "PENDING", detail: `review record status ${rv.status}: ${rv.pendingReason ?? "awaiting reviewer sign-off or owner decision"}` };
+}
+
 export async function writeJson(rel, data) {
   const p = r(rel);
   await mkdir(path.dirname(p), { recursive: true });

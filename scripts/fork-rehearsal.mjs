@@ -4,7 +4,7 @@
 import { createPublicClient, createWalletClient, http, keccak256, toHex, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { localChain, MAINNET_QUSDC_ADDRESS } from "../packages/chain/dist/index.js";
-import { HARDHAT_KEYS, buildInfo, gitCommit, loadArtifact, log, rpcAlive, sha256, startProcess, waitFor, writeJson, fail } from "./lib/common.mjs";
+import { HARDHAT_KEYS, buildInfo, gitCommit, loadArtifact, log, rpcAlive, sha256, startProcess, waitFor, writeJson, fail, LOCAL_CAPS, exposureCaps } from "./lib/common.mjs";
 import { makeContext, runLifecycle } from "./lib/lifecycle.mjs";
 
 const upstream = process.env.QIE_MAINNET_RPC_URL || "https://rpc1mainnet.qie.digital/";
@@ -40,7 +40,7 @@ try {
   };
 
   const orders = await loadArtifact("CotallyOrders");
-  const hash = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS] });
+  const hash = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS, ...LOCAL_CAPS] });
   const rc = await pub.waitForTransactionReceipt({ hash });
   if (rc.status !== "success") throw new Error("fork deployment reverted");
   const address = rc.contractAddress;
@@ -78,15 +78,34 @@ try {
     await pub.waitForTransactionReceipt({ hash: await b.writeContract({ address, abi: orders.abi, functionName: "joinOrder", args: [id, 2] }) });
     const held = await q("balanceOf", [address]);
     await impersonated(vaults[0], "burn", [address, held]);
+    // Exposure control: after the burn the pool is short, so new deposits must be refused.
+    let joinAfterBurn = "succeeded";
+    try { await pub.simulateContract({ account: ctx.accounts[3], address, abi: orders.abi, functionName: "joinOrder", args: [id, 1] }); } catch (e) { joinAfterBurn = /PoolInsolvent/.test(String(e.shortMessage ?? e.message) + JSON.stringify(e.cause?.data ?? "")) || e.cause?.data?.errorName === "PoolInsolvent" ? "PoolInsolvent" : `reverted: ${e.shortMessage ?? e.message}`; }
+    const [, , deficit] = await pub.readContract({ address, abi: orders.abi, functionName: "solvency" });
+    ctx.checks.push({ id: "F-04 new deposits refused after issuer burn", status: joinAfterBurn === "PoolInsolvent" && deficit > 0n ? "PASS" : "FAIL", detail: `join simulation: ${joinAfterBurn}; deficit ${deficit}` });
     await rpc("evm_setNextBlockTimestamp", [toHex(now + 301n)]); await rpc("evm_mine", []);
     let refund = "succeeded";
     try { await pub.simulateContract({ account: b.account, address, abi: orders.abi, functionName: "claimRefund", args: [id] }); } catch { refund = "reverted"; }
     out.issuerRisk = { ...out.issuerRisk, demonstrated: (await q("balanceOf", [address])) === 0n && refund === "reverted", poolBefore: held, poolAfterBurn: await q("balanceOf", [address]), buyerRefundAfterBurn: refund };
   }
-  out.status = failed.length ? "FAIL" : "PASS";
-  log(`\nFork rehearsal ${out.status}: ${ctx.checks.length - failed.length}/${ctx.checks.length} checks, ${ctx.transactions.length} local transactions, real QUSDC at fork block ${block.number}`);
+  // Proposed Mainnet caps on real QUSDC: immutables set, an over-cap order refused.
+  const caps = await exposureCaps();
+  if (caps.args) {
+    const h2 = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS, ...caps.args] });
+    const capped = (await pub.waitForTransactionReceipt({ hash: h2 })).contractAddress;
+    const [o, t] = await Promise.all(["maxOrderDeposit", "maxTotalLiabilities"].map((functionName) => pub.readContract({ address: capped, abi: orders.abi, functionName })));
+    const now2 = (await pub.getBlock()).timestamp;
+    const over = { payoutRecipient: ctx.accounts[1].address, offerHash: keccak256("0x02"), baseUnitPrice: caps.args[0] / 10n + 1n, minUnits: 1, maxUnits: 10, fundingDeadline: now2 + 300n, acceptanceDeadline: now2 + 600n };
+    let overCap = "succeeded";
+    try { await pub.simulateContract({ account: ctx.accounts[0], address: capped, abi: orders.abi, functionName: "createOrder", args: [over, [{ thresholdUnits: 10, pricePerUnit: 1n }]] }); } catch (e) { overCap = /OrderDepositCapExceeded/.test(String(e.shortMessage ?? e.message)) || e.cause?.data?.errorName === "OrderDepositCapExceeded" ? "OrderDepositCapExceeded" : `reverted: ${e.shortMessage ?? e.message}`; }
+    ctx.checks.push({ id: "proposed Mainnet caps enforced on fork", status: o === caps.args[0] && t === caps.args[1] && overCap === "OrderDepositCapExceeded" ? "PASS" : "FAIL", detail: `caps ${o}/${t}; over-cap order: ${overCap}` });
+    out.mainnetCapsDeployment = { address: capped, maxOrderDeposit: o, maxTotalLiabilities: t, approved: caps.approved };
+  }
+  const failed2 = ctx.checks.filter((c) => c.status !== "PASS");
+  out.status = failed2.length ? "FAIL" : "PASS";
+  log(`\nFork rehearsal ${out.status}: ${ctx.checks.length - failed2.length}/${ctx.checks.length} checks, ${ctx.transactions.length} local transactions, real QUSDC at fork block ${block.number}`);
   log("Issuer risk:", out.issuerRisk);
-  if (failed.length) code = 1;
+  if (failed2.length) code = 1;
 } catch (e) {
   out.status = "FAIL"; out.error = e.shortMessage ?? e.message; console.error(e); code = 1;
 } finally {

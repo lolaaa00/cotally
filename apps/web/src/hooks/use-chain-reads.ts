@@ -67,6 +67,8 @@ export type OrderView = {
   priceIsFinal: boolean;
   chainTime: bigint;
   readAtBlock: bigint;
+  /** Contract-wide backing: token balance vs recorded liabilities, and the deployment's exposure caps. */
+  pool: { balance: bigint; liabilities: bigint; deficit: bigint; maxTotalLiabilities: bigint };
 };
 
 export type BuyerView = {
@@ -84,11 +86,13 @@ export type BuyerView = {
 export async function readOrderView(client: PublicClient, chainId: number, contract: Address, orderId: bigint): Promise<OrderView> {
   const block = await client.getBlock();
   const opts = { address: contract, abi: cotallyOrdersAbi, blockNumber: block.number } as const;
-  const [o, tiers, status, price] = await Promise.all([
+  const [o, tiers, status, price, solv, maxTotal] = await Promise.all([
     client.readContract({ ...opts, functionName: "getOrder", args: [orderId] }),
     client.readContract({ ...opts, functionName: "getTiers", args: [orderId] }),
     client.readContract({ ...opts, functionName: "getOrderStatus", args: [orderId] }),
     client.readContract({ ...opts, functionName: "getClearingPrice", args: [orderId] }),
+    client.readContract({ ...opts, functionName: "solvency" }),
+    client.readContract({ ...opts, functionName: "maxTotalLiabilities" }),
   ]);
   return {
     chainId,
@@ -117,6 +121,7 @@ export async function readOrderView(client: PublicClient, chainId: number, contr
     priceIsFinal: price[1],
     chainTime: block.timestamp,
     readAtBlock: block.number,
+    pool: { balance: solv[0], liabilities: solv[1], deficit: solv[2], maxTotalLiabilities: maxTotal },
   };
 }
 

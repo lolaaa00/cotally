@@ -4,7 +4,7 @@ import { createPublicClient, createWalletClient, http, getAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { writeFile } from "node:fs/promises";
 import { localChain } from "../packages/chain/dist/index.js";
-import { HARDHAT_KEYS, loadArtifact, log, r, rpcAlive, writeJson, fail, buildInfo, gitCommit } from "./lib/common.mjs";
+import { HARDHAT_KEYS, loadArtifact, log, r, rpcAlive, writeJson, fail, buildInfo, gitCommit, LOCAL_CAPS } from "./lib/common.mjs";
 
 export async function deployLocal({ rpcUrl = process.env.LOCAL_RPC_URL ?? "http://127.0.0.1:8545", writeWebEnv = true } = {}) {
   const id = await rpcAlive(rpcUrl).catch(() => null);
@@ -18,7 +18,7 @@ export async function deployLocal({ rpcUrl = process.env.LOCAL_RPC_URL ?? "http:
   const tHash = await deployer.deployContract({ abi: token.abi, bytecode: token.bytecode, args: [deployer.account.address] });
   const tRec = await pub.waitForTransactionReceipt({ hash: tHash });
   if (tRec.status !== "success" || !tRec.contractAddress) fail("MockQUSDC deployment failed");
-  const oHash = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [tRec.contractAddress] });
+  const oHash = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [tRec.contractAddress, ...LOCAL_CAPS] });
   const oRec = await pub.waitForTransactionReceipt({ hash: oHash });
   if (oRec.status !== "success" || !oRec.contractAddress) fail("CotallyOrders deployment failed");
   const code = await pub.getCode({ address: oRec.contractAddress });

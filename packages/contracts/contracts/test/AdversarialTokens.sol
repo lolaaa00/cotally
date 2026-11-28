@@ -190,3 +190,20 @@ contract ReentrantToken is ERC20 {
         lastRevertData = ret;
     }
 }
+
+/// @dev Models an issuer with a privileged burn (like QUSDC's VAULT_ROLE): anyone may burn from any address.
+contract IssuerBurnToken is ERC20 {
+    constructor() ERC20("Issuer Burn Token", "IBT") {}
+
+    function decimals() public pure override returns (uint8) {
+        return 6;
+    }
+
+    function mint(address to, uint256 amount) external {
+        _mint(to, amount);
+    }
+
+    function burnFrom(address from, uint256 amount) external {
+        _burn(from, amount);
+    }
+}

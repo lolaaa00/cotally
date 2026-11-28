@@ -24,6 +24,9 @@ const CONTRACT_ERRORS: Record<string, string> = {
   ERC20InsufficientAllowance: "Token allowance is too low. Approve the exact amount first.",
   SafeERC20FailedOperation: "The token transfer failed.",
   ReentrancyGuardReentrantCall: "Reentrant call rejected.",
+  OrderDepositCapExceeded: "Base price × maximum units is above this deployment's per-order limit. Lower the price or the maximum units.",
+  LiabilityCapExceeded: "COTALLY's total deposit limit for this deployment is reached. Try fewer units, or wait until other orders settle.",
+  PoolInsolvent: "New deposits are paused: the contract holds fewer tokens than it owes (for example after a token-issuer burn). Existing claims are unaffected by this check.",
 };
 
 export type FriendlyError = { kind: "rejected" | "gas" | "revert" | "network" | "unknown"; message: string; detail?: string };
@@ -34,7 +37,7 @@ export function friendlyError(e: unknown): FriendlyError {
       return { kind: "rejected", message: "You cancelled the request in your wallet. Nothing was sent." };
     }
     if (e.walk((x) => x instanceof InsufficientFundsError) || /insufficient funds/i.test(e.message)) {
-      return { kind: "gas", message: "Not enough native QIE to pay the network fee. Top up QIE gas (Testnet: use the official faucet) and retry." };
+      return { kind: "gas", message: "Not enough native QIE to pay the network fee. Top up native QIE in this wallet and retry." };
     }
     const revert = e.walk((x) => x instanceof ContractFunctionRevertedError);
     if (revert instanceof ContractFunctionRevertedError) {

@@ -1,0 +1,13 @@
+{
+  "status": "PROPOSED",
+  "token": "QUSDC 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 (6 decimals)",
+  "maxOrderDeposit": "50000000",
+  "maxTotalLiabilities": "200000000",
+  "human": { "maxOrderDeposit": "50 QUSDC per order (base price × maximum units)", "maxTotalLiabilities": "200 QUSDC outstanding across all orders" },
+  "rationale": "Large enough for one real small offer (for example 10 workshop seats at 5 QUSDC) plus the canary orders; small enough that a QUSDC issuer burn (F-04) or an unknown contract defect could cost at most 200 QUSDC of buyer and merchant money. The caps are immutable: raising them later needs a new deployment.",
+  "doesNotMitigate": "Burned tokens cannot be restored. During a deficit new deposits are refused, but existing claims are paid first come, first served until the balance runs out.",
+  "approvedBy": null,
+  "approvedAt": null,
+  "ownerWords": null,
+  "howToApprove": "Set status APPROVED, approvedBy, approvedAt (YYYY-MM-DD) and ownerWords (the owner's own words, or different caps). The values are bound into the Mainnet authorisation phrase."
+}

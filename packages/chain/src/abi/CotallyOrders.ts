@@ -6,6 +6,16 @@ export const cotallyOrdersAbi = [
         "internalType": "contract IERC20",
         "name": "token",
         "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxOrderDeposit_",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxTotalLiabilities_",
+        "type": "uint256"
       }
     ],
     "stateMutability": "nonpayable",
@@ -45,6 +55,11 @@ export const cotallyOrdersAbi = [
   {
     "inputs": [],
     "name": "InvalidBasePrice",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidExposureCaps",
     "type": "error"
   },
   {
@@ -121,6 +136,22 @@ export const cotallyOrdersAbi = [
     "type": "error"
   },
   {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "liabilitiesAfter",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "cap",
+        "type": "uint256"
+      }
+    ],
+    "name": "LiabilityCapExceeded",
+    "type": "error"
+  },
+  {
     "inputs": [],
     "name": "NoPosition",
     "type": "error"
@@ -139,11 +170,43 @@ export const cotallyOrdersAbi = [
     "inputs": [
       {
         "internalType": "uint256",
+        "name": "potentialDeposits",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "cap",
+        "type": "uint256"
+      }
+    ],
+    "name": "OrderDepositCapExceeded",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
         "name": "orderId",
         "type": "uint256"
       }
     ],
     "name": "OrderNotFound",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "balance",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "liabilities",
+        "type": "uint256"
+      }
+    ],
+    "name": "PoolInsolvent",
     "type": "error"
   },
   {
@@ -1019,6 +1082,32 @@ export const cotallyOrdersAbi = [
   },
   {
     "inputs": [],
+    "name": "maxOrderDeposit",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxTotalLiabilities",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "orderCount",
     "outputs": [
       {
@@ -1062,6 +1151,29 @@ export const cotallyOrdersAbi = [
         "internalType": "uint128",
         "name": "",
         "type": "uint128"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "solvency",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "balance",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "liabilities",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "deficit",
+        "type": "uint256"
       }
     ],
     "stateMutability": "view",

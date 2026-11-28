@@ -1,18 +1,18 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { zeroHash } from "viem";
-import { deployFixture, USDC, ZERO_ADDRESS, Status, OFFER_HASH, type OrdersError } from "../test-utils/helpers.js";
+import { deployFixture, USDC, ZERO_ADDRESS, Status, OFFER_HASH, TEST_CAPS, type OrdersError } from "../test-utils/helpers.js";
 
 describe("CotallyOrders — deployment and offer creation", () => {
   it("rejects a zero or code-less payment token at deployment (FIN-02)", async () => {
     const f = await deployFixture();
     await f.viem.assertions.revertWithCustomError(
-      f.viem.deployContract("CotallyOrders", [ZERO_ADDRESS]),
+      f.viem.deployContract("CotallyOrders", [ZERO_ADDRESS, ...TEST_CAPS]),
       f.orders,
       "InvalidPaymentToken",
     );
     await f.viem.assertions.revertWithCustomError(
-      f.viem.deployContract("CotallyOrders", [f.outsider.account.address]),
+      f.viem.deployContract("CotallyOrders", [f.outsider.account.address, ...TEST_CAPS]),
       f.orders,
       "InvalidPaymentToken",
     );

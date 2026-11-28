@@ -2,7 +2,12 @@
 import { createPublicClient, http, encodeDeployData, formatEther, getAddress, isAddress } from "viem";
 import { readFile } from "node:fs/promises";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
-import { loadEnvFile, loadArtifact, buildInfo, gitCommit, readJson, writeJson, log, r, testnetWaiver, codeChangedSince } from "./lib/common.mjs";
+import { loadEnvFile, loadArtifact, buildInfo, gitCommit, readJson, writeJson, log, r, testnetWaiver, codeChangedSince, independentReview, exposureCaps } from "./lib/common.mjs";
+
+/** The exact phrase the owner must supply to broadcast. Binds chain, token, caps, signer and commit. */
+export function authorisationPhrase({ signer, caps, commit }) {
+  return `I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=${MAINNET_QUSDC_ADDRESS} maxOrderDeposit=${caps[0]} maxTotalLiabilities=${caps[1]} signer=${signer} commit=${commit}`;
+}
 
 export async function mainnetReadiness() {
   await loadEnvFile();
@@ -31,12 +36,15 @@ export async function mainnetReadiness() {
   const bi = await buildInfo();
   add("compiler-settings", bi.evmVersion === "shanghai" && bi.optimizer?.enabled === true, `solc ${bi.solcVersion}, optimizer ${JSON.stringify(bi.optimizer)}, evm ${bi.evmVersion}`);
   const orders = await loadArtifact("CotallyOrders");
+  const caps = await exposureCaps();
+  const ctorArgs = [MAINNET_QUSDC_ADDRESS, ...(caps.args ?? [1n, 1n])];
+  add("exposure-caps", caps.approved ? true : null, caps.detail);
   const deployer = process.env.MAINNET_DEPLOYER_ADDRESS;
   if (deployer && !isAddress(deployer)) add("deployer-address", false, "MAINNET_DEPLOYER_ADDRESS is not a valid address");
   let estimate = null;
   if (chainId === 1990) {
     try {
-      const gas = await pub.estimateGas({ account: deployer && isAddress(deployer) ? deployer : "0x000000000000000000000000000000000000dEaD", data: encodeDeployData({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS] }) });
+      const gas = await pub.estimateGas({ account: deployer && isAddress(deployer) ? deployer : "0x000000000000000000000000000000000000dEaD", data: encodeDeployData({ abi: orders.abi, bytecode: orders.bytecode, args: ctorArgs }) });
       const price = await pub.getGasPrice();
       estimate = { gas: gas.toString(), gasPriceWei: price.toString(), costQIE: formatEther(gas * price) };
       add("deploy-cost-estimate", true, `~${gas} gas × ${price} wei = ${formatEther(gas * price)} QIE (estimate only)`);
@@ -63,19 +71,22 @@ export async function mainnetReadiness() {
   const mm = await readJson("packages/chain/deployments/mainnet.json");
   add("mainnet-manifest-clean", mm?.status === "NOT_DEPLOYED" || mm?.paymentToken === MAINNET_QUSDC_ADDRESS, `mainnet manifest status ${mm?.status}`);
   add("no-mock-on-mainnet", !mm?.paymentToken || mm.paymentToken === MAINNET_QUSDC_ADDRESS, "Mainnet payment token must be official QUSDC; MockQUSDC is never deployed to 1990");
-  add("independent-review", null, "Independent human/professional security review is an external requirement (not automatable)");
+  const review = await independentReview();
+  if (review.state === "SIGNED_OFF") add("independent-review", true, review.detail);
+  else if (review.state === "WAIVED") checks.push({ id: "independent-review", status: "WAIVED", detail: review.detail });
+  else add("independent-review", null, review.detail);
 
-  const blocking = checks.filter((c) => c.status === "FAIL" || (c.status === "NOT_RUN" && ["independent-review"].includes(c.id)));
+  const blocking = checks.filter((c) => c.status === "FAIL" || (c.status === "NOT_RUN" && ["independent-review", "exposure-caps", "deployer-gas-balance"].includes(c.id)));
   const report = {
     generatedAt: new Date().toISOString(),
     readOnly: true,
     status: blocking.length === 0 ? "MAINNET_CANDIDATE" : "BLOCKED",
     rpc,
-    constructorArgs: [MAINNET_QUSDC_ADDRESS],
+    constructorArgs: ctorArgs.map(String),
     compiler: bi,
     estimate,
     checks,
-    authorisationPhrase: `I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=${MAINNET_QUSDC_ADDRESS} signer=<DEPLOYER_ADDRESS> commit=${sha ?? "<COMMIT>"}`,
+    authorisationPhrase: authorisationPhrase({ signer: deployer && isAddress(deployer) ? getAddress(deployer) : "<DEPLOYER_ADDRESS>", caps: ctorArgs.slice(1), commit: sha ?? "<COMMIT>" }),
     bytecodeNote: "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit.",
   };
   await writeJson("evidence/mainnet/readiness.json", report);

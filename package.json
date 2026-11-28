@@ -44,7 +44,8 @@
     "deploy:mainnet": "node scripts/deploy-mainnet.mjs",
     "preflight": "node scripts/preflight.mjs",
     "release:report": "node scripts/release-report.mjs",
-    "rehearse:mainnet-fork": "node scripts/fork-rehearsal.mjs"
+    "rehearse:mainnet-fork": "node scripts/fork-rehearsal.mjs",
+    "canary:mainnet": "node scripts/mainnet-canary.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

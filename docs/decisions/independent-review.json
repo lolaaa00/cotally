@@ -1,0 +1,25 @@
+{
+  "status": "PENDING_OWNER_DECISION",
+  "pendingReason": "The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver.",
+  "reviewer": "ometere123",
+  "reviewerAccess": "Accepted the private-repository invitation; listed as a collaborator with write access (checked via the GitHub API on 2026-11-28).",
+  "reportedActivities": {
+    "source": "project owner, in chat, 2026-11-28",
+    "ownerWords": "He has already conducted external product, competitive, architectural and technical reviews with AI assistance. He does not intend to perform implementation, contribute code, create commits, open pull requests or participate directly in repository development.",
+    "aiAssisted": true
+  },
+  "reviewedCommit": null,
+  "scope": [],
+  "findings": "Not recorded. No review notes, issues, comments or pull-request reviews exist in the repository (checked 2026-11-28).",
+  "limitations": [
+    "This is not a professional security audit.",
+    "No reviewed commit or written findings are recorded, so the review cannot be tied to the code that would be deployed.",
+    "The reviewer's own statement is not on record; the activities above are as reported by the owner."
+  ],
+  "signOff": null,
+  "ownerWaiver": null,
+  "howToComplete": {
+    "reviewerSignOff": "Set status SIGNED_OFF, reviewedCommit to the full commit hash reviewed, scope to include \"contract-security\", findings to the reviewer's findings, and signOff to { \"date\": \"YYYY-MM-DD\", \"reviewerWords\": \"<the reviewer's own statement>\" }. Only counts while packages/contracts/contracts is unchanged since reviewedCommit.",
+    "ownerWaiver": "Set status WAIVED and ownerWaiver to { \"decidedAt\": \"YYYY-MM-DD\", \"decidedBy\": \"project owner\", \"ownerWords\": \"<the owner's own words>\" }. A waiver is reported everywhere as 'no independent security review'; it never counts as a review."
+  }
+}

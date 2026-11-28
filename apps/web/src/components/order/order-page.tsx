@@ -107,6 +107,10 @@ export function OrderPageClient() {
               <p className="text-xs text-muted-foreground">Minimum {o.minUnits} units {o.totalUnits >= o.minUnits ? "reached" : `· ${o.minUnits - o.totalUnits} more needed`}</p>
               <div className="flex justify-between"><span className="text-muted-foreground">{o.priceIsFinal ? "Final clearing price" : "Current provisional price"}</span><span data-testid="current-price"><Amount value={o.currentPrice} symbol={sym} /></span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Total deposits held</span><Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} /></div>
+              <div className="flex justify-between" data-testid="pool-backing">
+                <span className="text-muted-foreground">Contract backing</span>
+                {o.pool.deficit > 0n ? <span className="font-medium text-danger">Short by <Amount value={o.pool.deficit} symbol={sym} /></span> : <span>Fully backed</span>}
+              </div>
               {liveStatus === "OPEN" ? <p className="text-xs">Funding closes {relativeTime(o.fundingDeadline, now)}{o.totalUnits === o.maxUnits ? "" : " (or as soon as it sells out)"}.</p> : null}
               {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="text-xs">Merchant acceptance window ends {relativeTime(o.acceptanceDeadline, now)}. If it passes, all buyers can claim full refunds.</p> : null}
             </CardContent>

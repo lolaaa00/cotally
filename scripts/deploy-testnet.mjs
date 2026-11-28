@@ -1,7 +1,7 @@
 // npm run deploy:testnet — deploy MockQUSDC + CotallyOrders to QIE Testnet (1983).
 // Requires QIE_TESTNET_DEPLOYER_PRIVATE_KEY in .env (local only) and faucet-funded native QIE.
 import { getAddress, encodeDeployData, formatEther } from "viem";
-import { loadEnvFile, loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256 } from "./lib/common.mjs";
+import { loadEnvFile, loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256, LOCAL_CAPS } from "./lib/common.mjs";
 import { testnetSigner, clients, writeBlocked, TESTNET_RPC, resolveTestnetRpc } from "./lib/testnet.mjs";
 
 await loadEnvFile();
@@ -53,7 +53,7 @@ if (tRec.status !== "success" || !tRec.contractAddress) fail(`MockQUSDC deployme
 const decimals = await pub.readContract({ address: tRec.contractAddress, abi: token.abi, functionName: "decimals" });
 if (decimals !== 6) fail("MockQUSDC decimals != 6");
 
-const oHash = await wallet.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [tRec.contractAddress] });
+const oHash = await wallet.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [tRec.contractAddress, ...LOCAL_CAPS] });
 log(`CotallyOrders tx ${oHash}`);
 const oRec = await pub.waitForTransactionReceipt({ hash: oHash, timeout: 180_000 });
 if (oRec.status !== "success" || !oRec.contractAddress) fail(`CotallyOrders deployment reverted (${oHash})`);
@@ -82,7 +82,7 @@ const manifest = {
   abiSha256: bi.abiSha256,
   creationBytecodeSha256: bi.creationBytecodeSha256,
   runtimeBytecodeSha256: sha256(code),
-  constructorArgs: [getAddress(tRec.contractAddress)],
+  constructorArgs: [getAddress(tRec.contractAddress), ...LOCAL_CAPS.map(String)],
   sourceVerification: "NOT_RUN",
   deployedAt: new Date().toISOString(),
   rpcUrl: TESTNET_RPC(),

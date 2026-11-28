@@ -17,6 +17,7 @@ const env = {
   mainnetQusdc: process.env.NEXT_PUBLIC_MAINNET_QUSDC_ADDRESS,
   mainnetBlock: process.env.NEXT_PUBLIC_MAINNET_DEPLOYMENT_BLOCK,
   mainnetEnabled: process.env.NEXT_PUBLIC_MAINNET_CHECKOUT_ENABLED,
+  testnetEnabled: process.env.NEXT_PUBLIC_ENABLE_TESTNET,
   localEnabled: process.env.NEXT_PUBLIC_ENABLE_LOCAL_CHAIN,
   localOrders: process.env.NEXT_PUBLIC_LOCAL_ORDERS_ADDRESS,
   localToken: process.env.NEXT_PUBLIC_LOCAL_TOKEN_ADDRESS,
@@ -65,7 +66,7 @@ function mainnet(): ChainDeployment {
   const configuredToken = addr(env.mainnetQusdc) ?? MAINNET_QUSDC_ADDRESS;
   let reason: string | null = null;
   if (configuredToken.toLowerCase() !== MAINNET_QUSDC_ADDRESS.toLowerCase()) reason = "Configured Mainnet token is not the official QUSDC address. Mainnet disabled.";
-  else if (!orders) reason = "COTALLY is not deployed on QIE Mainnet. This is a Testnet-only build; no real-value checkout is available.";
+  else if (!orders) reason = "COTALLY is not yet deployed on QIE Mainnet in this build, so no real-value checkout is available.";
   else if (env.mainnetEnabled !== "true") reason = "Mainnet checkout is disabled until deployment verification and the real-value canary have passed.";
   return {
     chainId: QIE_MAINNET_ID,
@@ -100,16 +101,18 @@ function local(): ChainDeployment | null {
 }
 
 const localDep = local();
+// Production (Mainnet) builds set NEXT_PUBLIC_ENABLE_TESTNET=false so the public site never offers chain 1983.
+const testnetDep = env.testnetEnabled === "false" ? null : testnet();
 export const DEPLOYMENT_BY_CHAIN: Partial<Record<SupportedChainId, ChainDeployment>> = {
-  [QIE_TESTNET_ID]: testnet(),
+  ...(testnetDep ? { [QIE_TESTNET_ID]: testnetDep } : {}),
   [QIE_MAINNET_ID]: mainnet(),
   ...(localDep ? { [LOCAL_CHAIN_ID]: localDep } : {}),
 };
 
 export const ENABLED_CHAIN_IDS = Object.keys(DEPLOYMENT_BY_CHAIN).map(Number) as SupportedChainId[];
 
-const requestedDefault = Number(env.defaultChainId || (localDep ? LOCAL_CHAIN_ID : QIE_TESTNET_ID));
-export const DEFAULT_CHAIN_ID: SupportedChainId = (ENABLED_CHAIN_IDS as number[]).includes(requestedDefault) ? (requestedDefault as SupportedChainId) : QIE_TESTNET_ID;
+const requestedDefault = Number(env.defaultChainId || (localDep ? LOCAL_CHAIN_ID : testnetDep ? QIE_TESTNET_ID : QIE_MAINNET_ID));
+export const DEFAULT_CHAIN_ID: SupportedChainId = (ENABLED_CHAIN_IDS as number[]).includes(requestedDefault) ? (requestedDefault as SupportedChainId) : (ENABLED_CHAIN_IDS[0] ?? QIE_MAINNET_ID);
 
 export const API_BASE_URL: string | null = env.apiBase ? env.apiBase.replace(/\/$/, "") : null;
 

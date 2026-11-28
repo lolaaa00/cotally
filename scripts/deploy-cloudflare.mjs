@@ -1,50 +1,98 @@
-// npm run deploy:api | deploy:pages — deploy non-financial infrastructure to Cloudflare Free.
-// Requires CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID (and CLOUDFLARE_D1_DATABASE_ID for the API).
-// Builds are always Testnet-configured unless COTALLY_ENV=production AND a verified Mainnet manifest exists.
+// npm run deploy:api | deploy:pages — deploy non-financial infrastructure to Cloudflare (Workers, D1, Pages; free tier).
+// Auth: CLOUDFLARE_API_TOKEN (+ CLOUDFLARE_ACCOUNT_ID), or an existing `wrangler login` session on this machine.
+// Environment is explicit: COTALLY_ENV=production (QIE Mainnet 1990) or COTALLY_ENV=testnet. Nothing defaults silently.
+// Production needs a receipt-verified Mainnet manifest. Public checkout is enabled only when the canary is PASS;
+// before that the site is a read-only Mainnet preview.
+// Flags: --create-d1   create the D1 database if it does not exist (only with owner approval).
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { loadEnvFile, readJson, r, npxCmd, npmCmd, isWin, writeJson, log, fail } from "./lib/common.mjs";
+import { loadEnvFile, readJson, r, npxCmd, npmCmd, isWin, writeJson, log, fail, gitCommit } from "./lib/common.mjs";
 
 await loadEnvFile();
 const target = process.argv[2];
-const envName = process.env.COTALLY_ENV === "production" ? "production" : "testnet";
-const missing = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", ...(target === "api" ? ["CLOUDFLARE_D1_DATABASE_ID"] : [])].filter((k) => !process.env[k]);
-if (missing.length) {
-  await writeJson(`evidence/cloudflare/${target}-deploy.json`, { status: "BLOCKED", missing, resumeCommand: `npm run deploy:${target}`, recordedAt: new Date().toISOString() });
-  log(`BLOCKED: missing ${missing.join(", ")} (values are never printed). See DEPLOYMENT.md §Cloudflare.`);
-  process.exit(2);
-}
-const manifest = await readJson(`packages/chain/deployments/${envName === "production" ? "mainnet" : "testnet"}.json`);
-if (envName === "production" && (manifest?.status !== "DEPLOYED" || manifest?.canary !== "PASS")) fail("Refusing production deploy: Mainnet contract not deployed and canary not PASS.");
-const run = (cmd, args, cwd, env = {}) => {
-  const res = spawnSync(cmd, args, { cwd, stdio: "inherit", shell: isWin, env: { ...process.env, ...env } });
-  if (res.status !== 0) fail(`${cmd} ${args.join(" ")} failed`);
+if (!["api", "pages"].includes(target)) fail("usage: COTALLY_ENV=production|testnet node scripts/deploy-cloudflare.mjs api|pages [--create-d1]");
+const envName = process.env.COTALLY_ENV;
+if (!["production", "testnet"].includes(envName ?? "")) fail("Set COTALLY_ENV=production (QIE Mainnet) or COTALLY_ENV=testnet explicitly.");
+const production = envName === "production";
+
+const capture = (cmd, args, cwd, env = {}) => spawnSync(cmd, args, { cwd, shell: isWin, encoding: "utf8", env: { ...process.env, ...env } });
+const run = (cmd, args, cwd, env = {}, input) => {
+  const res = spawnSync(cmd, args, { cwd, shell: isWin, encoding: "utf8", input, env: { ...process.env, ...env }, stdio: [input === undefined ? "inherit" : "pipe", "pipe", "pipe"] });
+  process.stdout.write(res.stdout ?? "");
+  process.stderr.write(res.stderr ?? "");
+  if (res.status !== 0) fail(`${cmd} ${args.filter((a) => !a.startsWith("--var")).slice(0, 4).join(" ")} failed`);
+  return `${res.stdout ?? ""}\n${res.stderr ?? ""}`;
 };
 
+const tokenAuth = Boolean(process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID);
+const oauth = tokenAuth ? false : /You are logged in/i.test(capture(npxCmd, ["wrangler", "whoami"], r("apps/api")).stdout ?? "");
+if (!tokenAuth && !oauth) {
+  await writeJson(`evidence/cloudflare/${target}-deploy.json`, { status: "BLOCKED", missing: ["CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, or `npx wrangler login`"], resumeCommand: `COTALLY_ENV=${envName} npm run deploy:${target}`, recordedAt: new Date().toISOString() });
+  fail("BLOCKED: no Cloudflare credentials (values are never printed). Run `npx wrangler login` or set a scoped API token.");
+}
+
+const manifest = await readJson(`packages/chain/deployments/${production ? "mainnet" : "testnet"}.json`);
+if (production && (manifest?.status !== "DEPLOYED" || manifest.chainId !== 1990 || !manifest.contractAddress)) fail("Refusing production deploy: no receipt-verified QIE Mainnet deployment in packages/chain/deployments/mainnet.json.");
+const checkoutEnabled = production && manifest.canary === "PASS";
+const { sha, dirty } = gitCommit();
+if (production && dirty) fail("Refusing production deploy from a dirty working tree.");
+
 if (target === "api") {
+  const dbName = production ? "cotally-mainnet" : "cotally-testnet";
+  let dbId = process.env.CLOUDFLARE_D1_DATABASE_ID;
+  if (!dbId) {
+    const list = capture(npxCmd, ["wrangler", "d1", "list", "--json"], r("apps/api"));
+    try { dbId = JSON.parse(list.stdout).find((d) => d.name === dbName)?.uuid; } catch { /* fall through */ }
+  }
+  if (!dbId) {
+    if (!process.argv.includes("--create-d1")) fail(`D1 database ${dbName} not found. With owner approval, rerun with --create-d1 (free tier).`);
+    const out = run(npxCmd, ["wrangler", "d1", "create", dbName], r("apps/api"));
+    dbId = /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/.exec(out)?.[1];
+    if (!dbId) fail("Could not read the new D1 database id from wrangler output.");
+  }
   // Inject the real D1 id into a temporary config (the committed wrangler.jsonc keeps a placeholder).
   const cfgPath = r("apps/api/wrangler.jsonc");
   const original = await readFile(cfgPath, "utf8");
-  const dbName = envName === "production" ? "cotally-mainnet" : "cotally-testnet";
+  let url = null;
   try {
-    await writeFile(cfgPath, original.replace(new RegExp(`("database_name": "${dbName}", "database_id": ")[^"]+`), `$1${process.env.CLOUDFLARE_D1_DATABASE_ID}`));
-    run(npxCmd, ["wrangler", "d1", "migrations", "apply", dbName, "--remote", "--env", envName], r("apps/api"));
+    await writeFile(cfgPath, original.replace(new RegExp(`("database_name": "${dbName}", "database_id": ")[^"]+`), `$1${dbId}`));
+    run(npxCmd, ["wrangler", "d1", "migrations", "apply", dbName, "--remote", "--env", envName], r("apps/api"), { CI: "1" });
     const vars = manifest?.status === "DEPLOYED" ? ["--var", `COTALLY_CONTRACT_ADDRESS:${manifest.contractAddress}`, "--var", `COTALLY_DEPLOYMENT_BLOCK:${manifest.deploymentBlock}`] : [];
     if (process.env.ALLOWED_FRONTEND_ORIGIN) vars.push("--var", `ALLOWED_FRONTEND_ORIGIN:${process.env.ALLOWED_FRONTEND_ORIGIN}`);
-    run(npxCmd, ["wrangler", "deploy", "--env", envName, ...vars], r("apps/api"));
+    const out = run(npxCmd, ["wrangler", "deploy", "--env", envName, ...vars], r("apps/api"));
+    url = /(https:\/\/[a-z0-9.-]+\.workers\.dev)/i.exec(out)?.[1] ?? null;
+    // Per-deployment rate-limit salt as a Worker secret (random; never printed or stored locally).
+    run(npxCmd, ["wrangler", "secret", "put", "RATE_LIMIT_SALT", "--env", envName], r("apps/api"), {}, randomBytes(32).toString("hex"));
   } finally {
     await writeFile(cfgPath, original);
   }
-  await writeJson("evidence/cloudflare/api-deploy.json", { status: "DEPLOYED", env: envName, contract: manifest?.contractAddress ?? null, deployedAt: new Date().toISOString(), note: "Record the workers.dev URL printed above in DEPLOYMENT.md and set NEXT_PUBLIC_API_BASE_URL." });
-} else if (target === "pages") {
+  let health = null;
+  if (url) { try { const res = await fetch(`${url}/api/v1/health`, { signal: AbortSignal.timeout(20_000) }); health = { http: res.status, body: (await res.text()).slice(0, 400) }; } catch (e) { health = { error: e.message }; } }
+  await writeJson("evidence/cloudflare/api-deploy.json", { status: url ? "DEPLOYED" : "UNKNOWN_URL", env: envName, url, health, d1: dbName, contract: manifest?.contractAddress ?? null, sourceCommit: sha, deployedAt: new Date().toISOString(), note: "Set NEXT_PUBLIC_API_BASE_URL to this URL (no /api/v1 suffix) before deploying Pages." });
+  log(`API ${url ?? "(URL not found in wrangler output)"} health: ${JSON.stringify(health)}`);
+} else {
+  if (production && !process.env.NEXT_PUBLIC_API_BASE_URL) log("WARNING: NEXT_PUBLIC_API_BASE_URL is empty; the site will read the chain directly and show descriptions as unavailable.");
   const env = {
-    NEXT_PUBLIC_DEFAULT_CHAIN_ID: envName === "production" ? "1990" : "1983",
+    NEXT_PUBLIC_DEFAULT_CHAIN_ID: production ? "1990" : "1983",
+    NEXT_PUBLIC_ENABLE_TESTNET: production ? "false" : "true",
+    NEXT_PUBLIC_ENABLE_LOCAL_CHAIN: "false",
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL ?? "",
-    NEXT_PUBLIC_MAINNET_CHECKOUT_ENABLED: envName === "production" ? "true" : "false",
+    NEXT_PUBLIC_MAINNET_CHECKOUT_ENABLED: checkoutEnabled ? "true" : "false",
   };
   run(npmCmd, ["run", "build", "--workspace=apps/web"], r(), env);
-  run(npxCmd, ["wrangler", "pages", "deploy", "apps/web/out", "--project-name", process.env.CLOUDFLARE_PAGES_PROJECT ?? "cotally", "--branch", envName === "production" ? "main" : "testnet"], r());
-  await writeJson("evidence/cloudflare/pages-deploy.json", { status: "DEPLOYED", env: envName, deployedAt: new Date().toISOString() });
-} else {
-  fail("usage: node scripts/deploy-cloudflare.mjs api|pages");
+  // The static bundle must not contain local or test configuration.
+  const bundle = capture("grep", ["-rlE", "127\\.0\\.0\\.1:8545|PRIVATE_KEY", "apps/web/out"], r()).stdout.trim();
+  if (production && bundle) fail(`Production bundle contains local/test configuration: ${bundle.split("\n").slice(0, 3).join(", ")}`);
+  const project = process.env.CLOUDFLARE_PAGES_PROJECT || "cotally";
+  const projects = capture(npxCmd, ["wrangler", "pages", "project", "list", "--json"], r()).stdout;
+  let exists = false;
+  try { exists = JSON.parse(projects).some((p) => (p["Project Name"] ?? p.name) === project); } catch { exists = projects.includes(project); }
+  if (!exists) run(npxCmd, ["wrangler", "pages", "project", "create", project, "--production-branch", "main"], r());
+  const out = run(npxCmd, ["wrangler", "pages", "deploy", "apps/web/out", "--project-name", project, "--branch", production ? "main" : "testnet", "--commit-hash", sha ?? "unknown", "--commit-dirty", String(Boolean(dirty))], r());
+  const url = /(https:\/\/[a-z0-9.-]+\.pages\.dev)/i.exec(out)?.[1] ?? null;
+  let probe = null;
+  if (url) { try { const res = await fetch(url, { signal: AbortSignal.timeout(20_000) }); probe = { http: res.status }; } catch (e) { probe = { error: e.message }; } }
+  await writeJson("evidence/cloudflare/pages-deploy.json", { status: url ? "DEPLOYED" : "UNKNOWN_URL", env: envName, url, productionUrl: `https://${project}.pages.dev`, probe, checkoutEnabled, contract: manifest?.contractAddress ?? null, sourceCommit: sha, deployedAt: new Date().toISOString() });
+  log(`Pages ${url ?? "(URL not found)"} — checkout ${checkoutEnabled ? "ENABLED" : "disabled (read-only Mainnet preview until the canary passes)"}`);
 }

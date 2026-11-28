@@ -37,11 +37,22 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
 
   const remaining = o.maxUnits - o.totalUnits;
   const qty = /^\d{1,5}$/.test(qtyText) ? Number(qtyText) : NaN;
-  const qtyError = !Number.isInteger(qty) || qty < 1 ? "Enter a whole number of units (at least 1)" : qty > remaining ? `Only ${remaining} unit${remaining === 1 ? "" : "s"} remain` : null;
+  const capRoom = o.pool.maxTotalLiabilities > o.pool.liabilities ? o.pool.maxTotalLiabilities - o.pool.liabilities : 0n;
+  const capUnits = o.baseUnitPrice > 0n ? Number(capRoom / o.baseUnitPrice) : 0;
+  const qtyError = !Number.isInteger(qty) || qty < 1 ? "Enter a whole number of units (at least 1)" : qty > remaining ? `Only ${remaining} unit${remaining === 1 ? "" : "s"} remain` : qty > capUnits ? `COTALLY's total deposit limit leaves room for ${capUnits} unit${capUnits === 1 ? "" : "s"} right now` : null;
+  const deficit = o.pool.deficit > 0n;
   const deposit = qtyError ? 0n : depositFor(o.baseUnitPrice, qty);
   const priceIfClosedNow = qtyError ? o.currentPrice : priceAtUnits(o.baseUnitPrice, o.tiers, o.totalUnits + qty);
   const potentialRebate = qtyError ? 0n : rebateFor(o.baseUnitPrice, priceIfClosedNow, qty);
   const nt = nextTier(o.tiers, o.totalUnits + (qtyError ? 0 : qty));
+
+  if (deficit) {
+    return (
+      <Alert variant="danger" title="New deposits are paused">
+        The contract holds <Amount value={o.pool.balance} symbol={sym} /> but owes <Amount value={o.pool.liabilities} symbol={sym} />. Until that is resolved the contract refuses new deposits. Claims can still be attempted but are paid in the order they arrive while funds last.
+      </Alert>
+    );
+  }
 
   if (verified.state !== "verified") {
     return (
@@ -138,7 +149,7 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
             </label>
             {o.chainId === 1990 ? (
               <Alert variant="warning" title="QUSDC issuer risk">
-                Accounts holding QUSDC&apos;s vault role can burn QUSDC from any address, including deposits held by COTALLY. If that happened, your refund or rebate could be unpayable and COTALLY could not prevent it. There has been no independent audit. Deposit only what you can afford to lose.
+                Accounts holding QUSDC&apos;s vault role can burn QUSDC from any address, including deposits held by COTALLY. If that happened, your refund or rebate could be unpayable and COTALLY could not prevent it; the contract would stop taking new deposits, and claims would be paid in the order they arrive while funds last. Total deposits across COTALLY are capped at <Amount value={o.pool.maxTotalLiabilities} symbol={sym} />. There has been no independent security audit. Deposit only what you can afford to lose.
               </Alert>
             ) : null}
             {preflight ? <Alert variant="warning" live>{preflight}</Alert> : null}

@@ -16,6 +16,8 @@ export enum Status {
 export type Tier = { thresholdUnits: number; pricePerUnit: bigint };
 
 export const OFFER_HASH = keccak256(toHex("cotally-test-offer"));
+/** Caps large enough that ordinary tests never hit them; exposure tests deploy with small caps. */
+export const TEST_CAPS = [10n ** 24n, 10n ** 24n] as const;
 
 export async function deployFixture() {
   const conn = await network.create();
@@ -25,7 +27,7 @@ export async function deployFixture() {
   const publicClient = await viem.getPublicClient();
 
   const token = await viem.deployContract("MockQUSDC", [deployer.account.address]);
-  const orders = await viem.deployContract("CotallyOrders", [token.address]);
+  const orders = await viem.deployContract("CotallyOrders", [token.address, ...TEST_CAPS]);
 
   const buyers = [b1, b2, b3, b4, b5];
   for (const b of [...buyers, outsider]) {
