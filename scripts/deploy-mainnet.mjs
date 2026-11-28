@@ -4,10 +4,10 @@
 //   3. QIE_MAINNET_DEPLOYER_PRIVATE_KEY provided for this invocation only (prefer a fresh, dedicated deployer)
 //   4. prepare:mainnet status MAINNET_CANDIDATE on a clean working tree
 // The existence of a key is never treated as authorisation.
-import { createPublicClient, createWalletClient, http, getAddress } from "viem";
+import { createPublicClient, createWalletClient, http, getAddress, encodeDeployData, formatEther } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS } from "../packages/chain/dist/index.js";
-import { loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256, exposureCaps, runtimeMatchesArtifact } from "./lib/common.mjs";
+import { loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256, exposureCaps, runtimeMatchesArtifact, explicitTxFields } from "./lib/common.mjs";
 import { mainnetReadiness, authorisationPhrase } from "./prepare-mainnet.mjs";
 
 const broadcast = process.argv.includes("--broadcast");
@@ -39,7 +39,13 @@ const pub = createPublicClient({ chain: qieMainnet, transport: http(rpc) });
 const wallet = createWalletClient({ account, chain: qieMainnet, transport: http(rpc) });
 if ((await pub.getChainId()) !== 1990) fail("RPC is not QIE Mainnet");
 const orders = await loadArtifact("CotallyOrders");
-const hash = await wallet.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS, ...caps.args] });
+const deployArgs = [MAINNET_QUSDC_ADDRESS, ...caps.args];
+const estimate = Object.assign(() => pub.estimateGas({ account: account.address, data: encodeDeployData({ abi: orders.abi, bytecode: orders.bytecode, args: deployArgs }) }), { from: account.address });
+const tx = await explicitTxFields(pub, estimate);
+const maxCost = tx.gas * tx.gasPrice;
+if ((await pub.getBalance({ address: account.address })) < maxCost) fail(`Deployer cannot cover the maximum gas cost ${formatEther(maxCost)} QIE`);
+log(`Deploying with gas limit ${tx.gas}, gas price ${tx.gasPrice} wei, nonce ${tx.nonce} (max cost ${formatEther(maxCost)} QIE)`);
+const hash = await wallet.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: deployArgs, ...tx });
 log(`Broadcast CotallyOrders deployment ${hash}`);
 await writeJson("evidence/mainnet/deploy-broadcast.json", { status: "BROADCAST", chainId: 1990, hash, signer: account.address, commit: sha, caps: caps.args.map(String), broadcastAt: new Date().toISOString(), note: "Written immediately after broadcast so the hash survives a crash. Do not redeploy before reconciling this hash." });
 const rc = await pub.waitForTransactionReceipt({ hash, timeout: 300_000 });

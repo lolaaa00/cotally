@@ -19,7 +19,7 @@ import { createPublicClient, createWalletClient, http, decodeEventLog, getAddres
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
 import { commitOffer, OFFER_SCHEMA_ID, DELIVERY_DISCLAIMER } from "../packages/shared/dist/index.js";
-import { loadEnvFile, loadArtifact, readJson, writeJson, log, fail } from "./lib/common.mjs";
+import { loadEnvFile, loadArtifact, readJson, writeJson, log, fail, explicitTxFields } from "./lib/common.mjs";
 
 const Q = (n) => BigInt(Math.round(n * 1e6)); // QUSDC base units (6 decimals); only used for literal constants below
 const PRINCIPAL_CEILING = Q(0.04); // most QUSDC that can leave the buyer wallets at any moment
@@ -85,7 +85,8 @@ const save = (extra = {}) => writeJson(evidencePath, { status: "IN_PROGRESS", ch
 
 async function send(label, who, address, abi, functionName, args) {
   const { request } = await pub.simulateContract({ account: acct[who], address, abi, functionName, args });
-  const hash = await wallets[who].writeContract(request);
+  const estimate = Object.assign(() => pub.estimateContractGas({ account: acct[who], address, abi, functionName, args }), { from: acct[who].address });
+  const hash = await wallets[who].writeContract({ ...request, ...(await explicitTxFields(pub, estimate)) });
   txs.push({ label, who, from: acct[who].address, functionName, hash, status: "SENT" });
   await save();
   const rc = await pub.waitForTransactionReceipt({ hash, timeout: 300_000 });

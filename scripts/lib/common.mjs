@@ -71,6 +71,16 @@ export async function buildInfo() {
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
 /**
+ * Explicit legacy transaction fields for QIE. QIE's eth_fillTransaction reverts when it has to estimate gas itself
+ * (observed 2026-11-28 on rpc1mainnet: a valid CotallyOrders deployment reverted InvalidPaymentToken there while
+ * eth_estimateGas succeeded), so viem must never be left to fill gas or fees. Gas gets a 20% margin.
+ */
+export async function explicitTxFields(pub, estimate) {
+  const [gas, gasPrice, nonce, chainId] = await Promise.all([estimate(), pub.getGasPrice(), pub.getTransactionCount({ address: estimate.from, blockTag: "pending" }), pub.getChainId()]);
+  return { gas: (gas * 12n) / 10n, gasPrice, nonce, chainId, type: "legacy" };
+}
+
+/**
  * Does on-chain runtime bytecode equal the build artifact? Immutable slots (constructor-set values such as the token
  * and caps) are zeroed in the artifact, so they are masked in the on-chain code before comparing.
  */
