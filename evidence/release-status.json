@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T16:25:18.046Z",
-  "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
-  "workingTreeClean": false,
+  "generatedAt": "2026-11-28T16:41:48.914Z",
+  "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
     "TESTNET_READY"
@@ -112,7 +112,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 8636aae0b55b8aa864145b35c0d3226c67ed900b; HEAD 8636aae0b55b8aa864145b35c0d3226c67ed900b; code changed since: none"
+      "detail": "tested 9f78db3d941bc8d9c32bdfa4275a87f781a23490; HEAD 9f78db3d941bc8d9c32bdfa4275a87f781a23490; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -176,7 +176,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 8636aae0b55b8aa864145b35c0d3226c67ed900b"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 9f78db3d941bc8d9c32bdfa4275a87f781a23490"
     },
     {
       "id": "mainnet.readiness",
@@ -219,7 +219,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/45445586073 tested c246aef; code changed since: .github/workflows/ci.yml, .gitignore, apps/web/app/globals.css"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/mainnet-canary.mjs"
     },
     {
       "id": "docs.README.md",

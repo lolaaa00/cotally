@@ -1,9 +1,9 @@
 {
   "environment": "local-hardhat (chain 31337, simulated clock)",
   "note": "Local simulation. Not evidence of QIE Testnet or Mainnet behaviour.",
-  "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
-  "startedAt": "2026-11-28T16:21:12.362Z",
-  "finishedAt": "2026-11-28T16:21:17.591Z",
+  "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "startedAt": "2026-11-28T16:39:30.371Z",
+  "finishedAt": "2026-11-28T16:39:34.563Z",
   "deployment": {
     "environment": "local",
     "chainId": 31337,
@@ -91,8 +91,8 @@
         }
       ]
     },
-    "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
-    "deployedAt": "2026-11-28T16:21:16.821Z"
+    "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+    "deployedAt": "2026-11-28T16:39:33.812Z"
   },
   "status": "PASS",
   "transactions": [
@@ -127,10 +127,10 @@
       "label": "T-01: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x9ae96300beb2422e5f682d9b0bdd762f27ead49d0c46aec9a6b3a98cb47ea9ea",
+      "hash": "0xfdf6b5a89806b6a49e594762c09e5d9ecf202d12d5bee6d066600f0e6e5ff035",
       "blockNumber": "12",
       "status": "success",
-      "gasUsed": "218460"
+      "gasUsed": "218472"
     },
     {
       "label": "T-01: buyer A joins 1",
@@ -145,7 +145,7 @@
       "label": "T-01: buyer B joins 2",
       "functionName": "joinOrder",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x7b04f6d359b67877b1fa2e4ff213e583e3e66790cb421255722d1906290ee04c",
+      "hash": "0x3b204a1e632b53141cfd0a0c83635e81af74f41ae1cad736290d062064170409",
       "blockNumber": "14",
       "status": "success",
       "gasUsed": "120971"
@@ -154,7 +154,7 @@
       "label": "T-01: buyer C joins 3 (sells out)",
       "functionName": "joinOrder",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0xea42576920040085732619787128ce9d2040fe44971d5773877e6a171f846995",
+      "hash": "0xd8251e6a8decff0657935e63d14915a067cded1661a1d98bd2d4bf8dc5449298",
       "blockNumber": "15",
       "status": "success",
       "gasUsed": "120971"
@@ -163,7 +163,7 @@
       "label": "T-01: merchant accepts",
       "functionName": "acceptOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x0342122912cbf5ececa6a94137ecb911064b092a76de7e8bb66a5b297798a484",
+      "hash": "0xd70e656536fa690bf1c5d19bbc6eaf526bb96fce19180f7b2ef4ec2660ad487d",
       "blockNumber": "16",
       "status": "success",
       "gasUsed": "71940"
@@ -172,7 +172,7 @@
       "label": "T-01: merchant claims proceeds",
       "functionName": "claimMerchantProceeds",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xf952897914b31870483207e6b3dff1d78cfb8f9c5b0463b5bb25cfd62a657089",
+      "hash": "0x072d28bd3e5edb54a4e108d1bb423b7080c1f12673428320a092ba70d3be2681",
       "blockNumber": "17",
       "status": "success",
       "gasUsed": "81196"
@@ -181,7 +181,7 @@
       "label": "T-01: buyer A claims rebate",
       "functionName": "claimRebate",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xfa3be08b2cbd87ff0bdeb430a06696650d0695a449071c3bfdb6417edcb9fee3",
+      "hash": "0x932f63073c60c9e0128732547676d9a655475f5b1bc3633049d1245f19cbd209",
       "blockNumber": "18",
       "status": "success",
       "gasUsed": "66238"
@@ -190,7 +190,7 @@
       "label": "T-01: buyer B claims rebate",
       "functionName": "claimRebate",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0xef291aa7084dbc2db6935c8d3c315832670dd96f5203014b12d8f2d68c2009d3",
+      "hash": "0x5c55126fb6bad8f02fc985db77fa29efaf3454866a2cdd3f1f41a3c3cd16155f",
       "blockNumber": "19",
       "status": "success",
       "gasUsed": "66238"
@@ -199,7 +199,7 @@
       "label": "T-01: buyer C claims rebate",
       "functionName": "claimRebate",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0xb3d7ee87e991561c0c3d9a66ed5ce22e04d5b1d1a1cdf96442033ff27a20ba8a",
+      "hash": "0xb7dc7e606dfc4e3583e95c2f73847d5f6929a6a22cd880473bf28bdc8a9a404b",
       "blockNumber": "20",
       "status": "success",
       "gasUsed": "56638"
@@ -208,16 +208,16 @@
       "label": "T-02: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x77775e06834f8b22dcfb14198eeeb5718505a7a1663dfa4eab6c373a51138f27",
+      "hash": "0xf4adfea013d44ce44957c2491d57d402781b895d6b3bffdbeedf39f020c428e1",
       "blockNumber": "21",
       "status": "success",
-      "gasUsed": "175853"
+      "gasUsed": "175865"
     },
     {
       "label": "T-02: buyer A joins 1",
       "functionName": "joinOrder",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xe22dfd21f915666e512737d88b3b840455151c046c1fc00e48d1d19dcb5ed7a4",
+      "hash": "0xe0b2c7f1300cd9a7ccfd2562e635de4a060b3e596fbfa14a758a8a91b9f5389e",
       "blockNumber": "22",
       "status": "success",
       "gasUsed": "172271"
@@ -226,7 +226,7 @@
       "label": "T-02: buyer B joins 2",
       "functionName": "joinOrder",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x66204a0ddbb2603ce278b3c174c92c5e6d481a49dbbb977e7484f02da9543f71",
+      "hash": "0xd0a13a63345ebacacbfafd7b61bdd45e0b691c73d09a2d024f2e0ffadf5b4fec",
       "blockNumber": "23",
       "status": "success",
       "gasUsed": "120971"
@@ -235,16 +235,16 @@
       "label": "T-03: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x71287c69fd5b344936d961f20b791bfbebde3981be1495b0a471dd9ab5fc1d85",
+      "hash": "0x186edcc8051ea336d995e4e8d4b7fb501851719599bc7d7c99b82a4e243ca86f",
       "blockNumber": "24",
       "status": "success",
-      "gasUsed": "175841"
+      "gasUsed": "175853"
     },
     {
       "label": "T-03: buyer C joins 2",
       "functionName": "joinOrder",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x3cd75729e73edae758321e0e08872652c62f62f690169eb7b4a93ec537b21566",
+      "hash": "0xb68ab027eab966e48aaaa6e8b9bce1c7e15edbff0ca0eaec18c17468b3d21ff9",
       "blockNumber": "25",
       "status": "success",
       "gasUsed": "138071"
@@ -253,7 +253,7 @@
       "label": "T-02: buyer A refund",
       "functionName": "claimRefund",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xad065abf49f757c88d4613a94364ac41130278cbf585faf55da987564c93b197",
+      "hash": "0xe4724eef720807ff26e81e5bf8d1b045b7baceabb17bc87a7486d5f473169e84",
       "blockNumber": "27",
       "status": "success",
       "gasUsed": "83721"
@@ -262,7 +262,7 @@
       "label": "T-02: buyer B refund",
       "functionName": "claimRefund",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x29f66b79ef35a5923116df1868ee4ee7865ae9641651be9042ab0c0100ff763f",
+      "hash": "0x7d552d5474e7f3956908a6a3020627b7cb56272d129ce9e0c91cf167dd2fa450",
       "blockNumber": "28",
       "status": "success",
       "gasUsed": "66621"
@@ -271,7 +271,7 @@
       "label": "T-03: buyer C refund",
       "functionName": "claimRefund",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x8b2b804db4f47132e4fbb1d9bcca23381e8fceaebf67ef2b393bf63a42b08e4a",
+      "hash": "0x368615273d0a7742b98eba7e3ccb3daf56b74adab6531dfef8146ae199fe90bc",
       "blockNumber": "30",
       "status": "success",
       "gasUsed": "76328"
