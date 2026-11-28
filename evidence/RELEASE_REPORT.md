@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-28T17:10:04.303Z from `evidence/release-status.json` · commit `fbe2067703d50d55023023ac988620500c5cabca` (uncommitted changes present)
+Generated 2026-11-28T18:15:42.998Z from `evidence/release-status.json` · commit `6bc00507ef3830911c695971ce7637eb8ea6f24d` (uncommitted changes present)
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY, MAINNET_CANDIDATE
 
@@ -15,7 +15,7 @@ Generated 2026-11-28T17:10:04.303Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD fbe2067703d50d55023023ac988620500c5cabca; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 6bc00507ef3830911c695971ce7637eb8ea6f24d; HEAD 6bc00507ef3830911c695971ce7637eb8ea6f24d; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
@@ -25,14 +25,14 @@ Generated 2026-11-28T17:10:04.303Z from `evidence/release-status.json` · commit
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 6bc00507ef3830911c695971ce7637eb8ea6f24d |
 | PASS | Read-only Mainnet preflight |  |
 | PASS | Authorised Mainnet deployment |  |
 | PASS | Mainnet source verification |  |
 | NOT_RUN | Real-value QUSDC canary (settlement + refund) |  |
-| BLOCKED | Worker API deployed |  |
-| BLOCKED | Public frontend deployed |  |
-| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/deploy-cloudflare.mjs, scripts/deploy-mainnet.mjs, scripts/fork-rehearsal.mjs |
+| PASS | Worker API deployed |  |
+| PASS | Public frontend deployed |  |
+| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: apps/web/app/layout.tsx, packages/chain/deployments/mainnet.json, packages/shared/src/economics.test.ts |
 | PASS | README.md present |  |
 | PASS | ARCHITECTURE.md present |  |
 | PASS | SECURITY.md present |  |
@@ -43,14 +43,14 @@ Generated 2026-11-28T17:10:04.303Z from `evidence/release-status.json` · commit
 
 ## Local test counts
 
-- build: PASS (25s) {}
-- typecheck: PASS (24s) {}
-- lint: PASS (18s) {}
-- test:contracts: PASS (27s) {"nodeTestPassing":53}
-- test:unit: PASS (15s) {"vitestPassed":55}
-- test:integration: PASS (5s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (12s) {}
-- test:e2e: PASS (67s) {"playwrightPassed":13}
+- build: PASS (172s) {}
+- typecheck: PASS (216s) {}
+- lint: PASS (125s) {}
+- test:contracts: PASS (236s) {"nodeTestPassing":53}
+- test:unit: PASS (89s) {"vitestPassed":55}
+- test:integration: PASS (15s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
+- test:security: PASS (57s) {}
+- test:e2e: PASS (460s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 

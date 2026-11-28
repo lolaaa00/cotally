@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T17:10:04.303Z",
-  "sourceCommit": "fbe2067703d50d55023023ac988620500c5cabca",
+  "generatedAt": "2026-11-28T18:15:42.998Z",
+  "sourceCommit": "6bc00507ef3830911c695971ce7637eb8ea6f24d",
   "workingTreeClean": false,
   "achieved": [
     "LOCAL_READY",
@@ -102,7 +102,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD fbe2067703d50d55023023ac988620500c5cabca; code changed since: none"
+      "detail": "tested 6bc00507ef3830911c695971ce7637eb8ea6f24d; HEAD 6bc00507ef3830911c695971ce7637eb8ea6f24d; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -166,7 +166,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 6bc00507ef3830911c695971ce7637eb8ea6f24d"
     },
     {
       "id": "mainnet.readiness",
@@ -195,13 +195,13 @@
     {
       "id": "cloudflare.api",
       "description": "Worker API deployed",
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": "evidence/cloudflare/api-deploy.json"
     },
     {
       "id": "cloudflare.pages",
       "description": "Public frontend deployed",
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": "evidence/cloudflare/pages-deploy.json"
     },
     {
@@ -209,7 +209,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/deploy-cloudflare.mjs, scripts/deploy-mainnet.mjs, scripts/fork-rehearsal.mjs"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: apps/web/app/layout.tsx, packages/chain/deployments/mainnet.json, packages/shared/src/economics.test.ts"
     },
     {
       "id": "docs.README.md",

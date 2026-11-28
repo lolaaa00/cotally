@@ -1,9 +1,13 @@
 {
-  "status": "BLOCKED",
-  "missing": [
-    "CLOUDFLARE_API_TOKEN",
-    "CLOUDFLARE_ACCOUNT_ID"
-  ],
-  "resumeCommand": "npm run deploy:pages",
-  "recordedAt": "2026-11-20T14:29:34.763Z"
+  "status": "DEPLOYED",
+  "env": "production",
+  "url": "https://b00098c2.cotally.pages.dev",
+  "productionUrl": "https://cotally.pages.dev",
+  "probe": {
+    "error": "fetch failed"
+  },
+  "checkoutEnabled": false,
+  "contract": "0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
+  "sourceCommit": "16b5dece047d41ed809478f5adfa0bc171bf9dde",
+  "deployedAt": "2026-11-28T17:17:12.395Z"
 }
