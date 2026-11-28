@@ -108,7 +108,8 @@ if (target === "api") {
   const projects = capture(npxCmd, ["wrangler", "pages", "project", "list", "--json"], r()).stdout;
   let exists = false;
   try { exists = JSON.parse(projects).some((p) => (p["Project Name"] ?? p.name) === project); } catch { exists = projects.includes(project); }
-  if (!exists) run(npxCmd, ["wrangler", "pages", "project", "create", project, "--production-branch", "main"], r());
+  // --force creates a classic Pages project; without it wrangler 4.16x tries to delegate to Workers and fails in a monorepo root.
+  if (!exists) run(npxCmd, ["wrangler", "pages", "project", "create", project, "--production-branch", "main", "--force"], r());
   const out = run(npxCmd, ["wrangler", "pages", "deploy", "apps/web/out", "--project-name", project, "--branch", production ? "main" : "testnet", "--commit-hash", sha ?? "unknown", "--commit-dirty", String(Boolean(dirty))], r());
   const url = /(https:\/\/[a-z0-9.-]+\.pages\.dev)/i.exec(out)?.[1] ?? null;
   let probe = null;
