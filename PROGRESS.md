@@ -1,33 +1,42 @@
 # COTALLY progress
 
-Last updated 27 November 2026. Submission closes 30 November 2026, 23:59 CET.
+This is the single execution record. Last updated 28 November 2026. Submission closes 30 November 2026, 23:59 CET. Work happens on `main` only, committed under the owner's git identity.
 
-## What changed on 27 November
+## Where things stand
 
-Quantity discounts under a uniform clearing price have a trap: each new tier reprices every unit already sold, so one more buyer can leave the merchant with less money. The wizard's own default schedule had this flaw (nine units at 90 earn 810, ten units at 80 earn 800), and so did the worked example on the home page. COTALLY now checks for it before an offer is published.
+The product works end to end locally and on a local fork of QIE Mainnet with real QUSDC. It is not yet deployed on Mainnet or hosted. Everything needed to do both is scripted and tested, and waits on four owner decisions listed at the end. Verdict: LOCAL_READY_BUT_LIVE_BLOCKED.
 
-`packages/shared/src/economics.ts` evaluates every successful quantity from the minimum to the maximum (up to 10,000 points) using bigint token units only. The merchant can enter fixed costs, cost per unit, a profit floor and delivery capacity; these stay in the browser, are not published, and are not enforced by the contract. The engine reports profit cliffs, quantities below the floor, tiers priced at or below unit cost and a maximum above capacity. It then proposes the smallest correction: it raises a tier price only as far as needed (to `ceil(((t−1)·P + v)/t)` for the no-cliff condition and `v + ceil((F + floor)/t)` for the floor), raises the minimum if the deposit price cannot cover costs at the minimum, lowers the maximum to capacity, and drops a tier only when no discount at that threshold can work. It never changes the deposit price and never deepens a discount. Unit tests cover each rule, and a 400-case randomised property test checks that every feasible recommendation is valid for the contract, cliff-free and above the floor at every quantity. A deliberate mutation (removing the cliff rule) makes four tests fail.
+| Item | Status | Evidence |
+|---|---|---|
+| Pricing check (cliffs, profit floor, correction) | LOCAL_PASS | `packages/shared/src/economics.ts` and tests; browser test in `tests/e2e/cotally.spec.ts` |
+| Exposure caps and insolvency refusal in the contract | LOCAL_PASS, FORK_PASS | `packages/contracts/test/exposure.test.ts`, `evidence/mainnet/fork-rehearsal.json` |
+| Full local suite at 8636aae (clean) | LOCAL_PASS | `evidence/local/test-results.json` |
+| Mainnet-fork rehearsal, 29 checks | FORK_PASS | `evidence/mainnet/fork-rehearsal.json` |
+| Canary script rehearsed on a chain-1990 fork | FORK_PASS | `evidence/mainnet/canary-fork-rehearsal.json` |
+| Read-only Mainnet readiness | BLOCKED on caps approval and review decision | `evidence/mainnet/readiness.json` |
+| Mainnet deployment, source verification, canary | PENDING owner | `packages/chain/deployments/mainnet.json` |
+| Production API, D1 and Pages | PENDING owner approval and deployment | `evidence/cloudflare/` |
+| Public Testnet | Waived by the owner on 23 November | `docs/decisions/testnet-waiver.json` |
+| QIE ID, QIEDEX funding, private digital fulfilment | DEFERRED (P1; not started so P0 is not put at risk) | |
+| External merchants or customers | None yet | `docs/TRACTION.md` |
 
-The offer wizard's pricing step shows a profit-by-quantity chart with cliffs marked, the plain-language problems, the proposed corrections and an "Apply correction" button. Publishing an uncorrected schedule is still allowed and the page says so. Buyers and merchants now see the committed schedule as a price ladder whose band widths are proportional to unit ranges; on checkout it previews the buyer's own units and how many more are needed for the next price. Headings use a serif display face. The home page headline is now "Together, we buy better", and its worked example uses 81 instead of 80 with an explanation of why.
+## Changes on 28 November
 
-The contract is unchanged.
+The contract gained three exposure controls before its first Mainnet deployment, in response to finding F-04 (QUSDC's vault role can burn tokens from any address, including the escrow). Each order's potential deposits (`baseUnitPrice × maxUnits`) are capped, total outstanding liabilities across all orders are capped, and `joinOrder` refuses new deposits while the contract holds fewer tokens than it owes. The caps are immutable constructor arguments; a `solvency()` view reports balance, liabilities and any deficit. The app shows "Contract backing" on each order, disables checkout during a deficit, explains the new errors and states the total cap in the Mainnet risk notice. These controls limit and stop the growth of exposure; they cannot restore burned tokens, and during a deficit claims are paid first come, first served. Five new contract tests cover them, and removing any one safeguard makes a test fail. On the fork, a real vault-role burn now leaves new deposits refused with `PoolInsolvent`, and the proposed caps reject an over-cap order.
 
-CI: GitHub Actions run 45445586073 passed all six jobs on commit c246aef (macOS on the second attempt, after GitHub failed to assign a runner on the first). The release job now does a full checkout, because a shallow clone made its staleness check fail. The release gate now counts a recorded CI run only while no code has changed since the commit it tested.
+The release gates now read recorded decisions instead of a hard-coded "not run". `docs/decisions/independent-review.json` holds what is known about the external review (the reviewer accepted the invitation and, per the owner, did product, competitive, architectural and technical reviews with AI assistance; no findings, reviewed commit or security sign-off are recorded). It counts only as a reviewer sign-off tied to a commit with the contract unchanged since, or as an owner waiver that is reported everywhere as "no independent security review". `docs/decisions/exposure-caps.json` proposes 50 QUSDC per order and 200 QUSDC in total and must be approved by the owner. The Mainnet authorisation phrase now binds the caps as well as the chain, token, signer and commit; the deploy script records the transaction hash before waiting for the receipt and checks both caps and zero liabilities afterwards. Missing deployer gas information now blocks readiness instead of being ignored.
 
-## Verified on this commit
+`scripts/mainnet-canary.mjs` (`npm run canary:mainnet`) is the owner-run, bounded canary: an accepted order with two buyers and rebates, a failed-minimum refund and a failed-acceptance refund, with exact balance reconciliation and a refusal to run twice. It passed on a local fork configured as chain 1990, including refusal of a wrong authorisation phrase.
 
-Commit ac6b5b6, clean working tree, `npm run test:all` on macOS (Intel): build, typecheck and lint passed; 48 contract tests; 55 unit tests (26 in the shared package, including the economics suite); 27 of 27 local lifecycle checks over 20 transactions; the security check including Slither; 13 of 13 Playwright tests, including the cliff detection and correction in the wizard, the price ladder on checkout and the 320/360 px mobile overflow checks. `npm run rehearse:mainnet-fork` passed 27 of 27 checks against real QUSDC at Mainnet fork block 12220345, and re-demonstrated the QUSDC vault-role burn. The read-only Mainnet preflight passed every automatable check; it is BLOCKED only by the missing independent review, and it could not check deployer gas because no deployer address has been supplied. The pricing step and the home page were also inspected in a browser at desktop width and at 360 px (no horizontal overflow). GitHub CI has not yet run on this commit.
+`scripts/deploy-cloudflare.mjs` now requires an explicit `COTALLY_ENV`, works with the existing `wrangler login` session, finds or (with `--create-d1`) creates the D1 database, sets a random rate-limit salt secret, refuses production from a dirty tree or without a verified Mainnet manifest, checks the bundle for local configuration, and records the real URLs. Production builds no longer offer Testnet or the local chain, and checkout stays off until the canary passes.
 
-## Blockers that need the owner
+Also on 27 November: the pricing check and its correction in the offer wizard, the price ladder on checkout, and CI made commit-aware. GitHub Actions passed on 4d0e71d; it has not yet run on today's commits.
 
-1. Mainnet deployment. The organisers require a Mainnet contract address. The owner must create and fund a new deployer wallet (about 0.05 QIE), give its public address, and run the deploy command personally with the authorisation phrase. No key is shared with the agent.
-2. Public hosting. A live demo URL is required. Deploying the Worker API and Pages site needs a Cloudflare account and API token held by the owner.
-3. Independent security review. Requested from `ometere123` by 27 November; the invitation was still unaccepted on 27 November. The Mainnet release gate stays BLOCKED until a review is recorded or the owner records an explicit waiver.
-4. Real usage evidence. Settlement and refund on Mainnet need real buyers using their own QUSDC. Nothing may be simulated or presented as customer traction.
-5. Disclosure. The rules disqualify "AI-generated projects with minimal developer contribution". The owner should decide how to describe their own contribution truthfully in the submission.
+## Owner decisions needed
 
-Accepted risk, unchanged: QUSDC's vault role can burn tokens from any address, including COTALLY's escrow (F-04 in `docs/security/FINDINGS.md`). Refunds and rebates are not guaranteed if that happens; checkout says so on Mainnet.
+1. Approve the exposure caps (or give different numbers).
+2. Record the review: either the reviewer's own findings and sign-off for a named commit, or your written waiver.
+3. Run the Mainnet deployment yourself with the printed phrase, then the canary with two new buyer wallets holding 0.20 QUSDC and a little QIE each.
+4. Approve creating the free-tier Cloudflare resources (D1 `cotally-mainnet`, Worker `cotally-api-mainnet`, Pages project `cotally`) on your account, and decide when to make the repository public.
 
-## Next actions
-
-After the owner provides the funded deployer address: run `npm run prepare:mainnet`, have the owner run the authorised deploy, verify the source on the explorer, deploy the API and site, then run one real success scenario and one refund scenario with the owner's own small QUSDC amounts and record the transaction hashes.
+The human team must also write the team contribution statement, record the demo video and submit on hackathon.qie.digital.

@@ -1,9 +1,9 @@
 {
   "environment": "local-hardhat (chain 31337, simulated clock)",
   "note": "Local simulation. Not evidence of QIE Testnet or Mainnet behaviour.",
-  "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
-  "startedAt": "2026-11-27T22:52:31.279Z",
-  "finishedAt": "2026-11-27T22:52:36.593Z",
+  "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
+  "startedAt": "2026-11-28T16:21:12.362Z",
+  "finishedAt": "2026-11-28T16:21:17.591Z",
   "deployment": {
     "environment": "local",
     "chainId": 31337,
@@ -11,7 +11,7 @@
     "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
     "paymentToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
     "paymentTokenKind": "MockQUSDC (local test only)",
-    "deploymentTransaction": "0x2ce49fef6d42020759cd552086d9034fdde3e202e26bf0f48851eb115548e6e8",
+    "deploymentTransaction": "0xe04e4a5365b5e8e3c17c89d79a36f4b8c95f2c833b8a45cac3157a13befd9b60",
     "deploymentBlock": 2,
     "tokenDeploymentTransaction": "0x67f1adb384992b9b09c48dea78f94d3ab1c1a6c433b988b7c739b5458481d955",
     "solcVersion": "0.8.28+commit.7893614a",
@@ -20,47 +20,79 @@
       "runs": 200
     },
     "evmVersion": "shanghai",
-    "abiSha256": "cc25f6483ff538bd9274536d1be74059368d74a7350b15f7218927bc26055383",
-    "creationBytecodeSha256": "40ade3cf7e159cdc763d066c327f83d867528a3203f6efc7f394408ccfe6c5a0",
-    "deployedBytecodeSha256": "458a224bacfa10451922a6b4df0b8b65ffbe03633d51cf52a4fb43b5ae49abc1",
+    "abiSha256": "40dde2a01bb01095f9925006d8f407f056f032b1d41fbd95119cd45f7a28ead5",
+    "creationBytecodeSha256": "4baae7a2bb4c782addae56cef7e64703c5fb65ff16cbdb930748814d50b7cf9c",
+    "deployedBytecodeSha256": "6d16fc7356ed937a8301a72b97df1f5d0b67de1402e1f5c747c280449ed89724",
     "immutableReferences": {
-      "1847": [
+      "991": [
         {
           "length": 32,
-          "start": 700
+          "start": 787
         },
         {
           "length": 32,
-          "start": 1519
+          "start": 1680
         },
         {
           "length": 32,
-          "start": 1639
+          "start": 1972
         },
         {
           "length": 32,
-          "start": 1712
+          "start": 2045
         },
         {
           "length": 32,
-          "start": 2573
+          "start": 2907
         },
         {
           "length": 32,
-          "start": 3049
+          "start": 3383
         },
         {
           "length": 32,
-          "start": 3761
+          "start": 4095
         },
         {
           "length": 32,
-          "start": 6763
+          "start": 4195
+        },
+        {
+          "length": 32,
+          "start": 7274
+        }
+      ],
+      "994": [
+        {
+          "length": 32,
+          "start": 729
+        },
+        {
+          "length": 32,
+          "start": 7731
+        },
+        {
+          "length": 32,
+          "start": 7791
+        }
+      ],
+      "997": [
+        {
+          "length": 32,
+          "start": 1003
+        },
+        {
+          "length": 32,
+          "start": 1855
+        },
+        {
+          "length": 32,
+          "start": 1915
         }
       ]
     },
-    "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
-    "deployedAt": "2026-11-27T22:52:35.786Z"
+    "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
+    "deployedAt": "2026-11-28T16:21:16.821Z"
   },
   "status": "PASS",
   "transactions": [
@@ -68,7 +100,7 @@
       "label": "approve buyer2",
       "functionName": "approve",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xa502d820fb67b9dd860d962ae502f81948720af6cb818b2a4366de7a1152e781",
+      "hash": "0x8769d482392b31bdc4e146d8ab1b0060621d6b157bd7a29a27f123dd74194147",
       "blockNumber": "9",
       "status": "success",
       "gasUsed": "46353"
@@ -77,7 +109,7 @@
       "label": "approve buyer3",
       "functionName": "approve",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x36e46c6c9eb72a0c6c56d0ed0aa5d8df090e72e44a10a77080517d4e6170dd9d",
+      "hash": "0x06f29ef2f5e3e9b1bdce8d1161408ed5a04f617dbcc5a972a958b97cb4568367",
       "blockNumber": "10",
       "status": "success",
       "gasUsed": "46353"
@@ -86,7 +118,7 @@
       "label": "approve buyer4",
       "functionName": "approve",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x70ff874b6e380aa9c8615575aba181ef75b6f90afb6902dd0abea05d96469a3c",
+      "hash": "0x1a21cf0da23736221f5121c38d0eaf89177f8ccf2f9aa0e2b8d86658385a55b9",
       "blockNumber": "11",
       "status": "success",
       "gasUsed": "46353"
@@ -95,43 +127,43 @@
       "label": "T-01: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x15b16fa333e0f0553e60e02914d39397569dea45acff5a1fb322286cfd4faeb7",
+      "hash": "0x9ae96300beb2422e5f682d9b0bdd762f27ead49d0c46aec9a6b3a98cb47ea9ea",
       "blockNumber": "12",
       "status": "success",
-      "gasUsed": "218072"
+      "gasUsed": "218460"
     },
     {
       "label": "T-01: buyer A joins 1",
       "functionName": "joinOrder",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xc7a8bd925be84bd687f11892eaa0750b5252c9e907a67065944cb74bc0dec79e",
+      "hash": "0xc15343a63436c23eadeaf01b95f8abb5c172cf5ea0e8d26c0defbad010041916",
       "blockNumber": "13",
       "status": "success",
-      "gasUsed": "171973"
+      "gasUsed": "172271"
     },
     {
       "label": "T-01: buyer B joins 2",
       "functionName": "joinOrder",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0xcf043f7fa17dd57503e2fc1d135d513339c05202eda2f87478e5f80907385567",
+      "hash": "0x7b04f6d359b67877b1fa2e4ff213e583e3e66790cb421255722d1906290ee04c",
       "blockNumber": "14",
       "status": "success",
-      "gasUsed": "120673"
+      "gasUsed": "120971"
     },
     {
       "label": "T-01: buyer C joins 3 (sells out)",
       "functionName": "joinOrder",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x8ef30fb864a15e0f93dd1de33e217e50020066e280bfb7f05e478b8a5be86c67",
+      "hash": "0xea42576920040085732619787128ce9d2040fe44971d5773877e6a171f846995",
       "blockNumber": "15",
       "status": "success",
-      "gasUsed": "120673"
+      "gasUsed": "120971"
     },
     {
       "label": "T-01: merchant accepts",
       "functionName": "acceptOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xe375265a050d0ea755645c9ed732694e45af91f3846758cda55ad049879dfdd9",
+      "hash": "0x0342122912cbf5ececa6a94137ecb911064b092a76de7e8bb66a5b297798a484",
       "blockNumber": "16",
       "status": "success",
       "gasUsed": "71940"
@@ -140,109 +172,109 @@
       "label": "T-01: merchant claims proceeds",
       "functionName": "claimMerchantProceeds",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x8003c003f2e1ce4803ba53b0a76f0e6af4f1c85438b1e5460eebe2b241a92f8d",
+      "hash": "0xf952897914b31870483207e6b3dff1d78cfb8f9c5b0463b5bb25cfd62a657089",
       "blockNumber": "17",
       "status": "success",
-      "gasUsed": "81218"
+      "gasUsed": "81196"
     },
     {
       "label": "T-01: buyer A claims rebate",
       "functionName": "claimRebate",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0x7b7b2724c14c1a956ee9967bcf370eeae9470e8811a0c4a9497e83ac4f12acc2",
+      "hash": "0xfa3be08b2cbd87ff0bdeb430a06696650d0695a449071c3bfdb6417edcb9fee3",
       "blockNumber": "18",
       "status": "success",
-      "gasUsed": "66282"
+      "gasUsed": "66238"
     },
     {
       "label": "T-01: buyer B claims rebate",
       "functionName": "claimRebate",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x3efb514db5ac37f8c65c3c7e24231c2d3a649a5e7f1aa0e9c37f6bf4a9ddd5a4",
+      "hash": "0xef291aa7084dbc2db6935c8d3c315832670dd96f5203014b12d8f2d68c2009d3",
       "blockNumber": "19",
       "status": "success",
-      "gasUsed": "66282"
+      "gasUsed": "66238"
     },
     {
       "label": "T-01: buyer C claims rebate",
       "functionName": "claimRebate",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0xf9866f31351509a970f1291fa5ebed329280b8e1ea8f72f04f93c12bb6a2fd1b",
+      "hash": "0xb3d7ee87e991561c0c3d9a66ed5ce22e04d5b1d1a1cdf96442033ff27a20ba8a",
       "blockNumber": "20",
       "status": "success",
-      "gasUsed": "56682"
+      "gasUsed": "56638"
     },
     {
       "label": "T-02: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xef0e240bb1957c333a724bc43e3cc058508104d08af5557981245a98ae05bcaf",
+      "hash": "0x77775e06834f8b22dcfb14198eeeb5718505a7a1663dfa4eab6c373a51138f27",
       "blockNumber": "21",
       "status": "success",
-      "gasUsed": "175465"
+      "gasUsed": "175853"
     },
     {
       "label": "T-02: buyer A joins 1",
       "functionName": "joinOrder",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xd13d9715e73506bf20c6ad9d4045042520ec36cb8a7aae671ea045041761a629",
+      "hash": "0xe22dfd21f915666e512737d88b3b840455151c046c1fc00e48d1d19dcb5ed7a4",
       "blockNumber": "22",
       "status": "success",
-      "gasUsed": "171973"
+      "gasUsed": "172271"
     },
     {
       "label": "T-02: buyer B joins 2",
       "functionName": "joinOrder",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x4dc56396f36c3be974fe223b37563be5ab01cc213f7af08f08a849dc84153375",
+      "hash": "0x66204a0ddbb2603ce278b3c174c92c5e6d481a49dbbb977e7484f02da9543f71",
       "blockNumber": "23",
       "status": "success",
-      "gasUsed": "120673"
+      "gasUsed": "120971"
     },
     {
       "label": "T-03: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x3dd10800247de3e0ab096f84169b1aa259ce5361ad89cb2f4596651390f482a1",
+      "hash": "0x71287c69fd5b344936d961f20b791bfbebde3981be1495b0a471dd9ab5fc1d85",
       "blockNumber": "24",
       "status": "success",
-      "gasUsed": "175441"
+      "gasUsed": "175841"
     },
     {
       "label": "T-03: buyer C joins 2",
       "functionName": "joinOrder",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0xc14263770be910096c36429fe6a1ebfb3364dee486453ec53d989237178c7c05",
+      "hash": "0x3cd75729e73edae758321e0e08872652c62f62f690169eb7b4a93ec537b21566",
       "blockNumber": "25",
       "status": "success",
-      "gasUsed": "137773"
+      "gasUsed": "138071"
     },
     {
       "label": "T-02: buyer A refund",
       "functionName": "claimRefund",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0x0603dc5006c8b2fb43713a8dc4b40c058f4142f9b10a0829ac41b78875b424e5",
+      "hash": "0xad065abf49f757c88d4613a94364ac41130278cbf585faf55da987564c93b197",
       "blockNumber": "27",
       "status": "success",
-      "gasUsed": "83743"
+      "gasUsed": "83721"
     },
     {
       "label": "T-02: buyer B refund",
       "functionName": "claimRefund",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x7bfe92572ebfdccbe47a8f441abfb585254fadedd05c991a29cea6c2463c191d",
+      "hash": "0x29f66b79ef35a5923116df1868ee4ee7865ae9641651be9042ab0c0100ff763f",
       "blockNumber": "28",
       "status": "success",
-      "gasUsed": "66643"
+      "gasUsed": "66621"
     },
     {
       "label": "T-03: buyer C refund",
       "functionName": "claimRefund",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x9a3583fc2d48ad5cf65897b05e7c659db6ddd96d6d6f804c5127a1087f6b0c59",
+      "hash": "0x8b2b804db4f47132e4fbb1d9bcca23381e8fceaebf67ef2b393bf63a42b08e4a",
       "blockNumber": "30",
       "status": "success",
-      "gasUsed": "76350"
+      "gasUsed": "76328"
     }
   ],
   "checks": [

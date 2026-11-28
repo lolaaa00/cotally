@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T22:52:37.111Z",
+  "generatedAt": "2026-11-28T16:21:18.016Z",
   "tools": {
     "solhint": {
       "status": "PASS",
@@ -11,7 +11,7 @@
       "version": "0.11.3",
       "countsByImpact": {
         "Low": 2,
-        "Informational": 16
+        "Informational": 17
       },
       "findings": [
         {
@@ -19,14 +19,14 @@
           "impact": "Low",
           "confidence": "Medium",
           "inCotally": true,
-          "description": "CotallyOrders._validateCreate(CotallyOrders.CreateOrderParams,CotallyOrders.Tier[]) (contracts/CotallyOrders.sol#479-510) uses timestamp for comparisons"
+          "description": "CotallyOrders._status(CotallyOrders.Order) (contracts/CotallyOrders.sol#475-485) uses timestamp for comparisons"
         },
         {
           "check": "timestamp",
           "impact": "Low",
           "confidence": "Medium",
           "inCotally": true,
-          "description": "CotallyOrders._status(CotallyOrders.Order) (contracts/CotallyOrders.sol#440-450) uses timestamp for comparisons"
+          "description": "CotallyOrders._validateCreate(CotallyOrders.CreateOrderParams,CotallyOrders.Tier[]) (contracts/CotallyOrders.sol#514-547) uses timestamp for comparisons"
         },
         {
           "check": "assembly",
@@ -118,6 +118,13 @@
           "confidence": "High",
           "inCotally": true,
           "description": "4 different versions of Solidity are used:"
+        },
+        {
+          "check": "cyclomatic-complexity",
+          "impact": "Informational",
+          "confidence": "High",
+          "inCotally": true,
+          "description": "CotallyOrders._validateCreate(CotallyOrders.CreateOrderParams,CotallyOrders.Tier[]) (contracts/CotallyOrders.sol#514-547) has a high cyclomatic complexity (12)."
         },
         {
           "check": "solc-version",

@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-27T22:55:02.162Z from `evidence/release-status.json` · commit `ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba`
+Generated 2026-11-28T16:25:18.046Z from `evidence/release-status.json` · commit `8636aae0b55b8aa864145b35c0d3226c67ed900b` (uncommitted changes present)
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -11,21 +11,21 @@ Generated 2026-11-27T22:55:02.162Z from `evidence/release-status.json` · commit
 | PASS | npm build | exit 0 {} |
 | PASS | npm typecheck | exit 0 {} |
 | PASS | npm lint | exit 0 {} |
-| PASS | npm test:contracts | exit 0 {"nodeTestPassing":48} |
+| PASS | npm test:contracts | exit 0 {"nodeTestPassing":53} |
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; HEAD ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 8636aae0b55b8aa864145b35c0d3226c67ed900b; HEAD 8636aae0b55b8aa864145b35c0d3226c67ed900b; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
 | PASS | No open Critical/High in docs/security/FINDINGS.md |  |
-| BLOCKED | Independent professional security review | External requirement; automated checks are not an audit |
+| BLOCKED | Independent security review of the contract | review record status PENDING_OWNER_DECISION: The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver. |
 | PASS | QIE Testnet RPC reachable from the release environment | chain 1983 |
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 8636aae0b55b8aa864145b35c0d3226c67ed900b |
 | BLOCKED | Read-only Mainnet preflight |  |
 | NOT_RUN | Authorised Mainnet deployment |  |
 | NOT_RUN | Mainnet source verification |  |
@@ -43,14 +43,14 @@ Generated 2026-11-27T22:55:02.162Z from `evidence/release-status.json` · commit
 
 ## Local test counts
 
-- build: PASS (68s) {}
-- typecheck: PASS (86s) {}
-- lint: PASS (74s) {}
-- test:contracts: PASS (96s) {"nodeTestPassing":48}
-- test:unit: PASS (15s) {"vitestPassed":55}
+- build: PASS (24s) {}
+- typecheck: PASS (96s) {}
+- lint: PASS (30s) {}
+- test:contracts: PASS (71s) {"nodeTestPassing":53}
+- test:unit: PASS (18s) {"vitestPassed":55}
 - test:integration: PASS (6s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (18s) {}
-- test:e2e: PASS (75s) {"playwrightPassed":13}
+- test:security: PASS (12s) {}
+- test:e2e: PASS (135s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 
@@ -66,7 +66,7 @@ No authorised, faucet-funded Testnet deployer key; no Testnet deployment or life
 
 Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review
 
-- Missing: independent security review sign-off
+- Missing: independent security review sign-off or a recorded owner waiver
 - Resume: `npm run test:security && npm run prepare:mainnet && npm run preflight`
 - Proof required: evidence/mainnet/readiness.json status MAINNET_CANDIDATE
 

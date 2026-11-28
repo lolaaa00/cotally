@@ -5,7 +5,7 @@
   "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
   "paymentToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
   "paymentTokenKind": "MockQUSDC (local test only)",
-  "deploymentTransaction": "0x2ce49fef6d42020759cd552086d9034fdde3e202e26bf0f48851eb115548e6e8",
+  "deploymentTransaction": "0xe04e4a5365b5e8e3c17c89d79a36f4b8c95f2c833b8a45cac3157a13befd9b60",
   "deploymentBlock": 2,
   "tokenDeploymentTransaction": "0x67f1adb384992b9b09c48dea78f94d3ab1c1a6c433b988b7c739b5458481d955",
   "solcVersion": "0.8.28+commit.7893614a",
@@ -14,45 +14,77 @@
     "runs": 200
   },
   "evmVersion": "shanghai",
-  "abiSha256": "cc25f6483ff538bd9274536d1be74059368d74a7350b15f7218927bc26055383",
-  "creationBytecodeSha256": "40ade3cf7e159cdc763d066c327f83d867528a3203f6efc7f394408ccfe6c5a0",
-  "deployedBytecodeSha256": "458a224bacfa10451922a6b4df0b8b65ffbe03633d51cf52a4fb43b5ae49abc1",
+  "abiSha256": "40dde2a01bb01095f9925006d8f407f056f032b1d41fbd95119cd45f7a28ead5",
+  "creationBytecodeSha256": "4baae7a2bb4c782addae56cef7e64703c5fb65ff16cbdb930748814d50b7cf9c",
+  "deployedBytecodeSha256": "6d16fc7356ed937a8301a72b97df1f5d0b67de1402e1f5c747c280449ed89724",
   "immutableReferences": {
-    "1847": [
+    "991": [
       {
         "length": 32,
-        "start": 700
+        "start": 787
       },
       {
         "length": 32,
-        "start": 1519
+        "start": 1680
       },
       {
         "length": 32,
-        "start": 1639
+        "start": 1972
       },
       {
         "length": 32,
-        "start": 1712
+        "start": 2045
       },
       {
         "length": 32,
-        "start": 2573
+        "start": 2907
       },
       {
         "length": 32,
-        "start": 3049
+        "start": 3383
       },
       {
         "length": 32,
-        "start": 3761
+        "start": 4095
       },
       {
         "length": 32,
-        "start": 6763
+        "start": 4195
+      },
+      {
+        "length": 32,
+        "start": 7274
+      }
+    ],
+    "994": [
+      {
+        "length": 32,
+        "start": 729
+      },
+      {
+        "length": 32,
+        "start": 7731
+      },
+      {
+        "length": 32,
+        "start": 7791
+      }
+    ],
+    "997": [
+      {
+        "length": 32,
+        "start": 1003
+      },
+      {
+        "length": 32,
+        "start": 1855
+      },
+      {
+        "length": 32,
+        "start": 1915
       }
     ]
   },
-  "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
-  "deployedAt": "2026-11-27T22:53:04.310Z"
+  "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
+  "deployedAt": "2026-11-28T16:21:34.145Z"
 }

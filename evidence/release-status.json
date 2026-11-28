@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-27T22:55:02.162Z",
-  "sourceCommit": "ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba",
-  "workingTreeClean": true,
+  "generatedAt": "2026-11-28T16:25:18.046Z",
+  "sourceCommit": "8636aae0b55b8aa864145b35c0d3226c67ed900b",
+  "workingTreeClean": false,
   "achieved": [
     "LOCAL_READY",
     "TESTNET_READY"
@@ -23,7 +23,7 @@
       "gate": "MAINNET_CANDIDATE",
       "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
       "missing": [
-        "independent security review sign-off"
+        "independent security review sign-off or a recorded owner waiver"
       ],
       "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
       "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
@@ -84,7 +84,7 @@
       "description": "npm test:contracts",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "exit 0 {\"nodeTestPassing\":48}"
+      "detail": "exit 0 {\"nodeTestPassing\":53}"
     },
     {
       "id": "local.test:unit",
@@ -112,7 +112,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; HEAD ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba; code changed since: none"
+      "detail": "tested 8636aae0b55b8aa864145b35c0d3226c67ed900b; HEAD 8636aae0b55b8aa864145b35c0d3226c67ed900b; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -140,9 +140,10 @@
     },
     {
       "id": "external.independent-audit",
-      "description": "Independent professional security review",
+      "description": "Independent security review of the contract",
       "status": "BLOCKED",
-      "detail": "External requirement; automated checks are not an audit"
+      "evidence": "docs/decisions/independent-review.json",
+      "detail": "review record status PENDING_OWNER_DECISION: The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver."
     },
     {
       "id": "testnet.rpc",
@@ -175,7 +176,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at ac6b5b6f6cd5b960ae00c247fda60f31b43f75ba"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 8636aae0b55b8aa864145b35c0d3226c67ed900b"
     },
     {
       "id": "mainnet.readiness",
