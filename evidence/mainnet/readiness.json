@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T16:57:51.024Z",
+  "generatedAt": "2026-11-28T17:08:41.476Z",
   "readOnly": true,
   "status": "MAINNET_CANDIDATE",
   "rpc": "https://rpc1mainnet.qie.digital/",
@@ -136,7 +136,7 @@
     {
       "id": "source-commit",
       "status": "PASS",
-      "detail": "commit 1d4ea8bdfb8ce74dfe9108688221a4b20e20ffdd"
+      "detail": "commit fbe2067703d50d55023023ac988620500c5cabca"
     },
     {
       "id": "no-open-critical-high",
@@ -146,12 +146,12 @@
     {
       "id": "testnet-verified",
       "status": "WAIVED",
-      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at 11c0d8b83059fa93e3e830ff5bd898f286433451"
+      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa"
     },
     {
       "id": "local-gate",
       "status": "PASS",
-      "detail": "full local gate at 11c0d8b83059fa93e3e830ff5bd898f286433451"
+      "detail": "full local gate at 155006b4baf30c05446222d945dabd89bbdecbfa"
     },
     {
       "id": "mainnet-manifest-clean",
@@ -169,6 +169,6 @@
       "detail": "limited external review (not an audit), signed off by ometere123 on 2026-11-28 at 9f78db3; source, compiler config and lockfile unchanged since"
     }
   ],
-  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=1d4ea8bdfb8ce74dfe9108688221a4b20e20ffdd",
+  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=fbe2067703d50d55023023ac988620500c5cabca",
   "bytecodeNote": "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit."
 }

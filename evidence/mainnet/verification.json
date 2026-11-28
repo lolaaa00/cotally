@@ -1,0 +1,22 @@
+{
+  "status": "VERIFIED",
+  "explorer": "https://mainnet.qie.digital",
+  "compiler": "v0.8.28+commit.7893614a",
+  "checkedAt": "2026-11-28T17:09:45.862Z",
+  "results": {
+    "CotallyOrders": {
+      "address": "0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
+      "submission": {
+        "http": 200,
+        "body": "{\"message\":\"Smart-contract verification started\"}"
+      },
+      "result": {
+        "verified": true,
+        "name": "CotallyOrders",
+        "compiler": "v0.8.28+commit.7893614a",
+        "fully": true
+      },
+      "explorer": "https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract"
+    }
+  }
+}

@@ -7,9 +7,9 @@ Track: Commerce & Real World. Repository: https://github.com/lolaaa00/cotally (p
 | | Status on 28 November 2026 |
 |---|---|
 | Public app | PENDING: hosting is prepared and waits for the Mainnet deployment |
-| QIE Mainnet contract | PENDING: owner-run deployment, see "Live evidence" below |
+| QIE Mainnet contract | [`0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`](https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract), source fully verified; deployed 28 Nov 2026 in tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f` (block 12238485) from commit `fbe2067`, caps 50 / 200 QUSDC |
 | Released commit | PENDING |
-| Independent security review | Not done. See `docs/decisions/independent-review.json` |
+| External security review | Limited, AI-assisted review signed off by ometere123 for commit 9f78db3; not a professional audit (`docs/decisions/independent-review.json`) |
 
 ## The idea in one minute
 
@@ -32,13 +32,13 @@ Open `/create`, fill the product step, then on Pricing keep the default schedule
 | Canary script on a chain-1990 fork | Accepted, failed-minimum and failed-acceptance orders reconcile exactly; duplicates refused. Fork only, not Mainnet | `evidence/mainnet/canary-fork-rehearsal.json` |
 | Read-only Mainnet | Chain 1990, QUSDC code and decimals, gas estimate with real constructor arguments, deployer balance | `evidence/mainnet/readiness.json` |
 | GitHub Actions | Ubuntu, Windows, macOS, contracts and security, browser tests | `evidence/ci/remote-ci.json` |
-| Live Mainnet | PENDING: deployment, source verification and the own-funds canary | `packages/chain/deployments/mainnet.json`, `evidence/mainnet/canary.json` |
+| Live Mainnet | Deployed and source-verified; checked through two independent RPCs (token, caps, zero liabilities, runtime bytecode equals the reviewed build). Own-funds canary PENDING | `packages/chain/deployments/mainnet.json`, `evidence/mainnet/deployment-check.json`, `evidence/mainnet/verification.json` |
 
 Canary transactions, when they exist, are made by team-operated wallets. They prove the settlement mechanics, not customer demand.
 
 ## What COTALLY does not do
 
-Acceptance is a financial event, not proof of delivery. QUSDC's vault role can burn tokens from any address, including COTALLY's escrow (finding F-04, accepted by the owner). The contract caps exposure and refuses new deposits during a shortfall, but cannot restore burned tokens; during a shortfall, claims are paid first come, first served. There has been no independent security audit. There are no external merchants or customers yet (`docs/TRACTION.md`).
+Acceptance is a financial event, not proof of delivery. QUSDC's vault role can burn tokens from any address, including COTALLY's escrow (finding F-04, accepted by the owner). The contract caps exposure and refuses new deposits during a shortfall, but cannot restore burned tokens; during a shortfall, claims are paid first come, first served. There has been no professional security audit; a limited, AI-assisted external review found no further Critical or High issue in its scope. There are no external merchants or customers yet (`docs/TRACTION.md`).
 
 ## If something fails during judging
 

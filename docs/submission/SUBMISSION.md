@@ -1,6 +1,6 @@
 # QIE Hackathon 3.0 submission draft. Do not submit until gates pass.
 
-> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). As of 28 November COTALLY is not yet deployed on Mainnet or hosted, so it does not yet meet that requirement. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
+> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet and its source verified; hosting and the own-funds canary are still pending. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
 
 ## Submission fields (per the site's Builder Quickstart)
 
@@ -9,7 +9,7 @@
 | Track | Commerce & Real World |
 | GitHub repository | https://github.com/lolaaa00/cotally (private; the owner decides when to make it public for judges) |
 | Live demo URL | _PENDING: Cloudflare hosting is scripted and waits for the Mainnet deployment_ |
-| Deployed contract address (QIE Mainnet 1990) | _PENDING: owner-run deployment after the cap and review decisions_ |
+| Deployed contract address (QIE Mainnet 1990) | `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified: https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract; deployment tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f`, block 12238485) |
 | Deadline | 23:59 CET, 30 November 2026 |
 
 ## Title

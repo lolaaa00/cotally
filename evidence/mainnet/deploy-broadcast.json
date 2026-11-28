@@ -1,0 +1,13 @@
+{
+  "status": "BROADCAST",
+  "chainId": 1990,
+  "hash": "0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f",
+  "signer": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+  "commit": "fbe2067703d50d55023023ac988620500c5cabca",
+  "caps": [
+    "50000000",
+    "200000000"
+  ],
+  "broadcastAt": "2026-11-28T17:08:43.719Z",
+  "note": "Written immediately after broadcast so the hash survives a crash. Do not redeploy before reconciling this hash."
+}

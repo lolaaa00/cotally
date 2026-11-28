@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T17:03:14.963Z",
-  "sourceCommit": "155006b4baf30c05446222d945dabd89bbdecbfa",
-  "workingTreeClean": true,
+  "generatedAt": "2026-11-28T17:10:04.303Z",
+  "sourceCommit": "fbe2067703d50d55023023ac988620500c5cabca",
+  "workingTreeClean": false,
   "achieved": [
     "LOCAL_READY",
     "TESTNET_READY",
@@ -44,8 +44,6 @@
     }
   ],
   "notRun": [
-    "mainnet.deploy",
-    "mainnet.verification",
     "mainnet.canary",
     "ci.remote"
   ],
@@ -104,7 +102,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD 155006b4baf30c05446222d945dabd89bbdecbfa; code changed since: none"
+      "detail": "tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD fbe2067703d50d55023023ac988620500c5cabca; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -179,13 +177,13 @@
     {
       "id": "mainnet.deploy",
       "description": "Authorised Mainnet deployment",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "evidence": "packages/chain/deployments/mainnet.json"
     },
     {
       "id": "mainnet.verification",
       "description": "Mainnet source verification",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "evidence": "packages/chain/deployments/mainnet.json"
     },
     {

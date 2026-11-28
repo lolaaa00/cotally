@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-28T17:03:14.963Z from `evidence/release-status.json` · commit `155006b4baf30c05446222d945dabd89bbdecbfa`
+Generated 2026-11-28T17:10:04.303Z from `evidence/release-status.json` · commit `fbe2067703d50d55023023ac988620500c5cabca` (uncommitted changes present)
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY, MAINNET_CANDIDATE
 
@@ -15,7 +15,7 @@ Generated 2026-11-28T17:03:14.963Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD 155006b4baf30c05446222d945dabd89bbdecbfa; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 155006b4baf30c05446222d945dabd89bbdecbfa; HEAD fbe2067703d50d55023023ac988620500c5cabca; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
@@ -27,8 +27,8 @@ Generated 2026-11-28T17:03:14.963Z from `evidence/release-status.json` · commit
 | BLOCKED | Explorer source verification (Testnet) |  |
 | PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa |
 | PASS | Read-only Mainnet preflight |  |
-| NOT_RUN | Authorised Mainnet deployment |  |
-| NOT_RUN | Mainnet source verification |  |
+| PASS | Authorised Mainnet deployment |  |
+| PASS | Mainnet source verification |  |
 | NOT_RUN | Real-value QUSDC canary (settlement + refund) |  |
 | BLOCKED | Worker API deployed |  |
 | BLOCKED | Public frontend deployed |  |
@@ -80,8 +80,6 @@ Needs MAINNET_VERIFIED plus live Cloudflare deployment and human review of the s
 
 ## Not run
 
-- mainnet.deploy
-- mainnet.verification
 - mainnet.canary
 - ci.remote
 

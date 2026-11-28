@@ -4,7 +4,7 @@ This is the single execution record. Last updated 28 November 2026. Submission c
 
 ## Where things stand
 
-The product works end to end locally and on a local fork of QIE Mainnet with real QUSDC. It is not yet deployed on Mainnet or hosted. Everything needed to do both is scripted and tested, and waits on four owner decisions listed at the end. Verdict: LOCAL_READY_BUT_LIVE_BLOCKED.
+CotallyOrders is deployed on QIE Mainnet at `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f`, block 12238485, commit `fbe2067`, caps 50 / 200 QUSDC, deployment cost 0.0026 QIE) and its source is fully verified on mainnet.qie.digital. Two independent RPCs confirm the token, caps, zero liabilities and that the runtime bytecode equals the reviewed build. The own-funds canary and public hosting are next. The first broadcast attempt failed before signing because QIE's `eth_fillTransaction` reverts when it must estimate gas; the scripts now set gas, price, nonce and chain explicitly.
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -14,7 +14,8 @@ The product works end to end locally and on a local fork of QIE Mainnet with rea
 | Mainnet-fork rehearsal, 29 checks | FORK_PASS | `evidence/mainnet/fork-rehearsal.json` |
 | Canary script rehearsed on a chain-1990 fork | FORK_PASS | `evidence/mainnet/canary-fork-rehearsal.json` |
 | Read-only Mainnet readiness | BLOCKED on caps approval and review decision | `evidence/mainnet/readiness.json` |
-| Mainnet deployment, source verification, canary | PENDING owner | `packages/chain/deployments/mainnet.json` |
+| Mainnet deployment and source verification | LIVE_PASS | `packages/chain/deployments/mainnet.json`, `evidence/mainnet/deployment-check.json`, `evidence/mainnet/verification.json` |
+| Own-funds Mainnet canary | PENDING: two buyer wallets with 0.02 QUSDC each | `evidence/mainnet/canary.json` |
 | Production API, D1 and Pages | PENDING owner approval and deployment | `evidence/cloudflare/` |
 | Public Testnet | Waived by the owner on 23 November | `docs/decisions/testnet-waiver.json` |
 | QIE ID, QIEDEX funding, private digital fulfilment | DEFERRED (P1; not started so P0 is not put at risk) | |
