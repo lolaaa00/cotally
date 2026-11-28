@@ -1,9 +1,9 @@
 {
   "environment": "local-hardhat (chain 31337, simulated clock)",
   "note": "Local simulation. Not evidence of QIE Testnet or Mainnet behaviour.",
-  "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
-  "startedAt": "2026-11-28T16:39:30.371Z",
-  "finishedAt": "2026-11-28T16:39:34.563Z",
+  "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
+  "startedAt": "2026-11-28T16:52:05.608Z",
+  "finishedAt": "2026-11-28T16:52:09.873Z",
   "deployment": {
     "environment": "local",
     "chainId": 31337,
@@ -91,8 +91,8 @@
         }
       ]
     },
-    "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
-    "deployedAt": "2026-11-28T16:39:33.812Z"
+    "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
+    "deployedAt": "2026-11-28T16:52:09.059Z"
   },
   "status": "PASS",
   "transactions": [
@@ -127,7 +127,7 @@
       "label": "T-01: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xfdf6b5a89806b6a49e594762c09e5d9ecf202d12d5bee6d066600f0e6e5ff035",
+      "hash": "0x2327b3972f2d362c81f55878b1e520e5c30bd1d6c84f2f8755d807bc22bcc749",
       "blockNumber": "12",
       "status": "success",
       "gasUsed": "218472"
@@ -208,7 +208,7 @@
       "label": "T-02: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xf4adfea013d44ce44957c2491d57d402781b895d6b3bffdbeedf39f020c428e1",
+      "hash": "0xa1e734868e26885bb7545745c63287250d6b1f36fc2da1e3aafe7b81888f288b",
       "blockNumber": "21",
       "status": "success",
       "gasUsed": "175865"
@@ -235,7 +235,7 @@
       "label": "T-03: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x186edcc8051ea336d995e4e8d4b7fb501851719599bc7d7c99b82a4e243ca86f",
+      "hash": "0x22a8c17ed1b0d44124a14229a8d602a1fd8eaffe134fcb283a4614436218621e",
       "blockNumber": "24",
       "status": "success",
       "gasUsed": "175853"

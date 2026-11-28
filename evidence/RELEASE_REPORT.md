@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-28T16:41:48.914Z from `evidence/release-status.json` · commit `9f78db3d941bc8d9c32bdfa4275a87f781a23490`
+Generated 2026-11-28T16:54:35.560Z from `evidence/release-status.json` · commit `11c0d8b83059fa93e3e830ff5bd898f286433451`
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
@@ -15,24 +15,24 @@ Generated 2026-11-28T16:41:48.914Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 9f78db3d941bc8d9c32bdfa4275a87f781a23490; HEAD 9f78db3d941bc8d9c32bdfa4275a87f781a23490; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 11c0d8b83059fa93e3e830ff5bd898f286433451; HEAD 11c0d8b83059fa93e3e830ff5bd898f286433451; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
 | PASS | No open Critical/High in docs/security/FINDINGS.md |  |
-| BLOCKED | Independent security review of the contract | review record status PENDING_OWNER_DECISION: The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver. |
+| PASS | External security review of the contract (recorded sign-off; a limited review is not an audit) | limited external review (not an audit), signed off by ometere123 on 2026-11-28 at 9f78db3; source, compiler config and lockfile unchanged since |
 | PASS | QIE Testnet RPC reachable from the release environment | chain 1983 |
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 9f78db3d941bc8d9c32bdfa4275a87f781a23490 |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 11c0d8b83059fa93e3e830ff5bd898f286433451 |
 | BLOCKED | Read-only Mainnet preflight |  |
 | NOT_RUN | Authorised Mainnet deployment |  |
 | NOT_RUN | Mainnet source verification |  |
 | NOT_RUN | Real-value QUSDC canary (settlement + refund) |  |
 | BLOCKED | Worker API deployed |  |
 | BLOCKED | Public frontend deployed |  |
-| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/mainnet-canary.mjs |
+| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/deploy-cloudflare.mjs, scripts/deploy-mainnet.mjs, scripts/fork-rehearsal.mjs |
 | PASS | README.md present |  |
 | PASS | ARCHITECTURE.md present |  |
 | PASS | SECURITY.md present |  |
@@ -44,13 +44,13 @@ Generated 2026-11-28T16:41:48.914Z from `evidence/release-status.json` · commit
 ## Local test counts
 
 - build: PASS (25s) {}
-- typecheck: PASS (25s) {}
-- lint: PASS (28s) {}
-- test:contracts: PASS (33s) {"nodeTestPassing":53}
-- test:unit: PASS (15s) {"vitestPassed":55}
+- typecheck: PASS (26s) {}
+- lint: PASS (18s) {}
+- test:contracts: PASS (27s) {"nodeTestPassing":53}
+- test:unit: PASS (16s) {"vitestPassed":55}
 - test:integration: PASS (5s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
-- test:security: PASS (11s) {}
-- test:e2e: PASS (63s) {"playwrightPassed":13}
+- test:security: PASS (13s) {}
+- test:e2e: PASS (64s) {"playwrightPassed":13}
 
 ## Blocked gates and continuation
 
@@ -66,7 +66,7 @@ No authorised, faucet-funded Testnet deployer key; no Testnet deployment or life
 
 Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review
 
-- Missing: independent security review sign-off or a recorded owner waiver
+- Missing: 
 - Resume: `npm run test:security && npm run prepare:mainnet && npm run preflight`
 - Proof required: evidence/mainnet/readiness.json status MAINNET_CANDIDATE
 

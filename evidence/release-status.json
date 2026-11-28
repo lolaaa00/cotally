@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T16:41:48.914Z",
-  "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "generatedAt": "2026-11-28T16:54:35.560Z",
+  "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -22,9 +22,7 @@
     {
       "gate": "MAINNET_CANDIDATE",
       "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
-      "missing": [
-        "independent security review sign-off or a recorded owner waiver"
-      ],
+      "missing": [],
       "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
       "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
     },
@@ -112,7 +110,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 9f78db3d941bc8d9c32bdfa4275a87f781a23490; HEAD 9f78db3d941bc8d9c32bdfa4275a87f781a23490; code changed since: none"
+      "detail": "tested 11c0d8b83059fa93e3e830ff5bd898f286433451; HEAD 11c0d8b83059fa93e3e830ff5bd898f286433451; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -140,10 +138,10 @@
     },
     {
       "id": "external.independent-audit",
-      "description": "Independent security review of the contract",
-      "status": "BLOCKED",
+      "description": "External security review of the contract (recorded sign-off; a limited review is not an audit)",
+      "status": "PASS",
       "evidence": "docs/decisions/independent-review.json",
-      "detail": "review record status PENDING_OWNER_DECISION: The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver."
+      "detail": "limited external review (not an audit), signed off by ometere123 on 2026-11-28 at 9f78db3; source, compiler config and lockfile unchanged since"
     },
     {
       "id": "testnet.rpc",
@@ -176,7 +174,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 9f78db3d941bc8d9c32bdfa4275a87f781a23490"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 11c0d8b83059fa93e3e830ff5bd898f286433451"
     },
     {
       "id": "mainnet.readiness",
@@ -219,7 +217,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/mainnet-canary.mjs"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: scripts/deploy-cloudflare.mjs, scripts/deploy-mainnet.mjs, scripts/fork-rehearsal.mjs"
     },
     {
       "id": "docs.README.md",

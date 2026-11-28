@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T16:40:49.051Z",
+  "generatedAt": "2026-11-28T16:53:27.064Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "sourceCommit": "11c0d8b83059fa93e3e830ff5bd898f286433451",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 25,
+      "durationSec": 26,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 28,
+      "durationSec": 18,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 33,
+      "durationSec": 27,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 15,
+      "durationSec": 16,
       "counts": {
         "vitestPassed": 55
       }
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 11,
+      "durationSec": 13,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 63,
+      "durationSec": 64,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-28T16:39:47.014Z",
-    "duration": 61965.954999999994,
+    "startTime": "2026-11-28T16:52:23.761Z",
+    "duration": 63231.89,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,
