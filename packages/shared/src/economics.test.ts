@@ -102,5 +102,5 @@ describe("recommendSchedule", () => {
       });
     }
     expect(feasibleCount).toBeGreaterThan(50);
-  });
+  }, 30_000); // up to 400 schedules × 400 quantities; well under 1 s normally, but CI and busy machines can be slow
 });
