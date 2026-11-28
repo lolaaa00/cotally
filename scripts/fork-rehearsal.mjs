@@ -4,7 +4,7 @@
 import { createPublicClient, createWalletClient, http, keccak256, toHex, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { localChain, MAINNET_QUSDC_ADDRESS } from "../packages/chain/dist/index.js";
-import { HARDHAT_KEYS, buildInfo, gitCommit, loadArtifact, log, rpcAlive, sha256, startProcess, waitFor, writeJson, fail, LOCAL_CAPS, exposureCaps } from "./lib/common.mjs";
+import { HARDHAT_KEYS, buildInfo, gitCommit, loadArtifact, log, rpcAlive, sha256, startProcess, waitFor, writeJson, fail, LOCAL_CAPS, exposureCaps, runtimeMatchesArtifact } from "./lib/common.mjs";
 import { makeContext, runLifecycle } from "./lib/lifecycle.mjs";
 
 const upstream = process.env.QIE_MAINNET_RPC_URL || "https://rpc1mainnet.qie.digital/";
@@ -94,6 +94,8 @@ try {
     const h2 = await deployer.deployContract({ abi: orders.abi, bytecode: orders.bytecode, args: [MAINNET_QUSDC_ADDRESS, ...caps.args] });
     const capped = (await pub.waitForTransactionReceipt({ hash: h2 })).contractAddress;
     const [o, t] = await Promise.all(["maxOrderDeposit", "maxTotalLiabilities"].map((functionName) => pub.readContract({ address: capped, abi: orders.abi, functionName })));
+    const bc = runtimeMatchesArtifact(await pub.getCode({ address: capped }), orders);
+    ctx.checks.push({ id: "deployed runtime bytecode matches the build artifact (immutables masked)", status: bc.match ? "PASS" : "FAIL", detail: bc.reason ?? "match" });
     const now2 = (await pub.getBlock()).timestamp;
     const over = { payoutRecipient: ctx.accounts[1].address, offerHash: keccak256("0x02"), baseUnitPrice: caps.args[0] / 10n + 1n, minUnits: 1, maxUnits: 10, fundingDeadline: now2 + 300n, acceptanceDeadline: now2 + 600n };
     let overCap = "succeeded";

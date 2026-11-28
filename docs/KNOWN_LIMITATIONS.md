@@ -26,3 +26,5 @@
 **Security and adoption**
 
 - There has been no independent security audit, and no real merchants or customers yet. Traction is zero, and the product says so.
+
+- **Global deposit cap (F-10).** All open orders share one 200 QUSDC cap on outstanding deposits. When it is full, new deposits wait until existing orders settle and their claims are withdrawn. Claims are never blocked by the cap. Checkout says how many units currently fit.

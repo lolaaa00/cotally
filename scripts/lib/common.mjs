@@ -70,6 +70,19 @@ export async function buildInfo() {
 
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
+/**
+ * Does on-chain runtime bytecode equal the build artifact? Immutable slots (constructor-set values such as the token
+ * and caps) are zeroed in the artifact, so they are masked in the on-chain code before comparing.
+ */
+export function runtimeMatchesArtifact(onchainHex, art) {
+  const a = (art.deployedBytecode ?? "").replace(/^0x/, "").toLowerCase();
+  const b = (onchainHex ?? "").replace(/^0x/, "").toLowerCase().split("");
+  if (a.length !== b.length) return { match: false, reason: `length ${b.length / 2} bytes on chain vs ${a.length / 2} in artifact` };
+  for (const refs of Object.values(art.immutableReferences ?? {})) for (const { start, length } of refs) for (let i = start * 2; i < (start + length) * 2; i++) b[i] = "0";
+  const masked = b.join("");
+  return masked === a ? { match: true } : { match: false, reason: "runtime bytecode differs from the build artifact outside immutable slots" };
+}
+
 /** `dirty` ignores evidence/, which the tooling itself rewrites; any code, config or manifest change still counts. */
 export function gitCommit() {
   try {
@@ -132,12 +145,12 @@ export async function independentReview() {
     if (missing.length) return { state: "INVALID", detail: `sign-off record incomplete: ${missing.join(", ")}` };
     let changed;
     try {
-      changed = execFileSync("git", ["diff", "--name-only", rv.reviewedCommit, "HEAD", "--", "packages/contracts/contracts"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+      changed = execFileSync("git", ["diff", "--name-only", rv.reviewedCommit, "HEAD", "--", "packages/contracts/contracts", "packages/contracts/hardhat.config.ts", "packages/contracts/package.json", "package-lock.json"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
     } catch {
       changed = ["(git diff failed)"];
     }
-    if (changed.length) return { state: "STALE", detail: `contract changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
-    return { state: "SIGNED_OFF", detail: `signed off by ${rv.reviewer} on ${so.date} at ${String(rv.reviewedCommit).slice(0, 7)}` };
+    if (changed.length) return { state: "STALE", detail: `contract source, compiler config or dependencies changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
+    return { state: "SIGNED_OFF", detail: `${rv.kind ? "limited external review (not an audit), " : ""}signed off by ${rv.reviewer} on ${so.date} at ${String(rv.reviewedCommit).slice(0, 7)}; source, compiler config and lockfile unchanged since` };
   }
   if (rv.status === "WAIVED") {
     const w = rv.ownerWaiver ?? {};

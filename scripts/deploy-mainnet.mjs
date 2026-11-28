@@ -7,7 +7,7 @@
 import { createPublicClient, createWalletClient, http, getAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS } from "../packages/chain/dist/index.js";
-import { loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256, exposureCaps } from "./lib/common.mjs";
+import { loadArtifact, buildInfo, gitCommit, writeJson, readJson, log, fail, sha256, exposureCaps, runtimeMatchesArtifact } from "./lib/common.mjs";
 import { mainnetReadiness, authorisationPhrase } from "./prepare-mainnet.mjs";
 
 const broadcast = process.argv.includes("--broadcast");
@@ -48,11 +48,13 @@ const code = await pub.getCode({ address: rc.contractAddress });
 const read = (functionName) => pub.readContract({ address: rc.contractAddress, abi: orders.abi, functionName });
 const [token, capOrder, capTotal, liabilities] = await Promise.all([read("paymentToken"), read("maxOrderDeposit"), read("maxTotalLiabilities"), read("totalLiabilities")]);
 if (!code || code === "0x" || token.toLowerCase() !== MAINNET_QUSDC_ADDRESS.toLowerCase() || capOrder !== caps.args[0] || capTotal !== caps.args[1] || liabilities !== 0n) fail(`Post-deploy verification failed (${hash})`);
+const bytecodeCheck = runtimeMatchesArtifact(code, orders);
+if (!bytecodeCheck.match) fail(`Deployed bytecode does not match the reviewed build (${hash}): ${bytecodeCheck.reason}`);
 const bi = await buildInfo();
 await writeJson("packages/chain/deployments/mainnet.json", {
   environment: "mainnet", chainId: 1990, status: "DEPLOYED", contractAddress: getAddress(rc.contractAddress), paymentToken: MAINNET_QUSDC_ADDRESS,
   paymentTokenKind: "QUSDC (bridged USDC on QIE)", deploymentTransaction: hash, deploymentBlock: Number(rc.blockNumber), tokenDeploymentTransaction: null,
-  sourceCommit: sha, compilerVersion: bi.solcVersion, optimizer: bi.optimizer, evmVersion: bi.evmVersion, abiSha256: bi.abiSha256, runtimeBytecodeSha256: sha256(code),
+  sourceCommit: sha, compilerVersion: bi.solcVersion, optimizer: bi.optimizer, evmVersion: bi.evmVersion, abiSha256: bi.abiSha256, runtimeBytecodeSha256: sha256(code), runtimeMatchesArtifact: true,
   constructorArgs: [MAINNET_QUSDC_ADDRESS, ...caps.args.map(String)], maxOrderDeposit: String(caps.args[0]), maxTotalLiabilities: String(caps.args[1]), sourceVerification: "NOT_RUN", deployedAt: new Date().toISOString(), rpcUrl: rpc, canary: "NOT_RUN",
   notes: "Deployed under explicit authorisation. Public checkout stays disabled until verification and the canary pass.",
 });

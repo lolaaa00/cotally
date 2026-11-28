@@ -1,25 +1,72 @@
 {
-  "status": "PENDING_OWNER_DECISION",
-  "pendingReason": "The external review has no recorded findings, reviewed commit or sign-off covering contract security; Mainnet needs either the reviewer's sign-off or the owner's written waiver.",
+  "status": "SIGNED_OFF",
+  "kind": "Limited, AI-assisted external contract security review. Not a professional security audit or formal verification.",
   "reviewer": "ometere123",
-  "reviewerAccess": "Accepted the private-repository invitation; listed as a collaborator with write access (checked via the GitHub API on 2026-11-28).",
-  "reportedActivities": {
-    "source": "project owner, in chat, 2026-11-28",
-    "ownerWords": "He has already conducted external product, competitive, architectural and technical reviews with AI assistance. He does not intend to perform implementation, contribute code, create commits, open pull requests or participate directly in repository development.",
-    "aiAssisted": true
+  "reviewerAccess": "Repository collaborator (accepted invitation; checked via the GitHub API on 2026-11-28).",
+  "provenance": "Review text supplied by the project owner in chat on 2026-11-28. The reviewer has not posted it in the repository; the record below reproduces its substance, not a signature.",
+  "date": "2026-11-28",
+  "reviewedCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "reviewedSourceSha256": {
+    "packages/contracts/contracts/CotallyOrders.sol": "8a953f3fbb05bd900011148776066aa40c906a3c555016776447ddf686545fd2"
   },
-  "reviewedCommit": null,
-  "scope": [],
-  "findings": "Not recorded. No review notes, issues, comments or pull-request reviews exist in the repository (checked 2026-11-28).",
-  "limitations": [
-    "This is not a professional security audit.",
-    "No reviewed commit or written findings are recorded, so the review cannot be tied to the code that would be deployed.",
-    "The reviewer's own statement is not on record; the activities above are as reported by the owner."
+  "methodology": "AI-assisted source-code security review; examination of existing findings, exposure-control implementation, contract tests and recorded release evidence.",
+  "scope": [
+    "contract-security",
+    "settlement logic",
+    "access control",
+    "deposit accounting and conservation",
+    "uniform clearing price",
+    "merchant proceeds, rebates and refunds",
+    "reentrancy and duplicate claims",
+    "funding and acceptance deadlines",
+    "immutable exposure caps",
+    "insolvency detection and new-deposit refusal",
+    "QUSDC token dependency",
+    "Mainnet release safeguards"
   ],
-  "signOff": null,
-  "ownerWaiver": null,
-  "howToComplete": {
-    "reviewerSignOff": "Set status SIGNED_OFF, reviewedCommit to the full commit hash reviewed, scope to include \"contract-security\", findings to the reviewer's findings, and signOff to { \"date\": \"YYYY-MM-DD\", \"reviewerWords\": \"<the reviewer's own statement>\" }. Only counts while packages/contracts/contracts is unchanged since reviewedCommit.",
-    "ownerWaiver": "Set status WAIVED and ownerWaiver to { \"decidedAt\": \"YYYY-MM-DD\", \"decidedBy\": \"project owner\", \"ownerWords\": \"<the owner's own words>\" }. A waiver is reported everywhere as 'no independent security review'; it never counts as a review."
-  }
+  "findings": [
+    {
+      "id": "IR-01",
+      "severity": "High",
+      "title": "QUSDC privileged burn authority (F-04)",
+      "disposition": "Residual risk under the owner acceptance; caps and new-deposit refusal reduce exposure but cannot prevent burns or restore funds; claims during a deficit are first come, first served."
+    },
+    {
+      "id": "IR-02",
+      "severity": "Medium",
+      "title": "Merchant non-delivery (F-05)",
+      "disposition": "Keep prominently disclosed."
+    },
+    {
+      "id": "IR-03",
+      "severity": "Medium",
+      "title": "Aggregate capacity exhaustion",
+      "disposition": "Outstanding liabilities can fill the global cap and block new deposits until claims are withdrawn. Monitor capacity, disclose, keep direct claim access. Recorded as F-10."
+    },
+    {
+      "id": "IR-04",
+      "severity": "Low",
+      "title": "Review-to-build binding",
+      "disposition": "Release must verify reviewed source, compiler configuration, pinned dependencies and deployed bytecode together. Implemented: the review gate checks contract source, compiler config and lockfile against the reviewed commit; deployment checks runtime bytecode against the build artifact. Recorded as F-11."
+    }
+  ],
+  "evidenceConsidered": "Project-generated results (53 contract tests, 55 unit tests, 27 lifecycle checks, 13 browser tests, static analysis, Mainnet-fork rehearsal). Not independently reproduced by the reviewer.",
+  "conclusion": "Within the reviewed scope, no additional Critical or High implementation finding beyond the QUSDC issuer burn risk. Exposure controls are meaningful and implemented at contract level.",
+  "signOff": {
+    "date": "2026-11-28",
+    "reviewerWords": "I approve proceeding with an explicitly owner-authorized, controlled, own-funds QIE Mainnet deployment and small-value canary, subject to verification of the reviewed source and deployment artifacts, preservation of the approved exposure caps and continued disclosure of residual risks."
+  },
+  "conditions": [
+    "Explicit owner authorisation for deployment",
+    "Own funds only for the canary",
+    "Verify reviewed source and deployment artifacts",
+    "Keep the approved caps (50 / 200 QUSDC)",
+    "Keep residual risks disclosed",
+    "Public customer checkout disabled until source verification and the settlement, rebate and refund canaries pass and the owner separately approves the remaining risks"
+  ],
+  "limitations": [
+    "Not a professional security audit, formal verification, guarantee of safety or unrestricted approval for customer funds.",
+    "AI-assisted.",
+    "Test results were not independently reproduced."
+  ]
 }

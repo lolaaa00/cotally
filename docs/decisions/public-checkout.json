@@ -1,0 +1,11 @@
+{
+  "status": "NOT_APPROVED",
+  "requires": [
+    "Mainnet contract source verified on the explorer",
+    "Own-funds canary PASS (settlement, rebates, both refund paths, exact reconciliation)",
+    "Owner approval of the remaining risks: QUSDC issuer burn (F-04/IR-01), non-delivery (F-05/IR-02), global capacity exhaustion (F-10/IR-03), no professional audit"
+  ],
+  "ownerWords": null,
+  "approvedAt": null,
+  "note": "Condition from the external review of 2026-11-28. Until APPROVED, production Pages is a read-only Mainnet preview."
+}

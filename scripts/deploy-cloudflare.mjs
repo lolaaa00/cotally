@@ -1,8 +1,8 @@
 // npm run deploy:api | deploy:pages — deploy non-financial infrastructure to Cloudflare (Workers, D1, Pages; free tier).
 // Auth: CLOUDFLARE_API_TOKEN (+ CLOUDFLARE_ACCOUNT_ID), or an existing `wrangler login` session on this machine.
 // Environment is explicit: COTALLY_ENV=production (QIE Mainnet 1990) or COTALLY_ENV=testnet. Nothing defaults silently.
-// Production needs a receipt-verified Mainnet manifest. Public checkout is enabled only when the canary is PASS;
-// before that the site is a read-only Mainnet preview.
+// Production needs a receipt-verified Mainnet manifest. Public checkout is enabled only when the canary is PASS and
+// docs/decisions/public-checkout.json is APPROVED in the owner's words; before that the site is a read-only preview.
 // Flags: --create-d1   create the D1 database if it does not exist (only with owner approval).
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -34,7 +34,9 @@ if (!tokenAuth && !oauth) {
 
 const manifest = await readJson(`packages/chain/deployments/${production ? "mainnet" : "testnet"}.json`);
 if (production && (manifest?.status !== "DEPLOYED" || manifest.chainId !== 1990 || !manifest.contractAddress)) fail("Refusing production deploy: no receipt-verified QIE Mainnet deployment in packages/chain/deployments/mainnet.json.");
-const checkoutEnabled = production && manifest.canary === "PASS";
+const checkoutDecision = await readJson("docs/decisions/public-checkout.json");
+// Reviewer condition: public checkout needs the canary PASS and a separate owner approval of the remaining risks.
+const checkoutEnabled = production && manifest.canary === "PASS" && checkoutDecision?.status === "APPROVED" && Boolean(checkoutDecision.ownerWords);
 const { sha, dirty } = gitCommit();
 if (production && dirty) fail("Refusing production deploy from a dirty working tree.");
 
