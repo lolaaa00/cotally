@@ -4,8 +4,8 @@ import { Providers } from "@/components/providers";
 import { SiteHeader, SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: { default: "COTALLY — Buy together. Unlock better prices.", template: "%s · COTALLY" },
-  description: "Merchant-committed group purchasing with quantity-triggered pricing, individual rebates and self-service refunds, settled on QIE.",
+  title: { default: "COTALLY — Together, we buy better.", template: "%s · COTALLY" },
+  description: "Collective purchasing on QIE: merchants publish discount schedules checked for economic cliffs, buyers unlock one uniform price, and the contract pays exact proceeds, rebates and refunds.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f6f1" };
