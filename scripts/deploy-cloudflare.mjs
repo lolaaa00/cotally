@@ -6,7 +6,7 @@
 // Flags: --create-d1   create the D1 database if it does not exist (only with owner approval).
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, rename } from "node:fs/promises";
 import { loadEnvFile, readJson, r, npxCmd, npmCmd, isWin, writeJson, log, fail, gitCommit } from "./lib/common.mjs";
 
 await loadEnvFile();
@@ -82,10 +82,28 @@ if (target === "api") {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL ?? "",
     NEXT_PUBLIC_MAINNET_CHECKOUT_ENABLED: checkoutEnabled ? "true" : "false",
   };
-  run(npmCmd, ["run", "build", "--workspace=apps/web"], r(), env);
-  // The static bundle must not contain local or test configuration.
-  const bundle = capture("grep", ["-rlE", "127\\.0\\.0\\.1:8545|PRIVATE_KEY", "apps/web/out"], r()).stdout.trim();
-  if (production && bundle) fail(`Production bundle contains local/test configuration: ${bundle.split("\n").slice(0, 3).join(", ")}`);
+  // Next.js loads apps/web/.env.local (local dev chain settings written by deploy-local). Keep it out of production builds.
+  const envLocal = r("apps/web/.env.local");
+  const parked = `${envLocal}.parked-by-deploy`;
+  const hasEnvLocal = production && (await readFile(envLocal, "utf8").then(() => true, () => false));
+  if (hasEnvLocal) await rename(envLocal, parked);
+  try {
+    run(npmCmd, ["run", "build", "--workspace=apps/web"], r(), env);
+  } finally {
+    if (hasEnvLocal) await rename(parked, envLocal);
+  }
+  if (production) {
+    // Production CSP: drop the local chain and local API from connect-src.
+    const headersPath = r("apps/web/out/_headers");
+    const headers = await readFile(headersPath, "utf8");
+    await writeFile(headersPath, headers.replace(/ http:\/\/127\.0\.0\.1:8545/g, "").replace(/ http:\/\/localhost:8787/g, ""));
+    // The static bundle must not carry local deployment values, keys or local endpoints in its CSP.
+    const local = await readJson("evidence/local/deployment.json");
+    const needles = ["PRIVATE_KEY", "localhost:8787", ...[local?.contractAddress, local?.paymentToken].filter(Boolean).map((a) => a.toLowerCase().slice(2))];
+    const leaks = needles.filter((n) => capture("grep", ["-rliF", n, "apps/web/out"], r()).stdout.trim());
+    if ((await readFile(headersPath, "utf8")).includes("127.0.0.1")) leaks.push("127.0.0.1 in _headers");
+    if (leaks.length) fail(`Production bundle contains local/test configuration: ${leaks.join(", ")}`);
+  }
   const project = process.env.CLOUDFLARE_PAGES_PROJECT || "cotally";
   const projects = capture(npxCmd, ["wrangler", "pages", "project", "list", "--json"], r()).stdout;
   let exists = false;
