@@ -1,6 +1,6 @@
 # Deployment
 
-Release order is mandatory: **local → QIE Testnet 1983 → security gate → explicitly authorised QIE Mainnet 1990 → canary → public checkout.**
+Release order: **local → local Mainnet-fork rehearsal (the owner waived public Testnet on 2026-11-23, `docs/decisions/testnet-waiver.json`) → review record or owner waiver → owner-approved exposure caps → explicitly authorised QIE Mainnet 1990 → source verification → own-funds canary → public checkout.**
 
 ## Local (no accounts needed)
 
@@ -58,28 +58,37 @@ Free-plan budget: the cron runs every 2 minutes (720 runs/day). Each run makes �
 
 ## Mainnet (gated, never automatic)
 
+Everything below runs on the owner's machine. The deployer key lives only in the git-ignored `.env`; no step prints it.
+
+1. **Decisions recorded in the repo.** `docs/decisions/exposure-caps.json` must be `APPROVED` (the caps are immutable constructor arguments) and `docs/decisions/independent-review.json` must be `SIGNED_OFF` or `WAIVED` in the owner's own words. A waiver is reported everywhere as "no independent security review".
+2. **Read-only checks.** `npm run prepare:mainnet` (chain 1990, QUSDC code and decimals, compiler settings, gas estimate with the real constructor arguments, deployer balance, clean commit, local gate, findings, review and caps). `npm run deploy:mainnet` without flags is a dry run that prints the exact phrase.
+3. **Broadcast.** From a clean tree:
+
 ```bash
-MAINNET_DEPLOYER_ADDRESS=0x... npm run prepare:mainnet   # read-only: chain, QUSDC code/decimals, gas estimate, findings, Testnet evidence
-npm run deploy:mainnet                                   # dry run; prints the exact authorisation phrase
+MAINNET_DEPLOY_AUTHORIZATION='I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=<caps> maxTotalLiabilities=<caps> signer=<address> commit=<sha>' npm run deploy:mainnet -- --broadcast
 ```
 
-Broadcasting additionally requires:
+The script writes the transaction hash to `evidence/mainnet/deploy-broadcast.json` immediately, waits for the receipt, checks bytecode, `paymentToken()`, both caps and zero liabilities, then writes `packages/chain/deployments/mainnet.json`. If it stops after broadcasting, reconcile that hash; do not deploy again.
 
-- `--broadcast`
-- `QIE_MAINNET_DEPLOYER_PRIVATE_KEY` for that single invocation (a fresh, dedicated deployer)
-- a clean tree
-- readiness `MAINNET_CANDIDATE`
-- `MAINNET_DEPLOY_AUTHORIZATION` equal to `I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 signer=<address> commit=<sha>`
+4. **Source verification.** `node scripts/verify-testnet.mjs --mainnet` (Blockscout standard-JSON at mainnet.qie.digital).
 
-The constructor argument is the official QUSDC only. MockQUSDC is never deployed to 1990.
+### Mainnet canary (own funds, team-operated)
 
-### Mainnet canary (own funds, after deployment)
+`npm run canary:mainnet` uses three project wallets from `.env`: the deployer as merchant, plus `CANARY_BUYER_1_PRIVATE_KEY` and `CANARY_BUYER_2_PRIVATE_KEY`. Each needs a little QIE for gas, and each buyer needs 0.20 QUSDC. Without flags it prints balances, readiness and the exact `MAINNET_CANARY_AUTHORIZATION` phrase (it binds the contract, the three addresses and a 0.40 QUSDC ceiling). With `--broadcast` and the phrase it runs:
 
-1. Verify the source: `node scripts/verify-testnet.mjs --mainnet`.
-2. Build the frontend with `NEXT_PUBLIC_MAINNET_ORDERS_ADDRESS` set and `NEXT_PUBLIC_MAINNET_CHECKOUT_ENABLED=false`. Run it locally.
-3. Accepted-order path: create a 1 to 2 unit order priced at 0.10 QUSDC with one tier. Join it from two of your own wallets until it sells out, accept, withdraw the proceeds, then claim the rebates.
-4. Failed-order path: create a second order and join it below the minimum. After the deadline, claim the refund.
-5. Record every transaction hash plus the before and after QUSDC balances in `evidence/mainnet/canary.json`. Set `canary: "PASS"` in the manifest **only** if every balance reconciles exactly.
-6. Only then deploy production Pages with `COTALLY_ENV=production`. The script refuses unless the canary is PASS.
+- an accepted order (two buyers, sells out, 0.10 → 0.08, merchant 0.16, rebates 0.02 each),
+- a failed-minimum order and a failed-acceptance order with refunds,
+- read-only checks that duplicate claims and late acceptance are refused,
 
-There is no rollback for an immutable contract. A frontend rollback changes only the UI.
+then reconciles every QUSDC balance exactly and writes `evidence/mainnet/canary.json`. Only a full PASS sets `canary: "PASS"` in the manifest. Net cost: about 0.16 QUSDC moves from the buyers to the merchant wallet (both team wallets), plus gas. The same script passed on a local chain-1990 fork (`evidence/mainnet/canary-fork-rehearsal.json`, `FORK_PASS`; not Mainnet transactions).
+
+### Hosting (Cloudflare free tier)
+
+```bash
+COTALLY_ENV=production npm run deploy:api -- --create-d1     # D1 cotally-mainnet + migrations + Worker + random RATE_LIMIT_SALT secret
+NEXT_PUBLIC_API_BASE_URL=https://cotally-api-mainnet.<sub>.workers.dev COTALLY_ENV=production npm run deploy:pages
+```
+
+Auth is an existing `npx wrangler login` session or a scoped API token. Production refuses to run without a receipt-verified Mainnet manifest or from a dirty tree. The production build hides Testnet and local chains. Checkout is enabled only when the manifest says `canary: "PASS"`; before that the site is a read-only Mainnet preview. Redeploying Pages with checkout disabled is the UI rollback; it never affects funds or claims, which stay available directly on the contract.
+
+There is no rollback for an immutable contract.
