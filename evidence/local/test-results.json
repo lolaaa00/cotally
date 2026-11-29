@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T16:21:13.569Z",
+  "generatedAt": "2026-11-29T19:14:40.982Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "bb1827e8530d11da6460afd7498e238bc1ec76de",
+  "sourceCommit": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 27,
+      "durationSec": 37,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 46,
+      "durationSec": 33,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 63,
+      "durationSec": 28,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 49,
+      "durationSec": 16,
       "counts": {
         "vitestPassed": 55
       }
@@ -53,7 +53,7 @@
       "command": "npm run test:integration",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 7,
+      "durationSec": 6,
       "counts": {
         "lifecycleChecksPassed": 27,
         "lifecycleChecks": 27,
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 17,
+      "durationSec": 12,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 122,
+      "durationSec": 67,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-29T16:19:14.348Z",
-    "duration": 119150.89199999999,
+    "startTime": "2026-11-29T19:13:35.330Z",
+    "duration": 65602.86600000001,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T17:08:41.476Z",
+  "generatedAt": "2026-11-29T19:16:55.586Z",
   "readOnly": true,
   "status": "MAINNET_CANDIDATE",
   "rpc": "https://rpc1mainnet.qie.digital/",
@@ -131,12 +131,12 @@
     {
       "id": "deployer-gas-balance",
       "status": "PASS",
-      "detail": "deployer 0xf57274fB569327135D88CE6F0e024Fcaf487a638 holds 0.8 QIE"
+      "detail": "deployer 0xf57274fB569327135D88CE6F0e024Fcaf487a638 holds 0.696422383 QIE"
     },
     {
       "id": "source-commit",
       "status": "PASS",
-      "detail": "commit fbe2067703d50d55023023ac988620500c5cabca"
+      "detail": "commit e23cf9f9a53fc89e8de716b8afab2460f868a81f"
     },
     {
       "id": "no-open-critical-high",
@@ -146,17 +146,17 @@
     {
       "id": "testnet-verified",
       "status": "WAIVED",
-      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at 155006b4baf30c05446222d945dabd89bbdecbfa"
+      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at e23cf9f9a53fc89e8de716b8afab2460f868a81f"
     },
     {
       "id": "local-gate",
       "status": "PASS",
-      "detail": "full local gate at 155006b4baf30c05446222d945dabd89bbdecbfa"
+      "detail": "full local gate at e23cf9f9a53fc89e8de716b8afab2460f868a81f"
     },
     {
       "id": "mainnet-manifest-clean",
       "status": "PASS",
-      "detail": "mainnet manifest status NOT_DEPLOYED"
+      "detail": "mainnet manifest status DEPLOYED"
     },
     {
       "id": "no-mock-on-mainnet",
@@ -169,6 +169,6 @@
       "detail": "limited external review (not an audit), signed off by ometere123 on 2026-11-28 at 9f78db3; source, compiler config and lockfile unchanged since"
     }
   ],
-  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=fbe2067703d50d55023023ac988620500c5cabca",
+  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=e23cf9f9a53fc89e8de716b8afab2460f868a81f",
   "bytecodeNote": "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit."
 }

@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-29T16:37:04.691Z",
-  "sourceCommit": "062b9fec3116f254361c37a6fbb695e12f24629b",
-  "workingTreeClean": false,
+  "generatedAt": "2026-11-29T19:16:56.698Z",
+  "sourceCommit": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
+  "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
     "TESTNET_READY",
@@ -12,9 +12,7 @@
   ],
   "overall": "SUBMISSION_READY",
   "blocked": [],
-  "notRun": [
-    "ci.remote"
-  ],
+  "notRun": [],
   "checks": [
     {
       "id": "local.build",
@@ -70,7 +68,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD 062b9fec3116f254361c37a6fbb695e12f24629b; code changed since: none"
+      "detail": "tested e23cf9f9a53fc89e8de716b8afab2460f868a81f; HEAD e23cf9f9a53fc89e8de716b8afab2460f868a81f; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -134,7 +132,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at bb1827e8530d11da6460afd7498e238bc1ec76de"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at e23cf9f9a53fc89e8de716b8afab2460f868a81f"
     },
     {
       "id": "mainnet.readiness",
@@ -175,9 +173,9 @@
     {
       "id": "ci.remote",
       "description": "GitHub Actions run completed successfully for the current code",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46280462574 tested e0bed4f; code changed since: scripts/preflight.mjs, scripts/release-report.mjs"
+      "detail": "https://github.com/lolaaa00/cotally/actions/runs/46299437239 (commit e23cf9f)"
     },
     {
       "id": "docs.README.md",
@@ -218,7 +216,7 @@
   "waivedGates": [
     {
       "gate": "TESTNET_VERIFIED",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at bb1827e8530d11da6460afd7498e238bc1ec76de",
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at e23cf9f9a53fc89e8de716b8afab2460f868a81f",
       "record": "docs/decisions/testnet-waiver.json"
     }
   ]

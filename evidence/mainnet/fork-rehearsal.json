@@ -1,13 +1,13 @@
 {
   "environment": "local anvil fork of QIE Mainnet (chain id 31337 locally)",
   "notMainnet": true,
-  "sourceCommit": "bb1827e8530d11da6460afd7498e238bc1ec76de",
+  "sourceCommit": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
   "workingTreeDirty": false,
-  "startedAt": "2026-11-29T16:21:15.358Z",
+  "startedAt": "2026-11-29T19:14:42.832Z",
   "upstream": "https://rpc2mainnet.qie.digital/",
   "fork": {
-    "block": "12261551",
-    "blockHash": "0xbcf3aae41e69b3ab4c9a8ac2b7268e2c62bd1fccf2196b27c2165a0017beaf04",
+    "block": "12264423",
+    "blockHash": "0xa15c48472e28151119d70efda8bfc076302c2537a64f93ea77c180e304827cb5",
     "qusdcRuntimeSha256": "ecca98870336cea4f18925b20abc5a16ef0fc3dd214273f01aa01e22f7a024d9"
   },
   "deployment": {
@@ -265,7 +265,7 @@
         "functionName": "approve",
         "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
         "hash": "0x8b0ef3ba933beabccbeb1cd7ba59de8b29eede12c8145af282c17724875e1d3d",
-        "blockNumber": "12261556",
+        "blockNumber": "12264428",
         "status": "success",
         "gasUsed": "46961"
       },
@@ -274,7 +274,7 @@
         "functionName": "approve",
         "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
         "hash": "0xfde7570671da4fdf749965550b9c88ca9e60343b96a5fedd299fc3cf33ba354e",
-        "blockNumber": "12261557",
+        "blockNumber": "12264429",
         "status": "success",
         "gasUsed": "46961"
       },
@@ -283,7 +283,7 @@
         "functionName": "approve",
         "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
         "hash": "0x4e68632bbd945007b6bc261dc113c7e30d5cbb09c8c353fe35490fb27099dbb9",
-        "blockNumber": "12261558",
+        "blockNumber": "12264430",
         "status": "success",
         "gasUsed": "46961"
       },
@@ -291,8 +291,8 @@
         "label": "T-01: createOrder",
         "functionName": "createOrder",
         "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-        "hash": "0x96dcbb5c09b58d0f12021900d51a48f5175fa23747b065e7d0b41a53fc80750b",
-        "blockNumber": "12261559",
+        "hash": "0x2fa8c0779d847ac3a047033045f87e70fdc40044cb19d8106e438a62d3336782",
+        "blockNumber": "12264431",
         "status": "success",
         "gasUsed": "218472"
       },
@@ -301,7 +301,7 @@
         "functionName": "joinOrder",
         "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
         "hash": "0x2d3ef7c03ea52511633348a333510a858cc63e4af808fc9a9a12127e4f24d7f9",
-        "blockNumber": "12261560",
+        "blockNumber": "12264432",
         "status": "success",
         "gasUsed": "173531"
       },
@@ -310,7 +310,7 @@
         "functionName": "joinOrder",
         "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
         "hash": "0x27b102ad9878e78b175df31c4f920ed3b119e8aadb231ea1eeefaccca603fca2",
-        "blockNumber": "12261561",
+        "blockNumber": "12264433",
         "status": "success",
         "gasUsed": "122231"
       },
@@ -319,7 +319,7 @@
         "functionName": "joinOrder",
         "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
         "hash": "0x363528fa28890c8f663460c2c24b4c3c0ea45f6c969139ab9ba607de93aa3335",
-        "blockNumber": "12261562",
+        "blockNumber": "12264434",
         "status": "success",
         "gasUsed": "122231"
       },
@@ -328,7 +328,7 @@
         "functionName": "acceptOrder",
         "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
         "hash": "0x04421dc8bc87228a37be6973762527e5c0e08a923880952c5004fdffbd016d8c",
-        "blockNumber": "12261563",
+        "blockNumber": "12264435",
         "status": "success",
         "gasUsed": "71940"
       },
@@ -337,7 +337,7 @@
         "functionName": "claimMerchantProceeds",
         "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
         "hash": "0x33dedff2acab164c966b9ac9c84bcc17a1090d9a2dda36289fd340bb350e237f",
-        "blockNumber": "12261564",
+        "blockNumber": "12264436",
         "status": "success",
         "gasUsed": "98870"
       },
@@ -346,7 +346,7 @@
         "functionName": "claimRebate",
         "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
         "hash": "0x31f80868a2c3fa44ab5ccb55d630c38a0b6908c202650377230ae896d0b7af53",
-        "blockNumber": "12261565",
+        "blockNumber": "12264437",
         "status": "success",
         "gasUsed": "66812"
       },
@@ -355,7 +355,7 @@
         "functionName": "claimRebate",
         "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
         "hash": "0xcccf105d5609a42c2db429b21d7e0bd636e981c42a9856dad0a3affc2b2d961d",
-        "blockNumber": "12261566",
+        "blockNumber": "12264438",
         "status": "success",
         "gasUsed": "66812"
       },
@@ -364,7 +364,7 @@
         "functionName": "claimRebate",
         "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
         "hash": "0xb57a1e545e77c0a009893706ade144778892e8f790186b7d7ed829c3a1de44b6",
-        "blockNumber": "12261567",
+        "blockNumber": "12264439",
         "status": "success",
         "gasUsed": "57212"
       },
@@ -372,8 +372,8 @@
         "label": "T-02: createOrder",
         "functionName": "createOrder",
         "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-        "hash": "0xae4a46e61572dfff833fb3a9264a076962c3a9b59b88c410fccd5106bf8fb365",
-        "blockNumber": "12261568",
+        "hash": "0x3d08ecc64001868d95039b2c239ee46dc3944f7f88983dd421f8e786de78af9f",
+        "blockNumber": "12264440",
         "status": "success",
         "gasUsed": "175853"
       },
@@ -382,7 +382,7 @@
         "functionName": "joinOrder",
         "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
         "hash": "0x08272191f333cdb15f779929bf705a9a1e22a29619e82df469ef14d26ff75c8c",
-        "blockNumber": "12261569",
+        "blockNumber": "12264441",
         "status": "success",
         "gasUsed": "173531"
       },
@@ -391,7 +391,7 @@
         "functionName": "joinOrder",
         "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
         "hash": "0xc4b0b1928c3b6164c4622a97e3aa959b6b0c2ef101629cb4e54a0741709fa114",
-        "blockNumber": "12261570",
+        "blockNumber": "12264442",
         "status": "success",
         "gasUsed": "122231"
       },
@@ -399,17 +399,17 @@
         "label": "T-03: createOrder",
         "functionName": "createOrder",
         "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-        "hash": "0x9985bf2f7b20686c3362b8663b94e2b87bc77f5b8cba08df1e6944c23c907a01",
-        "blockNumber": "12261571",
+        "hash": "0x4e532d03821c6443e3ad222b1f5de2bde0362f1c5297a95c8d447a5daa42afd2",
+        "blockNumber": "12264443",
         "status": "success",
-        "gasUsed": "175853"
+        "gasUsed": "175841"
       },
       {
         "label": "T-03: buyer C joins 2",
         "functionName": "joinOrder",
         "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
         "hash": "0x8a44403bbe28d1c5d86d3d2bc1ae6a99fa409a87ebde11ff04205a64576c32ad",
-        "blockNumber": "12261572",
+        "blockNumber": "12264444",
         "status": "success",
         "gasUsed": "139331"
       },
@@ -418,7 +418,7 @@
         "functionName": "claimRefund",
         "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
         "hash": "0x045112394059933af466d87c89381e7bccc2622aad555e8457c20b3f7c2b7f70",
-        "blockNumber": "12261574",
+        "blockNumber": "12264446",
         "status": "success",
         "gasUsed": "84295"
       },
@@ -427,7 +427,7 @@
         "functionName": "claimRefund",
         "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
         "hash": "0xe7116840a4d1ffe32f19ba3172e74cf3a05834b4b4debfaebaf9467caa14bbd5",
-        "blockNumber": "12261575",
+        "blockNumber": "12264447",
         "status": "success",
         "gasUsed": "67195"
       },
@@ -436,7 +436,7 @@
         "functionName": "claimRefund",
         "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
         "hash": "0xf0bcd7b58eff180d8bb422917c73b8f83e00defa805f6c08991c4444e8085011",
-        "blockNumber": "12261577",
+        "blockNumber": "12264449",
         "status": "success",
         "gasUsed": "76902"
       }
@@ -507,5 +507,5 @@
     "approved": true
   },
   "status": "PASS",
-  "finishedAt": "2026-11-29T16:21:42.497Z"
+  "finishedAt": "2026-11-29T19:15:11.686Z"
 }

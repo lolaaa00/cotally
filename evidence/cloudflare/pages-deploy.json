@@ -1,13 +1,13 @@
 {
   "status": "DEPLOYED",
   "env": "production",
-  "url": "https://6cb41c06.cotally.pages.dev",
+  "url": "https://e72afea0.cotally.pages.dev",
   "productionUrl": "https://cotally.pages.dev",
   "probe": {
     "http": 200
   },
   "checkoutEnabled": true,
   "contract": "0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
-  "sourceCommit": "062b9fec3116f254361c37a6fbb695e12f24629b",
-  "deployedAt": "2026-11-29T16:36:30.984Z"
+  "sourceCommit": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
+  "deployedAt": "2026-11-29T19:16:01.387Z"
 }

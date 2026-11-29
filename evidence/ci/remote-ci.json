@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "provider": "GitHub Actions",
-  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46280462574",
-  "runId": 46280462574,
+  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46299437239",
+  "runId": 46299437239,
   "attempt": 1,
-  "headSha": "e0bed4f311848aea1ed3cd85a080364596bea44f",
+  "headSha": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
   "conclusion": "success",
   "jobs": {
     "quality (ubuntu-latest)": "success",
@@ -14,6 +14,6 @@
     "e2e (ubuntu, local chain)": "success",
     "release preflight (no secrets)": "success"
   },
-  "notes": "Commit after the Mainnet deployment and canary. The release preflight job succeeds when it produces its report.",
+  "notes": "Final public-repository cleanup commit. The release preflight job succeeds when it produces its report.",
   "recordedAt": "2026-11-29"
 }
