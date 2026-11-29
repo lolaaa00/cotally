@@ -1,0 +1,340 @@
+/*
+ * COTALLY design system v2 ("More together. Less per person.")
+ * Scoped under .cot so it can be previewed on /design without touching existing pages.
+ *
+ * Two section tones alternate through every page:
+ *   .tone-night  cinematic: night plum, glow, grain. Always dark.
+ *   .tone-ivory  editorial: warm ivory paper. In dark mode it becomes "dusk paper", a warm low-light
+ *                tone, so the rhythm survives without blinding the reader.
+ * Light/dark still follows the system setting exactly as today (the .dark class on <html>).
+ */
+
+.cot {
+  /* Brand palette */
+  --night-950: #0e0a13;
+  --night-900: #141019;
+  --night-800: #211b2d; /* aubergine */
+  --night-700: #2d2540;
+  --night-600: #3d3354;
+  --ivory-50: #fbfaf6;
+  --ivory-100: #f7f5ef;
+  --ivory-200: #eeeadf;
+  --ivory-300: #ded7c6;
+  --ink: #1b1622;
+  --ink-soft: #4a4357;
+  --citrus: #d8f36a;
+  --citrus-deep: #b9d63a;
+  --lilac: #b8a4f7;
+  --lilac-deep: #5b3fd0;
+  --violet: #7b5cff;
+  --cobalt: #3d5afe;
+  --coral: #ff8a6b;
+  --coral-deep: #b4401f;
+  --mint: #dcebe2;
+  --mint-deep: #23704b;
+  --risk: #ff6b6b;
+  --risk-deep: #b3261e;
+  --dusk-paper: #221d1a;
+  --dusk-paper-2: #2b2521;
+
+  /* Type */
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-cinematic: 1200ms;
+
+  /* Shape */
+  --r-control: 10px;
+  --r-card: 18px;
+  --r-panel: 32px;
+  --r-pill: 999px;
+
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Section tones (semantic tokens) ---------- */
+.cot .tone-night,
+.cot.tone-night {
+  --bg: var(--night-900);
+  --surface: var(--night-800);
+  --surface-2: var(--night-700);
+  --fg: var(--ivory-100);
+  --fg-muted: #b9b1c8;
+  --line: rgb(247 245 239 / 0.12);
+  --accent: var(--citrus);
+  --accent-fg: var(--ink);
+  --collective: var(--lilac);
+  --positive: #9fe0bb;
+  --attention: var(--coral);
+  --danger: var(--risk);
+  background: var(--bg);
+  color: var(--fg);
+}
+.cot .tone-ivory,
+.cot.tone-ivory {
+  --bg: var(--ivory-100);
+  --surface: var(--ivory-50);
+  --surface-2: var(--ivory-200);
+  --fg: var(--ink);
+  --fg-muted: var(--ink-soft);
+  --line: rgb(27 22 34 / 0.12);
+  --accent: var(--ink);
+  --accent-fg: var(--citrus);
+  --collective: var(--lilac-deep);
+  --positive: var(--mint-deep);
+  --attention: var(--coral-deep);
+  --danger: var(--risk-deep);
+  background: var(--bg);
+  color: var(--fg);
+}
+.dark .cot .tone-ivory,
+.dark .cot.tone-ivory {
+  --bg: var(--dusk-paper);
+  --surface: var(--dusk-paper-2);
+  --surface-2: #352e29;
+  --fg: #f3ede2;
+  --fg-muted: #c4b9aa;
+  --line: rgb(243 237 226 / 0.12);
+  --accent: var(--citrus);
+  --accent-fg: var(--ink);
+  --collective: var(--lilac);
+  --positive: #9fe0bb;
+  --attention: var(--coral);
+  --danger: var(--risk);
+}
+
+/* ---------- Atmosphere: art-directed gradients and grain ---------- */
+.cot .atmo-night {
+  background:
+    radial-gradient(60% 55% at 78% 18%, rgb(123 92 255 / 0.45), transparent 70%),
+    radial-gradient(45% 45% at 12% 85%, rgb(61 90 254 / 0.32), transparent 70%),
+    radial-gradient(30% 30% at 62% 70%, rgb(216 243 106 / 0.14), transparent 70%),
+    radial-gradient(40% 40% at 30% 20%, rgb(255 138 107 / 0.12), transparent 70%),
+    var(--night-900);
+}
+.cot .atmo-ivory {
+  background:
+    radial-gradient(50% 60% at 90% 0%, rgb(184 164 247 / 0.28), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(216 243 106 / 0.22), transparent 70%),
+    var(--bg);
+}
+.cot .grain {
+  position: relative;
+  isolation: isolate;
+}
+.cot .grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.cot .grain > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Type scale ---------- */
+.cot .t-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+.cot .t-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+.cot .t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.cot .t-h3 {
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cot .t-lead {
+  font-size: clamp(1.15rem, 1.6vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.cot .t-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.cot .t-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.cot .t-price {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cot em,
+.cot .t-italic {
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* ---------- Components ---------- */
+.cot .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: 1rem;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  outline-offset: 3px;
+}
+.cot .btn:focus-visible {
+  outline: 2px solid var(--collective);
+}
+.cot .btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 0 0 0 rgb(216 243 106 / 0);
+}
+.cot .tone-night .btn-primary:hover,
+.cot.tone-night .btn-primary:hover {
+  box-shadow: 0 10px 40px -8px rgb(216 243 106 / 0.55);
+  transform: translateY(-2px);
+}
+.cot .tone-ivory .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -12px rgb(27 22 34 / 0.45);
+}
+.cot .btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+.cot .btn-ghost:hover {
+  background: var(--surface-2);
+}
+.cot .btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cot .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+}
+.cot .chip-open { color: var(--collective); border-color: color-mix(in srgb, var(--collective) 45%, transparent); }
+.cot .chip-settled { color: var(--positive); border-color: color-mix(in srgb, var(--positive) 45%, transparent); }
+.cot .chip-attention { color: var(--attention); border-color: color-mix(in srgb, var(--attention) 45%, transparent); }
+.cot .chip-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.cot .chip-unlock { background: var(--citrus); color: var(--ink); border-color: transparent; }
+
+.cot .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.cot .product-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+.cot .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -30px rgb(20 16 25 / 0.55);
+}
+.cot .product-card .media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.cot .product-card .media > * {
+  transition: transform var(--dur-cinematic) var(--ease-out);
+}
+.cot .product-card:hover .media > * {
+  transform: scale(1.04);
+}
+
+.cot .meter {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.cot .meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lilac), var(--citrus));
+  transform-origin: left;
+  animation: cot-fill var(--dur-cinematic) var(--ease-out) both;
+}
+
+/* ---------- Motion ---------- */
+@keyframes cot-fill {
+  from { transform: scaleX(0); }
+}
+@keyframes cot-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes cot-drop {
+  0% { transform: translateY(-0.35em); opacity: 0; }
+  60% { transform: translateY(0.05em); opacity: 1; }
+  100% { transform: translateY(0); }
+}
+.cot .rise { animation: cot-rise var(--dur-slow) var(--ease-out) both; }
+.cot .price-drop { display: inline-block; animation: cot-drop var(--dur-slow) var(--ease-spring) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cot *,
+  .cot *::before,
+  .cot *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
