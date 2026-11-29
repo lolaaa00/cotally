@@ -2,7 +2,7 @@
 
 **COTALLY turns individual demand into commercially sustainable collective discounts.** Merchants design a quantity-discount schedule that Cotally checks for economic cliffs, commit the terms immutably on QIE, and let buyers unlock one uniform price with verifiable proceeds, individual rebates and refunds when an order fails.
 
-Track: Commerce & Real World. Repository: https://github.com/lolaaa00/cotally (private until the owner makes it public for judging).
+Track: Commerce & Real World. Repository: https://github.com/lolaaa00/cotally (public).
 
 | | Status on 28 November 2026 |
 |---|---|

@@ -7,7 +7,7 @@
 | Field | Value |
 |---|---|
 | Track | Commerce & Real World |
-| GitHub repository | https://github.com/lolaaa00/cotally (private; the owner decides when to make it public for judges) |
+| GitHub repository | https://github.com/lolaaa00/cotally (public) |
 | Live demo URL | https://cotally.pages.dev (QIE Mainnet only; checkout open since 29 Nov within the 50 / 200 QUSDC caps) |
 | Deployed contract address (QIE Mainnet 1990) | `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified: https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract; deployment tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f`, block 12238485) |
 | Deadline | 23:59 CET, 30 November 2026 |
