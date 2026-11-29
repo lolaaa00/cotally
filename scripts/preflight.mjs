@@ -81,7 +81,9 @@ if (mainnetVerified && is("cloudflare.pages") && is("cloudflare.api") && pass("d
 
 const blocked = [];
 if (!localReady) blocked.push({ gate: "LOCAL_READY", reason: "Local checks missing, failing or recorded for a different commit", missing: checks.filter((c) => (c.id.startsWith("local.") || c.id === "security.solhint") && c.status !== "PASS").map((c) => c.id), resumeCommand: "npm run test:all && npm run preflight", proofRequired: "evidence/local/test-results.json all PASS for HEAD" });
-if (!testnetVerified)
+// A recorded owner waiver with a current fork rehearsal means the Testnet gate is WAIVED, not passed: it stays out of
+// `achieved` and its checks stay BLOCKED, but it no longer holds the overall status back.
+if (!testnetVerified && !waiver.waived)
   blocked.push({
     gate: "TESTNET_VERIFIED",
     reason: [!is("testnet.rpc") ? "QIE Testnet RPC unreachable from this machine at last probe" : null, "No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist"].filter(Boolean).join("; "),
@@ -105,6 +107,8 @@ const status = releaseStatusSchema.parse({
   notRun,
   checks,
 });
+// Recorded owner waivers (not passes). Added after validation so the shared schema stays unchanged.
+status.waivedGates = !testnetVerified && waiver.waived ? [{ gate: "TESTNET_VERIFIED", detail: waiver.detail, record: "docs/decisions/testnet-waiver.json" }] : [];
 await writeJson("evidence/release-status.json", status);
 
 const inventory = [

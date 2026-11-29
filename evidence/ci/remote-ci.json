@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "provider": "GitHub Actions",
-  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46165075468",
-  "runId": 46165075468,
+  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46280462574",
+  "runId": 46280462574,
   "attempt": 1,
-  "headSha": "d36cdf5b4b40d70192b6a93f15d7320175d21422",
+  "headSha": "e0bed4f311848aea1ed3cd85a080364596bea44f",
   "conclusion": "success",
   "jobs": {
     "quality (ubuntu-latest)": "success",
@@ -14,6 +14,6 @@
     "e2e (ubuntu, local chain)": "success",
     "release preflight (no secrets)": "success"
   },
-  "notes": "First pushed commit containing the exposure-cap contract change. The release preflight job succeeds when it produces its report; that report was BLOCKED (owner decisions pending). Later commits only change docs, decisions, evidence and the canary script until CI runs again.",
-  "recordedAt": "2026-11-28"
+  "notes": "Commit after the Mainnet deployment and canary. The release preflight job succeeds when it produces its report.",
+  "recordedAt": "2026-11-29"
 }

@@ -11,6 +11,7 @@ const lines = [
   `Generated ${s.generatedAt} from \`evidence/release-status.json\` · commit \`${s.sourceCommit}\`${s.workingTreeClean ? "" : " (uncommitted changes present)"}`,
   "",
   `**Overall:** ${s.overall} · **Achieved gates:** ${s.achieved.join(", ") || "none"}`,
+  ...(s.waivedGates?.length ? ["", ...s.waivedGates.map((w) => `**Waived (not passed):** ${w.gate}: ${w.detail} (${w.record})`)] : []),
   "",
   "## Checks",
   "",

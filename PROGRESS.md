@@ -13,7 +13,7 @@ CotallyOrders is deployed on QIE Mainnet at `0xEAB448Ffa95E1fdeD268488F2fc8d059B
 | Full local suite at 8636aae (clean) | LOCAL_PASS | `evidence/local/test-results.json` |
 | Mainnet-fork rehearsal, 29 checks | FORK_PASS | `evidence/mainnet/fork-rehearsal.json` |
 | Canary script rehearsed on a chain-1990 fork | FORK_PASS | `evidence/mainnet/canary-fork-rehearsal.json` |
-| Read-only Mainnet readiness | BLOCKED on caps approval and review decision | `evidence/mainnet/readiness.json` |
+| Release gates | SUBMISSION_READY (Testnet waived, not passed); GitHub Actions green on e0bed4f | `evidence/release-status.json`, `evidence/RELEASE_REPORT.md`, `evidence/ci/remote-ci.json` |
 | Mainnet deployment and source verification | LIVE_PASS | `packages/chain/deployments/mainnet.json`, `evidence/mainnet/deployment-check.json`, `evidence/mainnet/verification.json` |
 | Own-funds Mainnet canary | LIVE_PASS (29 Nov): 17/17 receipts, exact reconciliation, rechecked through a separate RPC. Team wallets only | `evidence/mainnet/canary.json`, `evidence/mainnet/canary-funding.json` |
 | Production API, D1 and Pages | LIVE_PASS (view-only checkout): https://cotally.pages.dev, API https://cotally-api-mainnet.ayoolarachi.workers.dev, D1 `cotally-mainnet`, indexer running | `evidence/cloudflare/` |
