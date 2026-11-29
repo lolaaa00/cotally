@@ -23,6 +23,7 @@ COTALLY is **not** the first group-payment, group-buying or escrow protocol, on 
 
 ## What COTALLY actually contributes (implemented and tested)
 
+0. **Merchant pricing check.** Before publishing, every reachable quantity is evaluated for economic cliffs (one more buyer lowering revenue or, with private costs, profit) and the smallest valid correction is proposed. We have not seen this in the group-buying or escrow products listed above.
 1. **Unit commitments, not amount contributions.** Every deposit is exactly `baseUnitPrice × units`. There are no arbitrary amounts.
 2. **On-chain tier schedule.** Up to 8 strictly increasing thresholds with strictly decreasing prices are validated and stored in the contract at creation and cannot be changed afterwards.
 3. **Uniform clearing price.** At acceptance, the price for the final funded quantity is fixed once, and every buyer pays it.
@@ -30,6 +31,7 @@ COTALLY is **not** the first group-payment, group-buying or escrow protocol, on 
 5. **Anti-gaming close rule.** Funding closes only at the deadline or when the order sells out. The merchant cannot close early to lock in a worse tier.
 6. **Acceptance window with automatic failure.** If the merchant misses the window, everyone can refund. Nobody, including the merchant, an admin or the API, can block a claim.
 7. **Pull settlement with no admin.** There is no owner, no upgrade path, no sweep and no fee. Proceeds can only go to the immutable payout address.
+7a. **Exposure limits against token risk.** Immutable per-order and total caps, and refusal of new deposits while the contract is short, in response to QUSDC's issuer burn authority.
 8. **Hash-committed description.** RFC 8785 canonical JSON is hashed on-chain, and the browser re-verifies the stored text against that hash.
 
 ## What is not unique
@@ -39,4 +41,4 @@ COTALLY is **not** the first group-payment, group-buying or escrow protocol, on 
 - Pull-payment and checks-effects-interactions patterns are standard Solidity practice.
 - The particular combination may exist in projects we did not review. We claim no "first" and no novelty certificate.
 
-Our claim is narrower. COTALLY is a working, tested implementation of merchant-committed, quantity-triggered uniform pricing with exact individual rebates and refunds on QIE.
+Our claim is narrower. COTALLY is a working, tested and Mainnet-deployed implementation of merchant-committed, quantity-triggered uniform pricing, with a merchant-side check that keeps volume discounts economically safe, and exact individual rebates and refunds on QIE.

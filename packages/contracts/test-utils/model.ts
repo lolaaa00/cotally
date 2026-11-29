@@ -1,5 +1,5 @@
 /**
- * Independent reference model of CotallyOrders accounting, written from 03_CONTRACT_SPEC.md and
+ * Independent reference model of CotallyOrders accounting, written from the contract specification (docs/architecture/CONTRACT.md) and
  * deliberately NOT sharing code with the contract or the frontend. Used for differential fuzzing.
  */
 import { Status, type Tier } from "./helpers.js";

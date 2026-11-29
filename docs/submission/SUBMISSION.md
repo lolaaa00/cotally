@@ -1,55 +1,77 @@
-# QIE Hackathon 3.0 submission draft. Do not submit until gates pass.
+# QIE Hackathon 3.0 submission
 
-> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet, its source verified and the app hosted at https://cotally.pages.dev. On 29 November a team-operated canary with real QUSDC passed (17 transactions: accepted order with rebates, failed-minimum and failed-acceptance refunds, all balances reconciled). The owner then approved public checkout, within the 50 / 200 QUSDC caps. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
+Prepared for the team to review and submit at https://hackathon.qie.digital/. It is not submitted automatically. The team contribution statement at the end must be written by the team.
 
-## Submission fields (per the site's Builder Quickstart)
+## Fields
 
 | Field | Value |
 |---|---|
+| Project | COTALLY |
 | Track | Commerce & Real World |
-| GitHub repository | https://github.com/lolaaa00/cotally (public) |
-| Live demo URL | https://cotally.pages.dev (QIE Mainnet only; checkout open since 29 Nov within the 50 / 200 QUSDC caps) |
-| Deployed contract address (QIE Mainnet 1990) | `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified: https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract; deployment tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f`, block 12238485) |
+| Live app | https://cotally.pages.dev |
+| GitHub repository | https://github.com/lolaaa00/cotally (public, MIT) |
+| Mainnet contract (chain 1990) | `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` |
+| Verified source | https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract |
+| Deployment transaction | `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f` (block 12238485) |
+| Demo video | _to be added by the team_ |
 | Deadline | 23:59 CET, 30 November 2026 |
 
-## Title
-COTALLY: Together, we buy better.
+## One line
 
-## One-liner
-COTALLY turns individual demand into commercially sustainable collective discounts: merchants design a discount schedule that Cotally checks for economic cliffs, commit it immutably on QIE, and buyers unlock one uniform price with exact proceeds, individual rebates and refunds when an order fails.
+COTALLY is merchant-committed collective purchasing on QIE: merchants publish volume discounts that are checked so one more buyer never costs them money, buyers fund independently, and a single immutable contract settles one uniform price with exact proceeds, rebates and refunds.
 
-## Description
-Uniform-price group discounts hide a trap: each new tier reprices every unit already sold, so one more buyer can leave the merchant with less money (100 → 90 at 5 units → 80 at 10 units means nine buyers pay 810 and ten pay 800). Before an offer is published, Cotally evaluates every possible group size against the merchant's private cost estimates, flags cliffs and loss-making quantities, and proposes the smallest price correction. It never changes the deposit price or deepens a discount, and the check runs in the app, not the contract.
+## Problem
 
-Group buys usually depend on one person collecting money, tracking who owes what and fixing the discount afterwards. COTALLY replaces that organiser with a single immutable contract on QIE.
+Merchants will sell cheaper when enough buyers commit, but group buying today depends on an organiser who collects money, checks the minimum, recalculates the price and refunds people by hand, and everyone has to trust that person. Uniform volume pricing also hides a trap: each new tier reprices every unit already sold, so a generous-looking schedule (100 → 90 at 5 → 80 at 10) means nine buyers pay 810 and ten pay 800. Merchants who notice this stop offering volume discounts.
 
-A merchant publishes binding terms: a maximum unit price, minimum and maximum quantity, up to eight volume tiers, a funding deadline, an acceptance deadline and a fixed payout address. A hash of the product description is committed with them. Buyers deposit the maximum price for the units they want.
+## Solution
 
-When funding closes, either at the deadline or on sell-out, the final quantity picks one clearing price for everyone. The merchant must accept within the window and then withdraws exactly `units × price`. Each buyer withdraws their own rebate. If the minimum is missed or the merchant does not accept in time, every buyer can claim a full refund. No admin, server or merchant can stop that.
+1. **Pricing check.** Before publishing, the offer wizard evaluates every possible group size with exact integer arithmetic, flags points where one more buyer lowers revenue or profit (using the merchant's private cost estimates, which never leave the browser), and proposes the smallest correction, such as 80 → 81 above. It never changes the deposit price or deepens a discount.
+2. **Immutable offer.** Prices, tiers, deadlines, payout address and the product-description hash are committed to a contract on QIE Mainnet and cannot change.
+3. **Independent funding.** Buyers deposit the maximum price from their own wallets with exact approvals; funding closes at the deadline or on sell-out.
+4. **Deterministic settlement.** The final quantity sets one price for everyone. The merchant accepts within a window and receives exactly `units × price`; each buyer claims their rebate. If the minimum is missed or the merchant does not accept in time, each buyer claims a refund that nobody can block.
 
-**How it is checked**
+## Technical architecture
 
-- 53 contract tests, including boundary, adversarial-token and exposure-cap cases.
-- The pricing engine has unit tests and a 400-case randomised property test that checks every suggested schedule is contract-valid, cliff-free and above the profit floor at every quantity.
-- A local Mainnet-fork rehearsal with real QUSDC (29 checks), including a real vault-role burn of the escrow and the contract then refusing new deposits.
-- An independent TypeScript reference model drives 7,200 randomised actions with conservation invariants checked after each one.
-- 100% line coverage of the financial contract; Slither clean of High/Medium.
-- 13 browser tests against a real local EVM, Worker and static export.
-- Public receipts let anyone re-check the arithmetic.
+- **Contract:** `CotallyOrders`, Solidity 0.8.28 for the Shanghai EVM. No owner, upgrade, pause, sweep or fee. Immutable exposure caps (50 QUSDC per order, 200 QUSDC outstanding) and refusal of new deposits while the contract holds less than it owes.
+- **Web app:** Next.js static export on Cloudflare Pages with wagmi and viem; every financial view reads the contract directly; transactions are simulated before signing and shown as successful only after a receipt.
+- **API and indexer:** Hono on Cloudflare Workers with D1, holding product descriptions (bound to their on-chain hash), discovery, receipts and metrics. It has no keys and no authority over money; the app works without it.
+- **Pricing engine:** `packages/shared/src/economics.ts`, bigint-only, with a randomised property test proving every suggested schedule is contract-valid, cliff-free and above the floor.
 
-**What it does not do**
+## What is new
 
-COTALLY does not guarantee delivery: acceptance is a financial event only. QUSDC's vault role can burn tokens from any address, including COTALLY's escrow. The contract caps exposure per order and in total and refuses new deposits during a shortfall, but cannot restore burned tokens. There has been no independent security audit.
+Escrow, deadline refunds and group discounts exist elsewhere, including on QIE (for example Qantara's collective invoices and escrow). COTALLY's contribution is narrower and concrete:
 
-## QIE integration (only what exists)
-- Contract targets QIE (Shanghai EVM, verified by probing Mainnet opcodes).
-- Payment token is the official QUSDC address on Mainnet, with decimals and code verified by read-only calls. MockQUSDC is used on Testnet.
-- QIE Wallet is supported through EIP-6963 (`me.qiewallet`), with a `window.qie` fallback and add-network handling for QIE Mainnet.
-- Links go to the QIE explorer (Blockscout), with a standard-JSON verification script.
-- Not integrated: QIEDEX and QIE ID (investigated as optional; deferred so they do not delay the Mainnet release).
+- a merchant-side check that makes uniform volume pricing economically safe before it is published;
+- quantity commitments rather than amount contributions, settled at one uniform clearing price from an immutable on-chain tier schedule;
+- exact per-buyer rebates and permissionless refunds, with conservation `deposits = merchant proceeds + rebates` checked on every public receipt;
+- on-chain exposure caps and insolvency refusal as a response to the payment token's issuer controls.
 
-## Originality
-See `docs/ORIGINALITY.md`. Qantara (QIE) already offers collective invoices and escrow. COTALLY's contribution is the narrower combination of quantity-triggered uniform pricing, exact per-buyer rebates and refunds, and anti-gaming close rules. We make no "first" claims.
+## QIE ecosystem use
+
+QIE Mainnet hosts the settlement contract; QUSDC is the only payment token, checked by address, code and decimals; QIE Wallet is supported through EIP-6963 (`me.qiewallet`) with a `window.qie` fallback; the QIE explorer hosts the verified source and every transaction link. QIE ID and QIEDEX are not integrated yet.
+
+## Commercial applicability
+
+The first users are creators and communities that sell repeatable digital goods to their own audience: workshop seats, course cohorts, software licences, resource bundles. They gain a volume discount that cannot backfire and settlement without spreadsheets; buyers gain a known maximum price, a visible path to a lower one and a refund that does not depend on the seller. Later: recurring procurement for small teams and pricing tooling for merchants. The current contract charges no fee; a merchant subscription for pricing and analytics tools is a hypothesis to test, not revenue.
+
+## Evidence
+
+- Mainnet canary with real QUSDC, 29 November 2026, from team wallets (not customers): accepted order [#3](https://cotally.pages.dev/order?id=1990:3) with merchant proceeds 0.016 and two 0.002 rebates; failed-minimum order [#1](https://cotally.pages.dev/order?id=1990:1) and failed-acceptance order [#2](https://cotally.pages.dev/order?id=1990:2), each refunded 0.01. 17/17 transactions succeeded and every balance reconciled (`evidence/mainnet/canary.json`).
+- Deployment checked through two independent RPCs, including that the live bytecode equals the reviewed build; source fully verified on the explorer.
+- 53 contract tests, 55 unit tests, 27 lifecycle checks, 13 browser tests, Slither and Solhint, a 30-check Mainnet-fork rehearsal with a real QUSDC burn, and green GitHub Actions on Ubuntu, Windows and macOS.
+- Limited, AI-assisted external security review with a public sign-off by `ometere123` on the reviewed commit (`docs/security/EXTERNAL_REVIEW.md`).
+
+Traction: no external merchants or customers yet. The only Mainnet activity is the team canary.
+
+## Limitations
+
+No professional audit. QUSDC's vault role can burn tokens from any address including COTALLY's escrow; the caps limit the loss and new deposits stop, but refunds and rebates are paid only while the contract holds the tokens. Acceptance does not prove delivery. All orders share the 200 QUSDC cap. Real QIE Wallet behaviour has been tested automatically only; the manual check is pending. Public Testnet was skipped by the owner's decision in favour of a Mainnet-fork rehearsal.
+
+## Roadmap
+
+See [90_DAY_PLAN.md](90_DAY_PLAN.md). In short: complete the manual QIE Wallet check and run the first public offer with a real creator; interview merchants about pricing; add QIE ID for verified merchant identity; commission a professional audit before raising the caps; then explore delivery-linked settlement and recurring orders.
 
 ## Team contribution statement
-_To be written by the human team: who reviewed which components, what was changed after review, and how the code was tested and understood. The organisers prohibit projects with minimal developer contribution._
+
+_To be written by the team. A template with prompts is in [CONTRIBUTION_STATEMENT_TEMPLATE.md](CONTRIBUTION_STATEMENT_TEMPLATE.md). The organisers disqualify "AI-generated projects with minimal developer contribution", so describe your own work truthfully and disclose AI assistance._

@@ -1,36 +1,37 @@
 # Testing
 
-All counts below come from `npm run test:all` on macOS x64 with Node 22.23.1 (`evidence/local/test-results.json`). Local results are not Testnet or Mainnet evidence.
+Run everything locally with `npm run test:all` (macOS, Linux or Windows; no accounts needed). The latest results are recorded in [`evidence/local/test-results.json`](evidence/local/test-results.json) together with the commit they ran on; the release gate rejects results recorded for different code. Local and fork results are not Mainnet evidence; Mainnet evidence is listed separately below.
 
-| Layer | Command | What it proves | Result |
+| Layer | Command | What it proves | Latest result |
 |---|---|---|---|
-| Contracts: unit, boundary, adversarial | `npm run test:contracts` | Creation validation, exact deadline boundaries (T−1/T), tiers, capacity, acceptance rules, proceeds, rebates, refunds, cancellation, cross-order isolation, unsolicited transfers, max bounds and gas, reentrancy, and fee-on-transfer / false-return / no-return / paused / 18-decimal tokens | 48 passing (36 deterministic + 12 fuzz seeds) |
-| Differential fuzz (extended) | `FUZZ_RUNS=60 FUZZ_STEPS=120 FUZZ_SEED=7000 npm run test:contracts` | 7,200 random actions; contract vs independent TS model; invariants F1–F10 after every step; drained to zero liabilities | 60/60 seeds pass, re-run 23 Nov on the current contract (`evidence/local/fuzz-extended.log`) |
-| Coverage | `npm run test:coverage` | `CotallyOrders.sol` and `MockQUSDC.sol` | 100% lines and statements |
-| Shared | `npm test -w packages/shared` | RFC 8785 vectors, pinned offer hash (cross-checked with Foundry `cast keccak`), schema rejection, bigint money, pricing and status mirrors, auth message binding | 18 passing |
-| Chain | `npm test -w packages/chain` | Network identities, manifests never claim fake deployments, event decoding restricted to our contract, receipt-derived order IDs | 4 passing |
-| API / indexer (workerd + D1) | `npm test -w apps/api` | Config fail-fast; SIWE replay, expiry, signer, chain, origin and subject mismatch, concurrent nonce; receipt-proven linking; checkpointing, idempotent rescans, reorg rewind, RPC failure, range halving, receipt budget, inconsistency detection; pagination and validation; profile signing; rate limiting | 20 passing |
-| Web unit | `npm test -w apps/web` | URL parsing, error mapping, fail-closed Mainnet config (including a substituted token) | 5 passing |
-| Local lifecycle (real JSON-RPC) | `npm run test:integration` | T-01 success, T-02 failed minimum, T-03 failed acceptance, 14 adversarial rejections, exact balance reconciliation | 27/27 checks, 20 confirmed transactions (`evidence/local/lifecycle.json`) |
-| Mainnet fork (local anvil, real QUSDC) | `npm run rehearse:mainnet-fork` | Same lifecycle against real QUSDC bytecode; QUSDC burn risk demonstrated. Not Testnet, not Mainnet. | 27/27 checks (`evidence/mainnet/fork-rehearsal.json`) |
-| E2E (Playwright, Chromium) | `npm run test:e2e` | Every route loads directly; wallet unavailable; rejected connect; merchant create with signed metadata; wrong network and switch; validation; exact approval; rejected and successful join; insufficient balance; refresh; accept, withdraw, rebate; refund; receipt conservation; API outage; tampered metadata; 360 px mobile; keyboard | 13 passing |
-| Security | `npm run test:security` | Solhint (0 warnings); Slither 0.11.3 (no High/Medium; 2 Low timestamp by design); npm audit (0 in shipped dependencies) | PASS |
+| Contract: unit, boundary, adversarial, exposure caps | `npm run test:contracts` | Creation validation; exact deadline boundaries (T−1 / T); tiers; capacity; acceptance rules; proceeds, rebates, refunds; cancellation; cross-order isolation; unsolicited transfers; maximum bounds and gas; reentrancy; fee-on-transfer, false-return, no-return, paused and 18-decimal tokens; per-order and total caps; refusal of deposits during a deficit | 53 passing |
+| Differential fuzz (extended) | `FUZZ_RUNS=60 FUZZ_STEPS=120 FUZZ_SEED=7000 npm run test:contracts` | 7,200 random actions; contract checked against an independent model after every step; drained to zero liabilities | [`evidence/local/fuzz-extended.log`](evidence/local/fuzz-extended.log) |
+| Pricing engine and shared code | `npm test -w packages/shared` | Every quantity evaluated; cliffs, loss ranges, capacity; corrections are contract-valid, cliff-free and above the profit floor (400-case property test, mutation-checked); canonical JSON and offer hash; bigint money | 26 passing |
+| Chain package | `npm test -w packages/chain` | Network identities; manifests never claim fake deployments; event decoding | 4 passing |
+| API and indexer (workerd + D1) | `npm test -w apps/api` | Config fail-fast; sign-in replay, expiry, signer, chain, origin and subject checks; receipt-proven linking; checkpointing, idempotent rescans, reorg rewind, RPC failure handling; rate limiting | 20 passing |
+| Web unit | `npm test -w apps/web` | URL parsing, error mapping, fail-closed Mainnet configuration | 5 passing |
+| Local lifecycle | `npm run test:integration` | Success, failed minimum, failed acceptance and 14 rejected attacks on a local node, with exact balance reconciliation | 27/27 checks, 20 transactions ([`lifecycle.json`](evidence/local/lifecycle.json)) |
+| Browser (Playwright) | `npm run test:e2e` | Every route; wallet missing or rejected; merchant create with the pricing check and correction; price ladder; wrong network; exact approval; rejected and successful join; insufficient balance; refresh; accept, withdraw, rebate, refund; receipt conservation; API outage; tampered description; 320 / 360 px; keyboard | 13 passing |
+| Security | `npm run test:security` | Solhint (0 warnings); Slither (no High or Medium; 2 Low timestamp findings by design); npm audit of shipped dependencies | PASS |
+| Mainnet fork (local anvil, real QUSDC state) | `npm run rehearse:mainnet-fork` | Full lifecycle against real QUSDC; a real vault-role burn then refused deposits; proposed caps enforced; deployed bytecode equals the build | 30/30 ([`fork-rehearsal.json`](evidence/mainnet/fork-rehearsal.json)) |
 
-## Wallet test caveat
+## Mainnet evidence (real transactions)
 
-E2E uses an injected EIP-6963 test provider that forwards to the local Hardhat node. It validates application logic, **not** QIE Wallet compatibility. The real-extension procedure is in `docs/testing/MANUAL_WALLET_CHECKLIST.md` (NOT_RUN).
+| What | Result | Where |
+|---|---|---|
+| Deployment checked through two independent RPCs | Token, caps, zero liabilities, runtime bytecode equal to the build | [`deployment-check.json`](evidence/mainnet/deployment-check.json) |
+| Explorer source verification | Fully verified | [`verification.json`](evidence/mainnet/verification.json) |
+| Own-funds canary (team wallets) | 17/17 receipts; accepted order with rebates, failed-minimum and failed-acceptance refunds; exact reconciliation | [`canary.json`](evidence/mainnet/canary.json) |
+| Canary wallet funding | First attempt ran out of gas (QIE's `eth_fillTransaction` under-estimated; no QUSDC moved); fixed and re-run successfully | [`canary-funding-attempt-1-out-of-gas.json`](evidence/mainnet/canary-funding-attempt-1-out-of-gas.json), [`canary-funding.json`](evidence/mainnet/canary-funding.json) |
 
-## Bugs found by tests and fixed
+GitHub Actions runs the quality checks on Ubuntu, Windows and macOS, the contract and security checks with Slither, the browser tests, and the release report: [Actions](https://github.com/lolaaa00/cotally/actions), [`evidence/ci/remote-ci.json`](evidence/ci/remote-ci.json).
 
-See `docs/security/FINDINGS.md`:
+## Not verified
 
-- **F-01:** Slither storage false positive. Fixed by refactoring tier storage.
-- **F-10:** stale tier validation in the create form (React Hook Form `watch()` reference).
-- **F-11:** dashboard missed orders joined since the last indexer run.
+- **Real QIE Wallet extension.** Automated tests use an injected test wallet; the manual check in [`docs/testing/MANUAL_WALLET_CHECKLIST.md`](docs/testing/MANUAL_WALLET_CHECKLIST.md) has not been performed yet.
+- **Public QIE Testnet.** Waived by the owner on 23 November 2026 (faucet offline); the Mainnet-fork rehearsal replaced it ([`docs/decisions/testnet-waiver.json`](docs/decisions/testnet-waiver.json)).
+- **Professional audit.** Not done; see [docs/security/EXTERNAL_REVIEW.md](docs/security/EXTERNAL_REVIEW.md) for the limited review that was.
 
-## Not run
+## Problems found by testing
 
-- QIE Testnet lifecycle (blocked)
-- Mainnet canary
-- Remote GitHub Actions
-- Real wallet extensions
+Among others, documented in [docs/security/FINDINGS.md](docs/security/FINDINGS.md) and the commit history: a Slither storage false positive fixed by restructuring tier storage; stale tier validation in the create form; the dashboard missing orders joined since the last indexer run; local configuration leaking into a production build (caught by the deploy script's bundle check); and QIE's `eth_fillTransaction` mis-estimating gas, which made a real funding transaction fail.

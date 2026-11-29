@@ -27,7 +27,7 @@ export enum OrderStatus {
 export const STATUS_KEYS = ["OPEN", "AWAITING_ACCEPTANCE", "ACCEPTED", "FAILED_MINIMUM", "FAILED_ACCEPTANCE", "CANCELLED"] as const;
 export type StatusKey = (typeof STATUS_KEYS)[number];
 
-/** Plain-language status copy (09_UX_DESIGN_SYSTEM.md §6). Never claims delivery. */
+/** Plain-language status copy shown to users. Never claims delivery. */
 export const STATUS_COPY: Record<StatusKey, { headline: string; detail: string }> = {
   OPEN: { headline: "Funding in progress", detail: "Buyers can still join. The discount shown is provisional until funding closes and the merchant accepts." },
   AWAITING_ACCEPTANCE: { headline: "Minimum met; awaiting merchant", detail: "Funding has closed. The merchant may accept before the acceptance deadline; otherwise every buyer can claim a full refund." },

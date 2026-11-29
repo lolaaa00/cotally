@@ -15,46 +15,15 @@ npm run dev        # Hardhat node :8545 + contracts + local D1/Worker :8787 + Ne
 
 > Dependency changes: npm 10.9 crashes resolving this workspace's peer graph (`Cannot read properties of null (reading 'edgesOut')`). Use `npx npm@11 install`. `npm ci` on npm 10 works with the committed lockfile. Approved install scripts: `esbuild`, `workerd`.
 
-## QIE Testnet
+## QIE Testnet (not used for the current release)
 
-1. Create a **new** wallet used only for Testnet. Copy `.env.example` to `.env` (`npm run setup:env`) and set `QIE_TESTNET_DEPLOYER_PRIVATE_KEY`.
-2. Fund the wallet at https://www.qie.digital/faucet (roughly 0.1 QIE covers the deployment plus the lifecycle top-ups).
-3. Run:
+The owner waived public Testnet on 23 November 2026 because the faucet was offline (`docs/decisions/testnet-waiver.json`); the local Mainnet-fork rehearsal (`npm run rehearse:mainnet-fork`) replaced it. The Testnet tooling still works for future use: set a dedicated `QIE_TESTNET_DEPLOYER_PRIVATE_KEY` in `.env`, fund it at https://www.qie.digital/faucet, then run `npm run deploy:testnet`, `npm run verify:testnet` and `npm run smoke:testnet`. The scripts never print the key.
 
-```bash
-npm run deploy:testnet   # checks chain 1983, balance and gas; deploys MockQUSDC + CotallyOrders; verifies code and paymentToken(); writes manifests
-npm run verify:testnet   # Blockscout v7 standard-JSON verification at testnet.qie.digital
-npm run smoke:testnet    # 3 lifecycles + adversarial checks with derived wallets, real waits (~5 min), balance reconciliation
-npm run preflight && npm run release:report
-```
+## Cloudflare (free tier)
 
-Evidence lands in `evidence/testnet/` and `packages/chain/deployments/testnet.json`. The scripts never print the key. Auxiliary buyer wallets are derived from the deployer key in memory and never written to disk.
+Production hosting is covered under "Hosting" in the Mainnet section below. `scripts/deploy-cloudflare.mjs` requires an explicit `COTALLY_ENV` (`production` for Mainnet, `testnet` otherwise), uses an existing `npx wrangler login` session or a scoped API token, finds or (with `--create-d1`) creates the D1 database, applies migrations, deploys the Worker with a random `RATE_LIMIT_SALT` secret, builds the static site, checks the bundle for local configuration and records the real URLs in `evidence/cloudflare/`.
 
-## Cloudflare (Free plan)
-
-**Worker + D1**
-
-```bash
-npx wrangler login                      # or set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
-npx wrangler d1 create cotally-testnet  # copy database_id into .env as CLOUDFLARE_D1_DATABASE_ID
-npm run deploy:api                      # applies migrations remotely, deploys with the Testnet contract address from the manifest
-```
-
-Set `RATE_LIMIT_SALT` as a Worker secret with `npx wrangler secret put RATE_LIMIT_SALT --env testnet`.
-
-**Pages**
-
-```bash
-NEXT_PUBLIC_API_BASE_URL=https://cotally-api-testnet.<subdomain>.workers.dev npm run deploy:pages
-```
-
-GitHub-connected Pages alternative:
-
-- Build command: `npm ci && npm run build --workspace=packages/contracts && npm run build --workspace=packages/shared && npm run build --workspace=packages/chain && npm run build --workspace=apps/web`
-- Output directory: `apps/web/out`
-- Environment: `NODE_VERSION=22`, plus the `NEXT_PUBLIC_*` values from `apps/web/.env.example`
-
-Free-plan budget: the cron runs every 2 minutes (720 runs/day). Each run makes ≤ ~35 subrequests and a small number of D1 batched writes. Discovery queries are indexed and capped at 50 rows. The Worker bundle is about 1.1 MB uncompressed.
+Free-plan budget: the cron runs every 2 minutes (720 runs a day). Each run makes at most about 35 subrequests and a few batched D1 writes. Discovery queries are indexed and capped at 50 rows. The Worker bundle is about 1.1 MB uncompressed.
 
 ## Mainnet (gated, never automatic)
 

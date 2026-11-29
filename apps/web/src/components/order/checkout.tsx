@@ -70,7 +70,7 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
 
   async function recheck(): Promise<string | null> {
     if (!client || !address) return "Wallet not connected";
-    // Re-read live state immediately before asking for a signature (05_SECURITY §4).
+    // Re-read live state immediately before asking for a signature (see SECURITY.md, "Model").
     const fresh = await readOrderView(client, o.chainId, o.contract, o.orderId);
     if (fresh.status !== "OPEN") return "This order is no longer open for funding. The page has been refreshed.";
     if (qty > fresh.maxUnits - fresh.totalUnits) return `Only ${fresh.maxUnits - fresh.totalUnits} units remain now.`;

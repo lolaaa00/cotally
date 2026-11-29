@@ -1,21 +1,18 @@
-# Manual real-wallet acceptance checklist (QIE Wallet + one other EVM wallet)
+# Manual wallet check (QIE Wallet on QIE Mainnet)
 
-Automated E2E uses an injected test provider. These checks must be done by a person with real browser extensions. Record the result, date, browser, wallet version and the transaction hashes in `evidence/testnet/manual-wallet.json`.
+The automated browser tests use an injected test wallet against a local chain. They prove the app's logic, not compatibility with the real QIE Wallet extension. This check is done by a person with the real extension on https://cotally.pages.dev. Steps 1–7 send no transactions and cost nothing.
+
+**Status: NOT YET PERFORMED.** Record the date, browser, QIE Wallet version and the result of each step in `evidence/mainnet/manual-wallet.json` when done.
 
 | # | Step | Expected |
 |---|---|---|
-| 1 | Open the site with QIE Wallet installed. Click Connect. | "QIE Wallet" appears (EIP-6963 `me.qiewallet`), listed separately from any other wallet |
-| 2 | Reject the connection | "You cancelled the request" message; nothing is connected |
-| 3 | Connect while the wallet is on Mainnet, then open a Testnet order | "Wrong network" banner and a switch button |
-| 4 | Switch with the wallet's Testnet toggle **off** | Switch fails (4902). The app requests `wallet_addEthereumChain`, or shows the toggle guidance |
-| 5 | Enable the Testnet toggle and switch | Banner clears |
-| 6 | Dashboard → Mint test mQUSDC | Receipt confirmed; balance updates |
-| 7 | Approve the exact amount, then reject the join in the wallet | Approval confirmed; join shows "Request cancelled"; no position |
-| 8 | Join again | "Deposit confirmed on-chain"; position re-read from the contract |
-| 9 | Reload during a pending transaction | Tracking resumes from localStorage; no false success |
-| 10 | Switch account in the wallet | Position/balance refresh for the new account |
-| 11 | Disconnect the site from the wallet (empty `accountsChanged`) | The app shows disconnected |
-| 12 | Merchant create flow, including the metadata signature | Order ID taken from the receipt; share link works on another device |
-| 13 | Claim rebate / refund on accepted / failed orders | Exact amounts; claimed state shown |
-| 14 | Repeat 1, 8 and 13 with a second wallet (e.g. MetaMask, Rabby) | Same behaviour |
-| 15 | Mobile browser wallet (if available) at 360 px | Usable; no horizontal scroll |
+| 1 | Open the site with QIE Wallet installed; click Connect | "QIE Wallet" is listed (EIP-6963 `me.qiewallet`) |
+| 2 | Reject the connection request in the wallet | "You cancelled the request"; nothing connected |
+| 3 | Connect while the wallet is on another network | "Wrong network" banner with a switch button |
+| 4 | Click switch | Wallet asks to switch (or add) QIE Mainnet 1990; banner clears |
+| 5 | Open `/dashboard` with a wallet that took part in an order (for example a canary buyer wallet imported for this check) | Its positions and claimed amounts are shown, read from the contract |
+| 6 | Switch account in the wallet | Dashboard refreshes for the new account |
+| 7 | Disconnect the site in the wallet | The app shows disconnected |
+| 8 | Optional, spends a little QUSDC: join an open order with 1 unit, rejecting the first signature, then approving | "Request cancelled", then "Deposit confirmed"; exact approval; position shown |
+| 9 | Repeat steps 1, 4 and 5 with a second wallet (MetaMask or Rabby) | Same behaviour |
+| 10 | Repeat steps 1–4 in a mobile wallet browser at about 360 px wide | Usable, no sideways scrolling |

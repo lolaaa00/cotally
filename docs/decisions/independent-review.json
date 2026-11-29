@@ -3,7 +3,7 @@
   "kind": "Limited, AI-assisted external contract security review. Not a professional security audit or formal verification.",
   "reviewer": "ometere123",
   "reviewerAccess": "Repository collaborator (accepted invitation; checked via the GitHub API on 2026-11-28).",
-  "provenance": "Review text supplied by the project owner in chat on 2026-11-28. The reviewer has not posted it in the repository; the record below reproduces its substance, not a signature.",
+  "provenance": "Initial review text supplied by the project owner on 2026-11-28. The reviewer then posted a public follow-up on the reviewed commit on 2026-11-29 (reviewerComment).",
   "date": "2026-11-28",
   "reviewedCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
   "reviewedSourceSha256": {
@@ -41,13 +41,13 @@
       "id": "IR-03",
       "severity": "Medium",
       "title": "Aggregate capacity exhaustion",
-      "disposition": "Outstanding liabilities can fill the global cap and block new deposits until claims are withdrawn. Monitor capacity, disclose, keep direct claim access. Recorded as F-10."
+      "disposition": "Outstanding liabilities can fill the global cap and block new deposits until claims are withdrawn. Monitor capacity, disclose, keep direct claim access. Recorded as F-12."
     },
     {
       "id": "IR-04",
       "severity": "Low",
       "title": "Review-to-build binding",
-      "disposition": "Release must verify reviewed source, compiler configuration, pinned dependencies and deployed bytecode together. Implemented: the review gate checks contract source, compiler config and lockfile against the reviewed commit; deployment checks runtime bytecode against the build artifact. Recorded as F-11."
+      "disposition": "Release must verify reviewed source, compiler configuration, pinned dependencies and deployed bytecode together. Implemented: the review gate checks contract source, compiler config and lockfile against the reviewed commit; deployment checks runtime bytecode against the build artifact. Recorded as F-13."
     }
   ],
   "evidenceConsidered": "Project-generated results (53 contract tests, 55 unit tests, 27 lifecycle checks, 13 browser tests, static analysis, Mainnet-fork rehearsal). Not independently reproduced by the reviewer.",
@@ -68,5 +68,11 @@
     "Not a professional security audit, formal verification, guarantee of safety or unrestricted approval for customer funds.",
     "AI-assisted.",
     "Test results were not independently reproduced."
-  ]
+  ],
+  "reviewerComment": {
+    "url": "https://github.com/lolaaa00/cotally/commit/9f78db3d941bc8d9c32bdfa4275a87f781a23490#commitcomment-212365470",
+    "author": "ometere123",
+    "postedAt": "2026-11-29T17:42:27Z",
+    "summary": "Confirms the exposure caps, solvency refusal, review-to-build verification, risk documentation and owner authorisations were addressed; notes the 17-transaction Mainnet canary reconciled exactly; no additional Critical or High finding beyond the QUSDC burn risk; considers COTALLY technically ready for submission subject to continued disclosure and monitoring; states it is a limited technical review, not a professional audit, and that test results were examined but not independently reproduced."
+  }
 }

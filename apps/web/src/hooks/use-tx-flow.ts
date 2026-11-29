@@ -5,7 +5,7 @@ import type { Hash, PublicClient, TransactionReceipt } from "viem";
 import { friendlyError, type FriendlyError } from "@/lib/errors";
 
 /**
- * Transaction lifecycle with honest states (05_SECURITY §4, 09_UX §7):
+ * Transaction lifecycle with honest states (see SECURITY.md, "Model"):
  *   idle → signing → pending(hash) → confirmed | reverted | replaced | unknown | error
  * A promise resolving with a hash is NEVER treated as success; only a receipt with status=success is.
  * The pending hash is persisted in localStorage so a reload resumes waiting instead of losing track.

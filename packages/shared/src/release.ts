@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Schema for evidence/release-status.json (12_ACCEPTANCE_RELEASE_GATES.md §5). */
+/** Schema for evidence/release-status.json (release gates; see DEPLOYMENT.md and TESTING.md). */
 export const RELEASE_GATES = [
   "LOCAL_READY",
   "TESTNET_READY",

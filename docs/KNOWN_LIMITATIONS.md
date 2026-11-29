@@ -1,30 +1,31 @@
 # Known limitations
 
-**Product scope**
+## Product
 
-- There is no delivery oracle, dispute process or arbitration. Acceptance is a financial event only.
-- Each deployment accepts a single token: QUSDC on Mainnet, MockQUSDC on Testnet. There is no native-QIE checkout.
-- A merchant can cancel only before the first contribution. No partial fulfilment, instalments or subscriptions.
+- There is no delivery oracle, dispute process or arbitration. Acceptance is a payment event only.
+- One payment token per deployment: QUSDC on Mainnet. There is no native-QIE checkout.
+- A merchant can cancel only before the first deposit. No partial fulfilment, instalments or subscriptions.
+- The pricing check runs in the merchant's browser and is advisory. The contract settles whatever terms are signed.
+- Merchant names and profiles are self-described and unverified. QIE ID is not integrated yet.
 
-**Token**
+## Money and token
 
-- A QUSDC `VAULT_ROLE` holder can burn tokens held by COTALLY, which would make deposits unrecoverable (F-04).
+- **QUSDC issuer burn (F-04).** A QUSDC `VAULT_ROLE` holder can burn tokens held by COTALLY. Refunds and rebates are entitlements that can be paid only while the contract holds the tokens; after a burn, claims are paid first come, first served until the balance runs out, and new deposits are refused.
+- **Exposure caps.** Each order's potential deposits are capped at 50 QUSDC and all outstanding liabilities at 200 QUSDC. The caps are immutable; raising them needs a new deployment.
+- **Shared capacity (F-12).** When outstanding deposits reach 200 QUSDC, new deposits wait until earlier orders settle. Claims are never blocked by the cap.
+- A zero rebate (no tier reached) is not claimable; `claimRebate` reverts `NothingToClaim`.
+- Tokens sent directly to the contract stay locked; there is no sweep, by design.
 
-**Contract behaviour**
+## Infrastructure and evidence
 
-- A zero rebate (no tier reached) is not claimable. `claimRebate` reverts `NothingToClaim`.
-- Tokens sent directly to the contract are permanently locked, because there is no sweep by design.
-
-**Infrastructure and evidence**
-
-- The QIE Testnet RPC (`rpc1testnet.qie.digital`) refused connections from the build machine for most of 20 Nov 2026. The faucet was offline, so Testnet was waived by the owner on 23 Nov 2026 and replaced with a local Mainnet-fork rehearsal. No Testnet evidence exists.
-- Wallet support was proven with an injected EIP-6963 test provider against a local EVM. Real QIE Wallet behaviour is **not yet manually verified** (see `docs/testing/MANUAL_WALLET_CHECKLIST.md`).
-- The dashboard's direct-chain fallback scans at most 25 × 9,000 recent blocks when the indexer is unavailable. Older orders remain reachable by link.
+- Public QIE Testnet was waived by the owner on 23 November 2026 (faucet offline); a local Mainnet-fork rehearsal replaced it. No Testnet evidence exists.
+- Real QIE Wallet behaviour has not been checked manually yet ([checklist](testing/MANUAL_WALLET_CHECKLIST.md)); automated tests use an injected test wallet.
+- QIE's `eth_fillTransaction` mis-estimates gas. The release scripts estimate with `eth_estimateGas` and replay each call at its exact gas limit before sending; browser wallets do their own estimation.
+- When the indexer is unavailable, the dashboard's direct-chain fallback scans at most 25 × 9,000 recent blocks; older orders remain reachable by link.
 - Indexer metrics sum amounts in SQLite 64-bit integers, so they are display-only for very large values.
-- Remote GitHub Actions has not run (the repository has not been pushed from this environment).
+- The three canary orders were created by script without a stored description, so their pages show "Description unavailable".
 
-**Security and adoption**
+## Security and adoption
 
-- There has been no independent security audit, and no real merchants or customers yet. Traction is zero, and the product says so.
-
-- **Global deposit cap (F-10).** All open orders share one 200 QUSDC cap on outstanding deposits. When it is full, new deposits wait until existing orders settle and their claims are withdrawn. Claims are never blocked by the cap. Checkout says how many units currently fit.
+- No professional security audit; a limited, AI-assisted external review ([record](security/EXTERNAL_REVIEW.md)).
+- No external merchants or customers yet; the only Mainnet activity is the team-operated canary ([traction](TRACTION.md)).
