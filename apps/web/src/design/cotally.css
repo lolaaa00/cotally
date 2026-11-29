@@ -338,3 +338,206 @@
     transition: none !important;
   }
 }
+
+/* =====================================================================================
+ * v2.1 — motion grammar (from the Formaloo film), materials and editorial devices
+ * ===================================================================================== */
+.cot {
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-type: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.6, 0, 0.8, 0.2);
+  --ease-settle: cubic-bezier(0.6, 0, 0.2, 1.08); /* one small settle: physical objects only */
+}
+
+/* Scroll / mount reveals: elements carry data-reveal and get .is-in from an observer. */
+.cot [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms var(--ease-enter),
+    transform 1100ms var(--ease-enter);
+  transition-delay: var(--d, 0ms);
+}
+.cot [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Masked line reveal for display type: each line rises out of its own baseline. */
+.cot .line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.cot .line-mask > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1200ms var(--ease-type);
+  transition-delay: var(--d, 0ms);
+}
+.cot .is-in .line-mask > span,
+.cot .line-mask.is-in > span {
+  transform: none;
+}
+/* Hairline that draws itself (leader lines, rules). */
+.cot .draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1000ms var(--ease-travel);
+  transition-delay: var(--d, 0ms);
+}
+.cot .is-in .draw,
+.cot .draw.is-in {
+  transform: none;
+}
+
+/* Precision grid for ivory sections: hairlines + registration crosshairs. */
+/* Column hairlines only, barely there: structure you sense rather than see. */
+.cot .grid-paper {
+  background-image: linear-gradient(to right, rgb(27 22 34 / 0.045) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  background-position: center top;
+}
+.dark .cot .grid-paper {
+  background-image: linear-gradient(to right, rgb(243 237 226 / 0.045) 1px, transparent 1px);
+}
+.cot .crosshair {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  translate: -5px -5px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  color: var(--fg-muted);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Media: luminous sheen that follows the pointer, plus fine grain. */
+.cot .media-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cot .media-frame::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(28% 22% at var(--mx, 70%) var(--my, 20%), rgb(255 255 255 / 0.28), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-enter);
+}
+.cot .media-frame:hover::before {
+  opacity: 1;
+}
+.cot .media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.cot .media-frame > .media-inner {
+  transition: transform 1400ms var(--ease-enter);
+}
+.cot .media-frame:hover > .media-inner {
+  transform: scale(1.035);
+}
+
+/* Chrome hairline: the one metallic detail allowed outside the 3D scene. */
+.cot .chrome-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f7f5ef 18%, #b8a4f7 42%, #d8f36a 58%, #f7f5ef 80%, transparent);
+  opacity: 0.7;
+}
+
+/* Section transition: night hands over to ivory along a lit horizon. */
+.cot .horizon {
+  position: relative;
+  height: 1px;
+}
+.cot .horizon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60px;
+  height: 120px;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(216 243 106 / 0.35), rgb(184 164 247 / 0.18) 40%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Range input styled as a precision instrument. */
+.cot .instrument {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.cot .instrument::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line);
+}
+.cot .instrument::-moz-range-track {
+  height: 2px;
+  background: var(--line);
+}
+.cot .instrument::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: var(--citrus);
+  box-shadow: 0 0 0 6px rgb(216 243 106 / 0.18), 0 6px 18px -4px rgb(0 0 0 / 0.5);
+  transition: box-shadow 300ms var(--ease-enter);
+}
+.cot .instrument::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--citrus);
+}
+.cot .instrument:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--lilac), 0 0 0 10px rgb(216 243 106 / 0.25);
+}
+
+/* A value that changes "drops" into place instead of counting (never used for real balances). */
+@keyframes cot-value-in {
+  from { transform: translateY(-0.4em); opacity: 0; filter: blur(4px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+.cot .value-in {
+  display: inline-block;
+  animation: cot-value-in 520ms var(--ease-type) both;
+}
+@keyframes cot-step-lock {
+  0% { transform: translateY(6px); }
+  70% { transform: translateY(-2px); }
+  100% { transform: none; }
+}
+.cot .step-lock {
+  animation: cot-step-lock 520ms var(--ease-settle) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cot [data-reveal],
+  .cot .line-mask > span,
+  .cot .draw {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
