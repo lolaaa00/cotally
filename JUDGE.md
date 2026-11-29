@@ -6,7 +6,7 @@ Track: Commerce & Real World. Repository: https://github.com/lolaaa00/cotally (p
 
 | | Status on 28 November 2026 |
 |---|---|
-| Public app | https://cotally.pages.dev (QIE Mainnet only). Browsing, the pricing check and order pages work now; checkout is view-only until the own-funds canary passes and the owner approves public checkout. API: https://cotally-api-mainnet.ayoolarachi.workers.dev/api/v1/health |
+| Public app | https://cotally.pages.dev (QIE Mainnet only). Checkout is open (owner approved on 29 Nov after the canary passed), within the immutable caps of 50 QUSDC per order and 200 QUSDC outstanding in total. API: https://cotally-api-mainnet.ayoolarachi.workers.dev/api/v1/health |
 | QIE Mainnet contract | [`0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`](https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract), source fully verified; deployed 28 Nov 2026 in tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f` (block 12238485) from commit `fbe2067`, caps 50 / 200 QUSDC |
 | Released commit | PENDING |
 | External security review | Limited, AI-assisted review signed off by ometere123 for commit 9f78db3; not a professional audit (`docs/decisions/independent-review.json`) |

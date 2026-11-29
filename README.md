@@ -2,7 +2,7 @@
 
 **Together, we buy better.** Merchant-committed group purchasing with quantity-triggered uniform pricing and deterministic on-chain settlement on QIE.
 
-> **Status (29 Nov 2026):** live on QIE Mainnet at `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified on mainnet.qie.digital) and hosted at https://cotally.pages.dev. A team-operated canary with real QUSDC passed (accepted order with rebates, failed-minimum and failed-acceptance refunds; `evidence/mainnet/canary.json`). Public checkout stays view-only until the owner approves it. Public Testnet was waived by the owner. A limited, AI-assisted external review signed off the contract; there has been no professional audit. One High finding is accepted and mitigated with exposure caps, not fixed (F-04, QUSDC burn authority). No external merchants or customers yet. Start with `JUDGE.md`.
+> **Status (29 Nov 2026):** live on QIE Mainnet at `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified on mainnet.qie.digital) and hosted at https://cotally.pages.dev. A team-operated canary with real QUSDC passed (accepted order with rebates, failed-minimum and failed-acceptance refunds; `evidence/mainnet/canary.json`). Public checkout is open since 29 Nov, within the 50 / 200 QUSDC caps. Public Testnet was waived by the owner. A limited, AI-assisted external review signed off the contract; there has been no professional audit. One High finding is accepted and mitigated with exposure caps, not fixed (F-04, QUSDC burn authority). No external merchants or customers yet. Start with `JUDGE.md`.
 
 ## What it does
 

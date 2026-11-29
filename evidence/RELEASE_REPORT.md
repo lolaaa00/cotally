@@ -1,6 +1,6 @@
 # COTALLY release report
 
-Generated 2026-11-29T16:21:58.795Z from `evidence/release-status.json` · commit `bb1827e8530d11da6460afd7498e238bc1ec76de`
+Generated 2026-11-29T16:37:04.691Z from `evidence/release-status.json` · commit `062b9fec3116f254361c37a6fbb695e12f24629b` (uncommitted changes present)
 
 **Overall:** SUBMISSION_READY · **Achieved gates:** LOCAL_READY, TESTNET_READY, MAINNET_CANDIDATE, MAINNET_VERIFIED, SUBMISSION_READY
 
@@ -17,7 +17,7 @@ Generated 2026-11-29T16:21:58.795Z from `evidence/release-status.json` · commit
 | PASS | npm test:unit | exit 0 {"vitestPassed":55} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
 | PASS | npm test:e2e | exit 0 {"playwrightPassed":13} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD bb1827e8530d11da6460afd7498e238bc1ec76de; code changed since: none |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD 062b9fec3116f254361c37a6fbb695e12f24629b; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |

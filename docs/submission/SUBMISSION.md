@@ -1,6 +1,6 @@
 # QIE Hackathon 3.0 submission draft. Do not submit until gates pass.
 
-> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet, its source verified and the app hosted at https://cotally.pages.dev. On 29 November a team-operated canary with real QUSDC passed (17 transactions: accepted order with rebates, failed-minimum and failed-acceptance refunds, all balances reconciled). Public checkout stays view-only until the owner approves it. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
+> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet, its source verified and the app hosted at https://cotally.pages.dev. On 29 November a team-operated canary with real QUSDC passed (17 transactions: accepted order with rebates, failed-minimum and failed-acceptance refunds, all balances reconciled). The owner then approved public checkout, within the 50 / 200 QUSDC caps. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
 
 ## Submission fields (per the site's Builder Quickstart)
 
@@ -8,7 +8,7 @@
 |---|---|
 | Track | Commerce & Real World |
 | GitHub repository | https://github.com/lolaaa00/cotally (private; the owner decides when to make it public for judges) |
-| Live demo URL | https://cotally.pages.dev (QIE Mainnet only; checkout is view-only until the own-funds canary passes and the owner approves public checkout) |
+| Live demo URL | https://cotally.pages.dev (QIE Mainnet only; checkout open since 29 Nov within the 50 / 200 QUSDC caps) |
 | Deployed contract address (QIE Mainnet 1990) | `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca` (source verified: https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca?tab=contract; deployment tx `0x07f415c0ff82b023fc947281d9b7003ccfcb8b730f6e3f2724f781b6a0a7340f`, block 12238485) |
 | Deadline | 23:59 CET, 30 November 2026 |
 

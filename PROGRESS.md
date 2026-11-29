@@ -16,7 +16,7 @@ CotallyOrders is deployed on QIE Mainnet at `0xEAB448Ffa95E1fdeD268488F2fc8d059B
 | Release gates | SUBMISSION_READY (Testnet waived, not passed); GitHub Actions green on e0bed4f | `evidence/release-status.json`, `evidence/RELEASE_REPORT.md`, `evidence/ci/remote-ci.json` |
 | Mainnet deployment and source verification | LIVE_PASS | `packages/chain/deployments/mainnet.json`, `evidence/mainnet/deployment-check.json`, `evidence/mainnet/verification.json` |
 | Own-funds Mainnet canary | LIVE_PASS (29 Nov): 17/17 receipts, exact reconciliation, rechecked through a separate RPC. Team wallets only | `evidence/mainnet/canary.json`, `evidence/mainnet/canary-funding.json` |
-| Production API, D1 and Pages | LIVE_PASS (view-only checkout): https://cotally.pages.dev, API https://cotally-api-mainnet.ayoolarachi.workers.dev, D1 `cotally-mainnet`, indexer running | `evidence/cloudflare/` |
+| Production API, D1 and Pages | LIVE_PASS (checkout open since 29 Nov, owner-approved): https://cotally.pages.dev, API https://cotally-api-mainnet.ayoolarachi.workers.dev, D1 `cotally-mainnet`, indexer running | `evidence/cloudflare/` |
 | Public Testnet | Waived by the owner on 23 November | `docs/decisions/testnet-waiver.json` |
 | QIE ID, QIEDEX funding, private digital fulfilment | DEFERRED (P1; not started so P0 is not put at risk) | |
 | External merchants or customers | None yet | `docs/TRACTION.md` |
@@ -41,3 +41,5 @@ Also on 27 November: the pricing check and its correction in the offer wizard, t
 4. Approve creating the free-tier Cloudflare resources (D1 `cotally-mainnet`, Worker `cotally-api-mainnet`, Pages project `cotally`) on your account, and decide when to make the repository public.
 
 The human team must also write the team contribution statement, record the demo video and submit on hackathon.qie.digital.
+
+On 29 November the owner approved public checkout in writing (`docs/decisions/public-checkout.json`) after the canary passed; the site was redeployed with checkout enabled. Note: the public metrics on `/status` currently show only the team canary activity (3 orders, 2 buyer wallets), which is excluded from adoption figures in `docs/TRACTION.md`.

@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-29T16:21:58.795Z",
-  "sourceCommit": "bb1827e8530d11da6460afd7498e238bc1ec76de",
-  "workingTreeClean": true,
+  "generatedAt": "2026-11-29T16:37:04.691Z",
+  "sourceCommit": "062b9fec3116f254361c37a6fbb695e12f24629b",
+  "workingTreeClean": false,
   "achieved": [
     "LOCAL_READY",
     "TESTNET_READY",
@@ -70,7 +70,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD bb1827e8530d11da6460afd7498e238bc1ec76de; code changed since: none"
+      "detail": "tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD 062b9fec3116f254361c37a6fbb695e12f24629b; code changed since: none"
     },
     {
       "id": "security.solhint",
