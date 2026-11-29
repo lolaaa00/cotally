@@ -94,9 +94,9 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   const gap = Math.min(0.08, seg * 0.18);
   const segGeo = new THREE.TorusGeometry(R, tube, 28, 48, seg - gap);
   // Empty seats: smoked iridescent glass that still catches the rim light.
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#d9d2ec", roughness: 0.12, metalness: 0, transmission: 0.55, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.9, iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520], envMapIntensity: 2.2, specularIntensity: 1 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#d9d2ec", roughness: 0.26, metalness: 0, transmission: 0.55, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.9, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 520], envMapIntensity: 1.5, specularIntensity: 0.8 });
   // Funded seats: deep aubergine lacquer; colour comes from the lights, as in a studio shot.
-  const funded = new THREE.MeshPhysicalMaterial({ color: LACQUER, roughness: 0.16, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.12, iridescenceIOR: 1.2, sheen: 0.12, sheenColor: LILAC, envMapIntensity: 1.1 });
+  const funded = new THREE.MeshPhysicalMaterial({ color: LACQUER, roughness: 0.32, metalness: 0.12, clearcoat: 0.5, clearcoatRoughness: 0.2, sheen: 0.25, sheenRoughness: 0.6, sheenColor: LILAC, envMapIntensity: 0.85 });
   type Seg = { mesh: THREE.Mesh; slotAngle: number; t: number; target: number };
   const segs: Seg[] = [];
   for (let i = 0; i < n; i++) {
@@ -110,7 +110,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
 
   // Core: glass-and-light sphere with its own point light.
   // Core: a dark glass bead lit from inside, so its colour reads instead of clipping to white.
-  const coreMat = new THREE.MeshPhysicalMaterial({ color: "#0c0a0e", emissive: LILAC.clone(), emissiveIntensity: 0.45, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03, metalness: 0.1, envMapIntensity: 1.5 });
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: "#0c0a0e", emissive: LILAC.clone(), emissiveIntensity: 0.45, roughness: 0.22, clearcoat: 0.5, clearcoatRoughness: 0.15, metalness: 0.05, envMapIntensity: 1.1 });
   const core = new THREE.Mesh(new THREE.SphereGeometry(0.42, 64, 64), coreMat);
   group.add(core);
   const coreLight = new THREE.PointLight(LILAC.clone(), 6, 6, 2);
@@ -121,7 +121,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   scene.add(glowPool);
 
   // Studio light: warm key with shadow, cool rim behind, low fill.
-  const key = new THREE.SpotLight("#ffd2ad", 320, 22, Math.PI / 9, 0.65, 1.6);
+  const key = new THREE.SpotLight("#ffd2ad", 290, 22, Math.PI / 8, 0.85, 1.6);
   key.position.set(3.8, 6.5, 4.2);
   key.target.position.set(0, 1.2, 0);
   key.castShadow = true;

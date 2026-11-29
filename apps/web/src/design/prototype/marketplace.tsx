@@ -37,9 +37,9 @@ function FundingRule({ s, compact }: { s: Sample; compact?: boolean }) {
           <span key={t} className={`absolute -top-[5px] h-[13px] w-px ${s.funded >= t ? "bg-[var(--fg)]" : "bg-[var(--fg-muted)]"}`} style={{ left: `${(t / s.max) * 100}%` }} />
         ))}
       </div>
-      <p className="t-num mt-2 flex justify-between gap-3 whitespace-nowrap text-xs text-[var(--fg-muted)]">
-        <span>{s.funded}/{s.max}{compact ? "" : " joined"}</span>
-        <span>{s.tiers.find((t) => t > s.funded) ? `${s.tiers.find((t) => t > s.funded)! - s.funded} to next${compact ? "" : " price"}` : "best price"}</span>
+      <p className="t-num mt-2.5 flex justify-between gap-3 whitespace-nowrap text-[0.8125rem] text-[var(--fg-muted)]">
+        <span><strong className="font-semibold text-[var(--fg)]">{s.funded}</strong>/{s.max}{compact ? "" : " joined"}</span>
+        <span>{s.tiers.find((t) => t > s.funded) ? <><strong className="font-semibold text-[var(--fg)]">{s.tiers.find((t) => t > s.funded)! - s.funded}</strong> to next{compact ? "" : " price"}</> : "best price"}</span>
       </p>
     </div>
   );
@@ -50,7 +50,7 @@ function PriceLine({ s, large }: { s: Sample; large?: boolean }) {
     <p className={`flex items-baseline gap-3 ${large ? "text-4xl sm:text-5xl" : "text-2xl"}`}>
       <span className="font-[family-name:var(--font-display)]">{s.to}</span>
       <span className="t-num text-sm text-[var(--fg-muted)] line-through decoration-1">{s.from}</span>
-      <span className="t-label !text-[0.65rem]">QUSDC at {s.at}</span>
+      <span className="t-meta">QUSDC each at {s.at}</span>
     </p>
   );
 }
@@ -89,7 +89,7 @@ export function Marketplace() {
               </div>
               <div className="mt-7 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div>
-                  <p className="t-label">{FEATURE.merchant} · closes in {FEATURE.closes}</p>
+                  <p className="t-meta"><strong>{FEATURE.merchant}</strong> · closes in {FEATURE.closes}</p>
                   <h3 className="mt-3 max-w-xl font-[family-name:var(--font-display)] text-3xl leading-[1.05] sm:text-4xl">{FEATURE.title}</h3>
                 </div>
                 <span className="inline-flex size-14 items-center justify-center rounded-full border border-[var(--fg)] transition-transform duration-500 [transition-timing-function:var(--ease-enter)] group-hover:-rotate-45 group-hover:bg-[var(--fg)] group-hover:text-[var(--bg)]"><ArrowUpRight className="size-5" /></span>
@@ -117,7 +117,7 @@ export function Marketplace() {
                     <div className="media-inner h-full w-full"><OfferImage category={s.category} alt={s.title} /></div>
                     <span className="t-label absolute left-4 top-4 z-10 !text-white/80">No. {s.no}</span>
                   </div>
-                  <p className="t-label mt-5">{s.merchant}</p>
+                  <p className="t-meta mt-5"><strong>{s.merchant}</strong> · closes in {s.closes}</p>
                   <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl leading-tight">{s.title}</h3>
                   <div className="mt-4 space-y-4"><PriceLine s={s} /><FundingRule s={s} /></div>
                 </a>
@@ -139,10 +139,10 @@ export function Marketplace() {
                 <span className="hidden aspect-[5/4] overflow-hidden rounded-[3px] sm:block [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110 [&_span]:hidden"><OfferImage category={s.category} alt="" /></span>
                 <span>
                   <span className="block text-lg font-medium leading-snug transition-transform duration-500 [transition-timing-function:var(--ease-enter)] group-hover:translate-x-1">{s.title}</span>
-                  <span className="t-label">{s.merchant}</span>
+                  <span className="t-meta">{s.merchant}</span>
                 </span>
                 <span className="hidden sm:block"><FundingRule s={s} compact /></span>
-                <span className="t-num hidden text-sm sm:block">{s.closes} left</span>
+                <span className="t-meta hidden sm:block"><strong>{s.closes}</strong> left</span>
                 <span className="font-[family-name:var(--font-display)] text-2xl">{s.to}</span>
               </li>
             ))}

@@ -53,11 +53,11 @@ export function renderStill(host: HTMLElement, category: StillCategory) {
     scene.add(p);
   }
 
-  const lacquer = new THREE.MeshPhysicalMaterial({ color: "#2b1736", roughness: 0.16, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.1 });
+  const lacquer = new THREE.MeshPhysicalMaterial({ color: "#2e1a3a", roughness: 0.34, metalness: 0.12, clearcoat: 0.45, clearcoatRoughness: 0.22, envMapIntensity: 0.85, sheen: 0.25, sheenRoughness: 0.6, sheenColor: new THREE.Color("#8f78c9") });
   const lacquerDark = new THREE.MeshPhysicalMaterial({ color: "#120b16", roughness: 0.42, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.6 });
-  const chrome = new THREE.MeshPhysicalMaterial({ color: "#e9e4f2", metalness: 1, roughness: 0.07, envMapIntensity: 1.6 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#e4dcf5", roughness: 0.1, transmission: 0.6, thickness: 0.4, ior: 1.5, transparent: true, opacity: 0.88, iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520], envMapIntensity: 2.2 });
-  const citrus = new THREE.MeshPhysicalMaterial({ color: "#10120a", emissive: new THREE.Color("#d8f36a"), emissiveIntensity: 1.3, roughness: 0.1, clearcoat: 1 });
+  const chrome = new THREE.MeshPhysicalMaterial({ color: "#ded8e8", metalness: 1, roughness: 0.22, envMapIntensity: 1.25 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#e4dcf5", roughness: 0.26, transmission: 0.6, thickness: 0.4, ior: 1.5, transparent: true, opacity: 0.88, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 520], envMapIntensity: 1.5 });
+  const citrus = new THREE.MeshPhysicalMaterial({ color: "#10120a", emissive: new THREE.Color("#d8f36a"), emissiveIntensity: 1.2, roughness: 0.3, clearcoat: 0.4 });
 
   const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.2, 96), lacquerDark);
   pedestal.position.y = 0.1;
@@ -167,7 +167,7 @@ export function renderStill(host: HTMLElement, category: StillCategory) {
     }
   }
 
-  const key = new THREE.SpotLight("#ffd2ad", 340, 22, Math.PI / 8, 0.6, 1.6);
+  const key = new THREE.SpotLight("#ffd2ad", 300, 22, Math.PI / 7, 0.85, 1.6);
   key.position.set(3.6, 6.8, 4.6);
   key.target.position.set(0, 1, 0);
   key.castShadow = true;

@@ -183,10 +183,20 @@
 }
 .cot .t-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fg-muted);
+}
+/* Secondary product information: readable sans, never tiny caps. */
+.cot .t-meta {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+.cot .t-meta strong {
+  color: var(--fg);
+  font-weight: 600;
 }
 .cot .t-num {
   font-family: var(--font-mono);
