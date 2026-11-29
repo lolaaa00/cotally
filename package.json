@@ -45,6 +45,7 @@
     "preflight": "node scripts/preflight.mjs",
     "release:report": "node scripts/release-report.mjs",
     "rehearse:mainnet-fork": "node scripts/fork-rehearsal.mjs",
+    "canary:fund": "node scripts/fund-canary-wallets.mjs",
     "canary:mainnet": "node scripts/mainnet-canary.mjs"
   },
   "devDependencies": {
