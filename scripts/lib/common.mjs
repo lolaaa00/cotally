@@ -75,9 +75,15 @@ export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
  * (observed 2026-11-28 on rpc1mainnet: a valid CotallyOrders deployment reverted InvalidPaymentToken there while
  * eth_estimateGas succeeded), so viem must never be left to fill gas or fees. Gas gets a 20% margin.
  */
-export async function explicitTxFields(pub, estimate) {
+export async function explicitTxFields(pub, estimate, probe) {
+  if (typeof estimate.from !== "string") throw new Error("explicitTxFields: estimate.from must be a plain address");
   const [gas, gasPrice, nonce, chainId] = await Promise.all([estimate(), pub.getGasPrice(), pub.getTransactionCount({ address: estimate.from, blockTag: "pending" }), pub.getChainId()]);
-  return { gas: (gas * 12n) / 10n, gasPrice, nonce, chainId, type: "legacy" };
+  const limit = (gas * 12n) / 10n;
+  // Never trust an estimate alone: replay the exact call with the exact gas limit first (eth_call, nothing is sent).
+  // On 2026-11-28 viem estimated a QUSDC transfer through QIE's eth_fillTransaction at 21,584 gas (needs ~52,200);
+  // the transaction ran out of gas. Estimates must use a plain address so viem calls eth_estimateGas directly.
+  if (probe) await pub.call({ account: estimate.from, ...probe, gas: limit });
+  return { gas: limit, gasPrice, nonce, chainId, type: "legacy" };
 }
 
 /**

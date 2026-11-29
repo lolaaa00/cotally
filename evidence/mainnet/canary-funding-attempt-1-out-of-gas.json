@@ -1,0 +1,29 @@
+{
+  "status": "IN_PROGRESS",
+  "chainId": 1990,
+  "label": "Team-operated canary wallet funding; not customer activity.",
+  "before": {
+    "sender": {
+      "address": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "qie": "797398903250000000",
+      "qusdc": "2203717"
+    },
+    "buyer1": {
+      "address": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "qie": "0",
+      "qusdc": "0"
+    },
+    "buyer2": {
+      "address": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "qie": "0",
+      "qusdc": "0"
+    }
+  },
+  "transactions": [
+    {
+      "label": "buyer1 0.02 QUSDC",
+      "hash": "0x1730df0b18892e7bfa682758c4fc6e6f4f7630729f8a24aaa30641f20e5498b7",
+      "status": "SENT"
+    }
+  ]
+}

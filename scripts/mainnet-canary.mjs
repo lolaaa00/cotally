@@ -15,7 +15,7 @@
 //   C failed acceptance: base 0.01, min 1, max 2, tier 2 → 0.009. B2 1 unit. Merchant never accepts; B2 claims 0.01.
 // Every transaction is recorded with its receipt; every balance change is reconciled exactly.
 // These are team-operated canary transactions, not customer activity.
-import { createPublicClient, createWalletClient, http, decodeEventLog, getAddress, formatUnits, keccak256, toHex } from "viem";
+import { createPublicClient, createWalletClient, http, decodeEventLog, getAddress, formatUnits, keccak256, toHex, encodeFunctionData } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
 import { commitOffer, OFFER_SCHEMA_ID, DELIVERY_DISCLAIMER } from "../packages/shared/dist/index.js";
@@ -85,8 +85,9 @@ const save = (extra = {}) => writeJson(evidencePath, { status: "IN_PROGRESS", ch
 
 async function send(label, who, address, abi, functionName, args) {
   const { request } = await pub.simulateContract({ account: acct[who], address, abi, functionName, args });
-  const estimate = Object.assign(() => pub.estimateContractGas({ account: acct[who], address, abi, functionName, args }), { from: acct[who].address });
-  const hash = await wallets[who].writeContract({ ...request, ...(await explicitTxFields(pub, estimate)) });
+  const estimate = Object.assign(() => pub.estimateContractGas({ account: acct[who].address, address, abi, functionName, args }), { from: acct[who].address });
+  const probe = { to: address, data: encodeFunctionData({ abi, functionName, args }) };
+  const hash = await wallets[who].writeContract({ ...request, ...(await explicitTxFields(pub, estimate, probe)) });
   txs.push({ label, who, from: acct[who].address, functionName, hash, status: "SENT" });
   await save();
   const rc = await pub.waitForTransactionReceipt({ hash, timeout: 300_000 });

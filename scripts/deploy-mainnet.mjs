@@ -41,7 +41,7 @@ if ((await pub.getChainId()) !== 1990) fail("RPC is not QIE Mainnet");
 const orders = await loadArtifact("CotallyOrders");
 const deployArgs = [MAINNET_QUSDC_ADDRESS, ...caps.args];
 const estimate = Object.assign(() => pub.estimateGas({ account: account.address, data: encodeDeployData({ abi: orders.abi, bytecode: orders.bytecode, args: deployArgs }) }), { from: account.address });
-const tx = await explicitTxFields(pub, estimate);
+const tx = await explicitTxFields(pub, estimate, { data: encodeDeployData({ abi: orders.abi, bytecode: orders.bytecode, args: deployArgs }) });
 const maxCost = tx.gas * tx.gasPrice;
 if ((await pub.getBalance({ address: account.address })) < maxCost) fail(`Deployer cannot cover the maximum gas cost ${formatEther(maxCost)} QIE`);
 log(`Deploying with gas limit ${tx.gas}, gas price ${tx.gasPrice} wei, nonce ${tx.nonce} (max cost ${formatEther(maxCost)} QIE)`);

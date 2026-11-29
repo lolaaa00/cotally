@@ -2,7 +2,7 @@
 // canary buyer wallets in .env. Default is a read-only plan. Broadcasting needs --broadcast and
 // CANARY_FUNDING_AUTHORIZATION equal to the printed phrase (it names the sender, both recipients and both amounts).
 // Keys are read from .env and never printed. Every transfer is receipt-checked and recorded.
-import { createPublicClient, createWalletClient, http, formatEther, formatUnits, parseEther, parseAbi } from "viem";
+import { createPublicClient, createWalletClient, http, formatEther, formatUnits, parseEther, parseAbi, encodeFunctionData } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { qieMainnet, MAINNET_QUSDC_ADDRESS, erc20Abi } from "../packages/chain/dist/index.js";
 import { loadEnvFile, writeJson, log, fail, explicitTxFields } from "./lib/common.mjs";
@@ -53,12 +53,13 @@ const record = async (label, hash) => {
 };
 for (const [i, addr] of to.entries()) {
   if ((await qusdc(addr)) < QUSDC_EACH) {
-    const est = Object.assign(() => pub.estimateContractGas({ account: from, address: MAINNET_QUSDC_ADDRESS, abi: transferAbi, functionName: "transfer", args: [addr, QUSDC_EACH] }), { from: from.address });
-    await record(`buyer${i + 1} 0.02 QUSDC`, await wallet.writeContract({ address: MAINNET_QUSDC_ADDRESS, abi: transferAbi, functionName: "transfer", args: [addr, QUSDC_EACH], ...(await explicitTxFields(pub, est)) }));
+    const est = Object.assign(() => pub.estimateContractGas({ account: from.address, address: MAINNET_QUSDC_ADDRESS, abi: transferAbi, functionName: "transfer", args: [addr, QUSDC_EACH] }), { from: from.address });
+    const probe = { to: MAINNET_QUSDC_ADDRESS, data: encodeFunctionData({ abi: transferAbi, functionName: "transfer", args: [addr, QUSDC_EACH] }) };
+    await record(`buyer${i + 1} 0.02 QUSDC`, await wallet.writeContract({ address: MAINNET_QUSDC_ADDRESS, abi: transferAbi, functionName: "transfer", args: [addr, QUSDC_EACH], ...(await explicitTxFields(pub, est, probe)) }));
   }
   if ((await pub.getBalance({ address: addr })) < QIE_EACH) {
-    const est = Object.assign(() => pub.estimateGas({ account: from, to: addr, value: QIE_EACH }), { from: from.address });
-    await record(`buyer${i + 1} 0.05 QIE`, await wallet.sendTransaction({ to: addr, value: QIE_EACH, ...(await explicitTxFields(pub, est)) }));
+    const est = Object.assign(() => pub.estimateGas({ account: from.address, to: addr, value: QIE_EACH }), { from: from.address });
+    await record(`buyer${i + 1} 0.05 QIE`, await wallet.sendTransaction({ to: addr, value: QIE_EACH, ...(await explicitTxFields(pub, est, { to: addr, value: QIE_EACH })) }));
   }
 }
 const after = await snap();
