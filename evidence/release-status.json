@@ -1,62 +1,17 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-29T15:48:19.393Z",
-  "sourceCommit": "933c7ffd3a8e1caac2f62929b312c4d75b377728",
-  "workingTreeClean": false,
-  "achieved": [],
-  "overall": "BLOCKED",
-  "blocked": [
-    {
-      "gate": "LOCAL_READY",
-      "reason": "Local checks missing, failing or recorded for a different commit",
-      "missing": [
-        "local.results-current"
-      ],
-      "resumeCommand": "npm run test:all && npm run preflight",
-      "proofRequired": "evidence/local/test-results.json all PASS for HEAD"
-    },
-    {
-      "gate": "TESTNET_VERIFIED",
-      "reason": "No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist",
-      "missing": [
-        "QIE_TESTNET_DEPLOYER_PRIVATE_KEY (local .env only)",
-        "Testnet QIE gas from https://www.qie.digital/faucet"
-      ],
-      "resumeCommand": "npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight",
-      "proofRequired": "chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json"
-    },
-    {
-      "gate": "MAINNET_CANDIDATE",
-      "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
-      "missing": [
-        "Testnet evidence or a current waiver"
-      ],
-      "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
-      "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
-    },
-    {
-      "gate": "MAINNET_VERIFIED",
-      "reason": "Mainnet deployment requires explicit human authorisation, real QIE gas and own QUSDC for the canary",
-      "missing": [
-        "explicit written authorisation naming chain 1990, QUSDC, signer and commit",
-        "QIE gas on the Mainnet deployer",
-        "small own-funds QUSDC for canary"
-      ],
-      "resumeCommand": "MAINNET_DEPLOY_AUTHORIZATION='<phrase from prepare:mainnet>' npm run deploy:mainnet -- --broadcast",
-      "proofRequired": "chain-1990 deployment receipt, verified source, reconciled canary receipts"
-    },
-    {
-      "gate": "SUBMISSION_READY",
-      "reason": "Needs MAINNET_VERIFIED plus live Cloudflare deployment and human review of the submission",
-      "missing": [
-        "MAINNET_VERIFIED",
-        "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_D1_DATABASE_ID",
-        "human submission on https://hackathon.qie.digital/"
-      ],
-      "resumeCommand": "npm run deploy:api && npm run deploy:pages && npm run preflight",
-      "proofRequired": "public URL, verified Mainnet contract, demo video produced by the team"
-    }
+  "generatedAt": "2026-11-29T16:21:58.795Z",
+  "sourceCommit": "bb1827e8530d11da6460afd7498e238bc1ec76de",
+  "workingTreeClean": true,
+  "achieved": [
+    "LOCAL_READY",
+    "TESTNET_READY",
+    "MAINNET_CANDIDATE",
+    "MAINNET_VERIFIED",
+    "SUBMISSION_READY"
   ],
+  "overall": "SUBMISSION_READY",
+  "blocked": [],
   "notRun": [
     "ci.remote"
   ],
@@ -113,9 +68,9 @@
     {
       "id": "local.results-current",
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 6bc00507ef3830911c695971ce7637eb8ea6f24d; HEAD 933c7ffd3a8e1caac2f62929b312c4d75b377728; code changed since: package.json, scripts/deploy-mainnet.mjs, scripts/fund-canary-wallets.mjs, scripts/lib/common.mjs, scripts/mainnet-canary.mjs"
+      "detail": "tested bb1827e8530d11da6460afd7498e238bc1ec76de; HEAD bb1827e8530d11da6460afd7498e238bc1ec76de; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -179,7 +134,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "fork rehearsal is stale: package.json, scripts/deploy-mainnet.mjs, scripts/fund-canary-wallets.mjs"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at bb1827e8530d11da6460afd7498e238bc1ec76de"
     },
     {
       "id": "mainnet.readiness",
@@ -222,7 +177,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: apps/web/app/layout.tsx, package.json, packages/chain/deployments/mainnet.json"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46280462574 tested e0bed4f; code changed since: scripts/preflight.mjs, scripts/release-report.mjs"
     },
     {
       "id": "docs.README.md",
@@ -258,6 +213,13 @@
       "id": "docs.docs/submission/SUBMISSION.md",
       "description": "docs/submission/SUBMISSION.md present",
       "status": "PASS"
+    }
+  ],
+  "waivedGates": [
+    {
+      "gate": "TESTNET_VERIFIED",
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at bb1827e8530d11da6460afd7498e238bc1ec76de",
+      "record": "docs/decisions/testnet-waiver.json"
     }
   ]
 }

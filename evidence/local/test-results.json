@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T18:15:10.187Z",
+  "generatedAt": "2026-11-29T16:21:13.569Z",
   "host": "darwin-x64 node v22.23.1",
-  "sourceCommit": "6bc00507ef3830911c695971ce7637eb8ea6f24d",
+  "sourceCommit": "bb1827e8530d11da6460afd7498e238bc1ec76de",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 172,
+      "durationSec": 27,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 216,
+      "durationSec": 46,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 125,
+      "durationSec": 19,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 236,
+      "durationSec": 63,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 89,
+      "durationSec": 49,
       "counts": {
         "vitestPassed": 55
       }
@@ -53,7 +53,7 @@
       "command": "npm run test:integration",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 15,
+      "durationSec": 7,
       "counts": {
         "lifecycleChecksPassed": 27,
         "lifecycleChecks": 27,
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 57,
+      "durationSec": 17,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 460,
+      "durationSec": 122,
       "counts": {
         "playwrightPassed": 13
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-11-28T18:07:33.009Z",
-    "duration": 456938.817,
+    "startTime": "2026-11-29T16:19:14.348Z",
+    "duration": 119150.89199999999,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,
