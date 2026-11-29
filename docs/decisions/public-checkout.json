@@ -1,11 +1,13 @@
 {
-  "status": "NOT_APPROVED",
-  "requires": [
-    "Mainnet contract source verified on the explorer",
-    "Own-funds canary PASS (settlement, rebates, both refund paths, exact reconciliation)",
-    "Owner approval of the remaining risks: QUSDC issuer burn (F-04/IR-01), non-delivery (F-05/IR-02), global capacity exhaustion (F-10/IR-03), no professional audit"
-  ],
-  "ownerWords": null,
-  "approvedAt": null,
-  "note": "Condition from the external review of 2026-11-28. Until APPROVED, production Pages is a read-only Mainnet preview."
+  "status": "APPROVED",
+  "approvedAt": "2026-11-29",
+  "approvedBy": "project owner, in chat",
+  "ownerWords": "Yes, open checkout",
+  "context": "Reply to: \"Do you approve opening public checkout on cotally.pages.dev and accept the risks above?\" after the owner was shown: QUSDC issuer burn of escrowed tokens (capped at 200 QUSDC, burned tokens cannot be restored; F-04/IR-01); merchant acceptance does not prove delivery (F-05/IR-02); a full shared 200 QUSDC cap blocks new deposits until orders settle (F-10/IR-03); the security review was limited and AI-assisted, not a professional audit.",
+  "prerequisitesMet": {
+    "sourceVerification": "evidence/mainnet/verification.json (VERIFIED)",
+    "canary": "evidence/mainnet/canary.json (PASS, 17/17 receipts, exact reconciliation)",
+    "reviewerCondition": "docs/decisions/independent-review.json"
+  },
+  "limits": "Exposure stays bounded by the immutable caps: 50 QUSDC per order, 200 QUSDC outstanding in total."
 }
