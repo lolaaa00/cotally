@@ -23,7 +23,6 @@
 - QIE's `eth_fillTransaction` mis-estimates gas. The release scripts estimate with `eth_estimateGas` and replay each call at its exact gas limit before sending; browser wallets do their own estimation.
 - When the indexer is unavailable, the dashboard's direct-chain fallback scans at most 25 × 9,000 recent blocks; older orders remain reachable by link.
 - Indexer metrics sum amounts in SQLite 64-bit integers, so they are display-only for very large values.
-- The three canary orders were created by script without a stored description, so their pages show "Description unavailable".
 
 ## Security and adoption
 
