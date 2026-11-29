@@ -1,6 +1,6 @@
 # QIE Hackathon 3.0 submission draft. Do not submit until gates pass.
 
-> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet, its source verified and the app hosted at https://cotally.pages.dev; the own-funds canary is still pending, so checkout is view-only. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
+> The organisers state "Mainnet only" and ask for the GitHub repository, live demo URL, deployed contract address and track (hackathon.qie.digital, checked 27 Nov 2026). On 28 November COTALLY was deployed on QIE Mainnet, its source verified and the app hosted at https://cotally.pages.dev. On 29 November a team-operated canary with real QUSDC passed (17 transactions: accepted order with rebates, failed-minimum and failed-acceptance refunds, all balances reconciled). Public checkout stays view-only until the owner approves it. Fill in the table below only from `packages/chain/deployments/mainnet.json` and real URLs. A human team member must review, own and submit this; it is not submitted automatically.
 
 ## Submission fields (per the site's Builder Quickstart)
 

@@ -1,0 +1,70 @@
+{
+  "status": "FUNDED",
+  "chainId": 1990,
+  "label": "Team-operated canary wallet funding; not customer activity.",
+  "before": {
+    "sender": {
+      "address": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "qie": "797369765750000000",
+      "qusdc": "2203717"
+    },
+    "buyer1": {
+      "address": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "qie": "0",
+      "qusdc": "0"
+    },
+    "buyer2": {
+      "address": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "qie": "0",
+      "qusdc": "0"
+    }
+  },
+  "after": {
+    "sender": {
+      "address": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "qie": "697205151250000000",
+      "qusdc": "2163717"
+    },
+    "buyer1": {
+      "address": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "qie": "50000000000000000",
+      "qusdc": "20000"
+    },
+    "buyer2": {
+      "address": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "qie": "50000000000000000",
+      "qusdc": "20000"
+    }
+  },
+  "transactions": [
+    {
+      "label": "buyer1 0.02 QUSDC",
+      "hash": "0x2ab02bf4773918761753d4e265ddeb238d734d93624e7e4d66ce84c68596bd6f",
+      "status": "success",
+      "block": "12260791",
+      "gasUsed": "52162"
+    },
+    {
+      "label": "buyer1 0.05 QIE",
+      "hash": "0x8ac722b2c5c9930419881288257849f74c7c525a7e4013e51efcf423f2e93c73",
+      "status": "success",
+      "block": "12260800",
+      "gasUsed": "21000"
+    },
+    {
+      "label": "buyer2 0.02 QUSDC",
+      "hash": "0xd0dad592af72ba1c538f4b4e0a674f7e14cea9f1c81401ded07caff116f7a75f",
+      "status": "success",
+      "block": "12260812",
+      "gasUsed": "52162"
+    },
+    {
+      "label": "buyer2 0.05 QIE",
+      "hash": "0xb4adcac552bcad45ca6486d06b0d7477fdd017487aa0d0c712356e7eba3934d1",
+      "status": "success",
+      "block": "12260818",
+      "gasUsed": "21000"
+    }
+  ],
+  "finishedAt": "2026-11-29T15:36:59.323Z"
+}

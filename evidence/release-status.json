@@ -1,15 +1,20 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-28T18:15:42.998Z",
-  "sourceCommit": "6bc00507ef3830911c695971ce7637eb8ea6f24d",
+  "generatedAt": "2026-11-29T15:48:19.393Z",
+  "sourceCommit": "933c7ffd3a8e1caac2f62929b312c4d75b377728",
   "workingTreeClean": false,
-  "achieved": [
-    "LOCAL_READY",
-    "TESTNET_READY",
-    "MAINNET_CANDIDATE"
-  ],
+  "achieved": [],
   "overall": "BLOCKED",
   "blocked": [
+    {
+      "gate": "LOCAL_READY",
+      "reason": "Local checks missing, failing or recorded for a different commit",
+      "missing": [
+        "local.results-current"
+      ],
+      "resumeCommand": "npm run test:all && npm run preflight",
+      "proofRequired": "evidence/local/test-results.json all PASS for HEAD"
+    },
     {
       "gate": "TESTNET_VERIFIED",
       "reason": "No authorised, faucet-funded Testnet deployer key; no Testnet deployment or lifecycle receipts exist",
@@ -19,6 +24,15 @@
       ],
       "resumeCommand": "npm run deploy:testnet && npm run verify:testnet && npm run smoke:testnet && npm run preflight",
       "proofRequired": "chain-1983 receipts with status success, decoded events and exact balance reconciliation in evidence/testnet/*.json"
+    },
+    {
+      "gate": "MAINNET_CANDIDATE",
+      "reason": "Requires Testnet evidence or a recorded owner waiver with a current fork rehearsal, Slither PASS, no open High/Critical finding, read-only Mainnet preflight and an independent security review",
+      "missing": [
+        "Testnet evidence or a current waiver"
+      ],
+      "resumeCommand": "npm run test:security && npm run prepare:mainnet && npm run preflight",
+      "proofRequired": "evidence/mainnet/readiness.json status MAINNET_CANDIDATE"
     },
     {
       "gate": "MAINNET_VERIFIED",
@@ -44,7 +58,6 @@
     }
   ],
   "notRun": [
-    "mainnet.canary",
     "ci.remote"
   ],
   "checks": [
@@ -100,9 +113,9 @@
     {
       "id": "local.results-current",
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
-      "status": "PASS",
+      "status": "FAIL",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 6bc00507ef3830911c695971ce7637eb8ea6f24d; HEAD 6bc00507ef3830911c695971ce7637eb8ea6f24d; code changed since: none"
+      "detail": "tested 6bc00507ef3830911c695971ce7637eb8ea6f24d; HEAD 933c7ffd3a8e1caac2f62929b312c4d75b377728; code changed since: package.json, scripts/deploy-mainnet.mjs, scripts/fund-canary-wallets.mjs, scripts/lib/common.mjs, scripts/mainnet-canary.mjs"
     },
     {
       "id": "security.solhint",
@@ -166,7 +179,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 6bc00507ef3830911c695971ce7637eb8ea6f24d"
+      "detail": "fork rehearsal is stale: package.json, scripts/deploy-mainnet.mjs, scripts/fund-canary-wallets.mjs"
     },
     {
       "id": "mainnet.readiness",
@@ -189,7 +202,7 @@
     {
       "id": "mainnet.canary",
       "description": "Real-value QUSDC canary (settlement + refund)",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "evidence": "packages/chain/deployments/mainnet.json"
     },
     {
@@ -209,7 +222,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: apps/web/app/layout.tsx, packages/chain/deployments/mainnet.json, packages/shared/src/economics.test.ts"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46165075468 tested d36cdf5; code changed since: apps/web/app/layout.tsx, package.json, packages/chain/deployments/mainnet.json"
     },
     {
       "id": "docs.README.md",

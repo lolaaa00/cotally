@@ -28,6 +28,7 @@
   "sourceVerification": "VERIFIED",
   "deployedAt": "2026-11-28T17:08:50.138Z",
   "rpcUrl": "https://rpc1mainnet.qie.digital/",
-  "canary": "NOT_RUN",
-  "notes": "Deployed under explicit authorisation. Public checkout stays disabled until verification and the canary pass."
+  "canary": "PASS",
+  "notes": "Deployed under explicit authorisation. Public checkout stays disabled until verification and the canary pass.",
+  "canaryEvidence": "evidence/mainnet/canary.json"
 }

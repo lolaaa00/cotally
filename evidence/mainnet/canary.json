@@ -1,0 +1,550 @@
+{
+  "status": "PASS",
+  "chainId": 1990,
+  "contract": "0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
+  "label": "Team-operated canary wallets; not customer activity.",
+  "wallets": {
+    "merchant": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+    "b1": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+    "b2": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba"
+  },
+  "failure": null,
+  "before": {
+    "merchant": {
+      "qusdc": "2163717",
+      "qie": "697205151250000000"
+    },
+    "b1": {
+      "qusdc": "20000",
+      "qie": "50000000000000000"
+    },
+    "b2": {
+      "qusdc": "20000",
+      "qie": "50000000000000000"
+    },
+    "contract": {
+      "qusdc": "0"
+    },
+    "solvency": {
+      "balance": "0",
+      "liabilities": "0",
+      "deficit": "0"
+    }
+  },
+  "after": {
+    "merchant": {
+      "qusdc": "2179717",
+      "qie": "696422383000000000"
+    },
+    "b1": {
+      "qusdc": "12000",
+      "qie": "49369362125000000"
+    },
+    "b2": {
+      "qusdc": "12000",
+      "qie": "49435391750000000"
+    },
+    "contract": {
+      "qusdc": "0"
+    },
+    "solvency": {
+      "balance": "0",
+      "liabilities": "0",
+      "deficit": "0"
+    }
+  },
+  "qusdcDeltas": {
+    "merchant": "16000",
+    "b1": "-8000",
+    "b2": "-8000",
+    "contract": "0"
+  },
+  "qieGasSpent": {
+    "merchant": "0.00078276825",
+    "b1": "0.000630637875",
+    "b2": "0.00056460825"
+  },
+  "scenarios": {
+    "A": {
+      "orderId": "3",
+      "provisionalPriceBeforeAccept": "8000",
+      "finalBeforeAccept": false,
+      "merchantProceeds": "16000",
+      "duplicateRebate": {
+        "expected": "AlreadyClaimed",
+        "result": "AlreadyClaimed",
+        "pass": true
+      },
+      "duplicateProceeds": {
+        "expected": "AlreadyClaimed",
+        "result": "AlreadyClaimed",
+        "pass": true
+      },
+      "canonicalJson": "{\"deliveryDisclaimer\":\"COTALLY settles payments on-chain only. Merchant acceptance does not prove delivery. Fulfilment is the merchant's off-chain responsibility.\",\"description\":\"Team-operated COTALLY Mainnet canary order. Not a real product; used to verify settlement, rebates and refunds with real QUSDC.\",\"fulfilment\":{\"details\":\"Nothing is delivered. This order exists only to test settlement on QIE Mainnet.\",\"method\":\"other\",\"timeline\":\"Not applicable\"},\"merchantDisplayName\":\"COTALLY team (canary)\",\"merchantTerms\":\"Canary order operated by the COTALLY team with its own wallets. No product or service is sold.\",\"productType\":\"other\",\"schema\":\"cotally.offer.v1\",\"title\":\"COTALLY canary A — accepted with rebate\",\"unitLabel\":\"canary unit\",\"unitsOffered\":2}",
+      "offerHash": "0xe782a130c7dda658dba307d43b34a2dc8c7e611c47f2fc882bad28e39c753c0a"
+    },
+    "B": {
+      "orderId": "1",
+      "duplicateRefund": {
+        "expected": "AlreadyClaimed",
+        "result": "AlreadyClaimed",
+        "pass": true
+      },
+      "canonicalJson": "{\"deliveryDisclaimer\":\"COTALLY settles payments on-chain only. Merchant acceptance does not prove delivery. Fulfilment is the merchant's off-chain responsibility.\",\"description\":\"Team-operated COTALLY Mainnet canary order. Not a real product; used to verify settlement, rebates and refunds with real QUSDC.\",\"fulfilment\":{\"details\":\"Nothing is delivered. This order exists only to test settlement on QIE Mainnet.\",\"method\":\"other\",\"timeline\":\"Not applicable\"},\"merchantDisplayName\":\"COTALLY team (canary)\",\"merchantTerms\":\"Canary order operated by the COTALLY team with its own wallets. No product or service is sold.\",\"productType\":\"other\",\"schema\":\"cotally.offer.v1\",\"title\":\"COTALLY canary B — failed minimum\",\"unitLabel\":\"canary unit\",\"unitsOffered\":3}",
+      "offerHash": "0x8fc2c7a6acc31872b4e66a6a47cb9927726a76bc30ecd9a522445edf205b888f"
+    },
+    "C": {
+      "orderId": "2",
+      "lateAccept": {
+        "expected": "InvalidStatus",
+        "result": "InvalidStatus",
+        "pass": true
+      },
+      "duplicateRefund": {
+        "expected": "AlreadyClaimed",
+        "result": "AlreadyClaimed",
+        "pass": true
+      },
+      "canonicalJson": "{\"deliveryDisclaimer\":\"COTALLY settles payments on-chain only. Merchant acceptance does not prove delivery. Fulfilment is the merchant's off-chain responsibility.\",\"description\":\"Team-operated COTALLY Mainnet canary order. Not a real product; used to verify settlement, rebates and refunds with real QUSDC.\",\"fulfilment\":{\"details\":\"Nothing is delivered. This order exists only to test settlement on QIE Mainnet.\",\"method\":\"other\",\"timeline\":\"Not applicable\"},\"merchantDisplayName\":\"COTALLY team (canary)\",\"merchantTerms\":\"Canary order operated by the COTALLY team with its own wallets. No product or service is sold.\",\"productType\":\"other\",\"schema\":\"cotally.offer.v1\",\"title\":\"COTALLY canary C — failed acceptance\",\"unitLabel\":\"canary unit\",\"unitsOffered\":2}",
+      "offerHash": "0xb51edad3edf4391ed71230aea8fcd83d4d10b53ba8ef2bf54ed4193e7e529724"
+    }
+  },
+  "checks": [
+    {
+      "id": "A clearing price 0.008 after sell-out",
+      "status": "PASS"
+    },
+    {
+      "id": "A merchant proceeds exactly 0.016",
+      "status": "PASS"
+    },
+    {
+      "id": "buyer1 net −0.008 (A 0.01 − 0.002 rebate; B refunded)",
+      "status": "PASS"
+    },
+    {
+      "id": "buyer2 net −0.008 (A 0.01 − 0.002 rebate; C refunded)",
+      "status": "PASS"
+    },
+    {
+      "id": "merchant net +0.016",
+      "status": "PASS"
+    },
+    {
+      "id": "contract QUSDC unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "no outstanding liabilities from the canary",
+      "status": "PASS"
+    },
+    {
+      "id": "duplicate claims refused (simulation)",
+      "status": "PASS"
+    },
+    {
+      "id": "late acceptance refused (simulation)",
+      "status": "PASS"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "B create (failed minimum)",
+      "who": "merchant",
+      "from": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "functionName": "createOrder",
+      "hash": "0x63f589ddf142f80d98bd02e2980b4d5af14d6a040e1022062ca3535c66022140",
+      "status": "success",
+      "block": "12260895",
+      "gasUsed": "192917",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderCreated",
+          "args": {
+            "orderId": "1",
+            "merchant": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "payoutRecipient": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "offerHash": "0x8fc2c7a6acc31872b4e66a6a47cb9927726a76bc30ecd9a522445edf205b888f",
+            "baseUnitPrice": "10000",
+            "minUnits": 2,
+            "maxUnits": 3,
+            "fundingDeadline": "1795967065",
+            "acceptanceDeadline": "1795967155",
+            "tiers": [
+              {
+                "thresholdUnits": 3,
+                "pricePerUnit": "9000"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "C create (failed acceptance)",
+      "who": "merchant",
+      "from": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "functionName": "createOrder",
+      "hash": "0x0fdd0e6de95e77e2db6c37d0e02300c32d77fe1c3bc9b120a2957ad9e06c3ea4",
+      "status": "success",
+      "block": "12260902",
+      "gasUsed": "175817",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderCreated",
+          "args": {
+            "orderId": "2",
+            "merchant": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "payoutRecipient": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "offerHash": "0xb51edad3edf4391ed71230aea8fcd83d4d10b53ba8ef2bf54ed4193e7e529724",
+            "baseUnitPrice": "10000",
+            "minUnits": 1,
+            "maxUnits": 2,
+            "fundingDeadline": "1795967083",
+            "acceptanceDeadline": "1795967173",
+            "tiers": [
+              {
+                "thresholdUnits": 2,
+                "pricePerUnit": "9000"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "B buyer1 approve exactly 0.01",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "approve",
+      "hash": "0x6a92a9f72ee84913a9cab9ea33688e0af6a8a465d829a6b6c9ac49324655ae3c",
+      "status": "success",
+      "block": "12260904",
+      "gasUsed": "46949",
+      "effectiveGasPrice": null,
+      "events": []
+    },
+    {
+      "label": "B buyer1 join 1 unit",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "joinOrder",
+      "hash": "0x47dfa72ad4ed63f6e20f96f83946e2e37cd5eec2717313482a21420c335e7617",
+      "status": "success",
+      "block": "12260906",
+      "gasUsed": "168731",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderJoined",
+          "args": {
+            "orderId": "1",
+            "buyer": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+            "units": 1,
+            "amount": "10000",
+            "buyerTotalUnits": 1,
+            "orderTotalUnits": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "C buyer2 approve exactly 0.01",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "approve",
+      "hash": "0x2d6db48f041b2efff36b5a5b3f8ed45fb13eb6561e27e403ddc8968d074318fe",
+      "status": "success",
+      "block": "12260907",
+      "gasUsed": "46949",
+      "effectiveGasPrice": null,
+      "events": []
+    },
+    {
+      "label": "C buyer2 join 1 unit",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "joinOrder",
+      "hash": "0x0189ba37dc9a34a35af3780e2fea3cf8528c69dde13c97ab8116ab4f5685bfa7",
+      "status": "success",
+      "block": "12260914",
+      "gasUsed": "134531",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderJoined",
+          "args": {
+            "orderId": "2",
+            "buyer": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+            "units": 1,
+            "amount": "10000",
+            "buyerTotalUnits": 1,
+            "orderTotalUnits": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "A create (accepted)",
+      "who": "merchant",
+      "from": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "functionName": "createOrder",
+      "hash": "0xb986b0845980b16dbcfbd3b5dc8ddb3fa54d1d0d9e694760d0771493bb2c65f6",
+      "status": "success",
+      "block": "12260918",
+      "gasUsed": "175817",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderCreated",
+          "args": {
+            "orderId": "3",
+            "merchant": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "payoutRecipient": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "offerHash": "0xe782a130c7dda658dba307d43b34a2dc8c7e611c47f2fc882bad28e39c753c0a",
+            "baseUnitPrice": "10000",
+            "minUnits": 1,
+            "maxUnits": 2,
+            "fundingDeadline": "1795967561",
+            "acceptanceDeadline": "1795967651",
+            "tiers": [
+              {
+                "thresholdUnits": 2,
+                "pricePerUnit": "8000"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "A buyer1 approve exactly 0.01",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "approve",
+      "hash": "0x543d5c62b5a5e12cdb385af6e7971d7678a85e23ffbdb3330fc903c6dae9ab1f",
+      "status": "success",
+      "block": "12260921",
+      "gasUsed": "46949",
+      "effectiveGasPrice": null,
+      "events": []
+    },
+    {
+      "label": "A buyer1 join 1 unit",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "joinOrder",
+      "hash": "0x7fa8d31584c9fcd44eb7ed013a47d55901c762d33720ed472c217203b60b9284",
+      "status": "success",
+      "block": "12260924",
+      "gasUsed": "129731",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderJoined",
+          "args": {
+            "orderId": "3",
+            "buyer": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+            "units": 1,
+            "amount": "10000",
+            "buyerTotalUnits": 1,
+            "orderTotalUnits": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "A buyer2 approve exactly 0.01",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "approve",
+      "hash": "0xea96881915a42274936ff79f1a059d347c664191aed2c74f04efde2568fb1b0f",
+      "status": "success",
+      "block": "12260926",
+      "gasUsed": "46949",
+      "effectiveGasPrice": null,
+      "events": []
+    },
+    {
+      "label": "A buyer2 join 1 unit (sells out)",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "joinOrder",
+      "hash": "0x5f29894d914399539d118c4630100f896ef147755586b644d74a4440594c1025",
+      "status": "success",
+      "block": "12260928",
+      "gasUsed": "112631",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderJoined",
+          "args": {
+            "orderId": "3",
+            "buyer": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+            "units": 1,
+            "amount": "10000",
+            "buyerTotalUnits": 1,
+            "orderTotalUnits": 2
+          }
+        }
+      ]
+    },
+    {
+      "label": "A merchant accept",
+      "who": "merchant",
+      "from": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "functionName": "acceptOrder",
+      "hash": "0xd8f482b6fdd38525c57dd2f73e51ee0302fd283794b6b68dce967434365704a9",
+      "status": "success",
+      "block": "12260930",
+      "gasUsed": "69473",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "OrderAccepted",
+          "args": {
+            "orderId": "3",
+            "merchant": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "totalUnits": 2,
+            "clearingPrice": "8000",
+            "merchantEntitlement": "16000",
+            "totalRebates": "4000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "A merchant proceeds to payout",
+      "who": "merchant",
+      "from": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+      "functionName": "claimMerchantProceeds",
+      "hash": "0x42e90b262111174437511d1a47ce9838c15bad542f6b0cbdf974b99cc7c953de",
+      "status": "success",
+      "block": "12260932",
+      "gasUsed": "81770",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "MerchantProceedsClaimed",
+          "args": {
+            "orderId": "3",
+            "payoutRecipient": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "caller": "0xf57274fB569327135D88CE6F0e024Fcaf487a638",
+            "amount": "16000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "A buyer1 claim rebate",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "claimRebate",
+      "hash": "0xd10f78005e1c11c255fb5672efb8844a5c5374af2920d19f734ad6ce21938ea8",
+      "status": "success",
+      "block": "12260934",
+      "gasUsed": "83912",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "RebateClaimed",
+          "args": {
+            "orderId": "3",
+            "buyer": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+            "amount": "2000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "A buyer2 claim rebate",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "claimRebate",
+      "hash": "0xf614514e2bdfd842384d36cce6ca3b94bf65fea07d069aeb79cd897fc48d4547",
+      "status": "success",
+      "block": "12260936",
+      "gasUsed": "83912",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "RebateClaimed",
+          "args": {
+            "orderId": "3",
+            "buyer": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+            "amount": "2000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "B buyer1 claim refund",
+      "who": "b1",
+      "from": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+      "functionName": "claimRefund",
+      "hash": "0x5d7bce46575c4c30267dec9da8275295e472264e4582a278b81f485bc20f0a88",
+      "status": "success",
+      "block": "12260946",
+      "gasUsed": "84295",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "RefundClaimed",
+          "args": {
+            "orderId": "1",
+            "buyer": "0xd6431F9DAef91decA3560E3adc16A37FAd4763dE",
+            "amount": "10000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "C buyer2 claim refund",
+      "who": "b2",
+      "from": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+      "functionName": "claimRefund",
+      "hash": "0xc842ef9471bb66286ea020dbd7b27dd15f53286acfbbad02eefd5b89795bd58d",
+      "status": "success",
+      "block": "12260976",
+      "gasUsed": "76902",
+      "effectiveGasPrice": null,
+      "events": [
+        {
+          "event": "RefundClaimed",
+          "args": {
+            "orderId": "2",
+            "buyer": "0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba",
+            "amount": "10000"
+          }
+        }
+      ]
+    }
+  ],
+  "explorer": "https://mainnet.qie.digital/address/0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
+  "finishedAt": "2026-11-29T15:46:34.740Z",
+  "independentCheck": {
+    "checkedAt": "2026-11-29T15:47:07.656Z",
+    "rpc": "https://rpc3mainnet.qie.digital/",
+    "receiptsSuccess": "17/17",
+    "failed": [],
+    "orderCount": "3",
+    "orderStatus": {
+      "1": "FAILED_MINIMUM",
+      "2": "FAILED_ACCEPTANCE",
+      "3": "ACCEPTED"
+    },
+    "solvency": {
+      "balance": "0",
+      "liabilities": "0",
+      "deficit": "0"
+    },
+    "qusdc": {
+      "merchant": "2.179717",
+      "buyer1": "0.012",
+      "buyer2": "0.012",
+      "contract": "0"
+    }
+  }
+}

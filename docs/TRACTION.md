@@ -1,6 +1,6 @@
 # Traction
 
-**Current state (20 Nov 2026): zero.** There are no real merchants and no real customers, and no Testnet or Mainnet deployment exists. Nothing on the site, in these docs or in the submission claims otherwise.
+**Current state (29 Nov 2026): no customer or merchant adoption yet.** COTALLY is live on QIE Mainnet (`0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`). The only activity on it is the team-operated canary of 29 November: three orders and 17 transactions from the three wallets in `docs/traction/excluded-wallets.md`, moving 0.016 QUSDC of net value. That proves the settlement, rebate and refund mechanics with real QUSDC; it is not traction and is excluded from every adoption figure.
 
 ## What will be counted (methodology)
 Metrics come from indexed `CotallyOrders` events, shown on `/status` and returned by `GET /api/v1/metrics/public`:
