@@ -70,8 +70,8 @@ No professional audit. QUSDC's vault role can burn tokens from any address inclu
 
 ## Roadmap
 
-See [90_DAY_PLAN.md](90_DAY_PLAN.md). In short: complete the manual QIE Wallet check and run the first public offer with a real creator; interview merchants about pricing; add QIE ID for verified merchant identity; commission a professional audit before raising the caps; then explore delivery-linked settlement and recurring orders.
+In short: complete the manual QIE Wallet check and run the first public offer with a real creator; interview merchants about pricing; add QIE ID for verified merchant identity; commission a professional audit before raising the caps; then explore delivery-linked settlement and recurring orders.
 
 ## Team contribution statement
 
-_To be written by the team. A template with prompts is in [CONTRIBUTION_STATEMENT_TEMPLATE.md](CONTRIBUTION_STATEMENT_TEMPLATE.md). The organisers disqualify "AI-generated projects with minimal developer contribution", so describe your own work truthfully and disclose AI assistance._
+_To be written by the team. The organisers disqualify "AI-generated projects with minimal developer contribution", so describe your own work truthfully and disclose AI assistance._

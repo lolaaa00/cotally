@@ -1,6 +1,6 @@
 # Traction
 
-**Current state (29 Nov 2026): no customer or merchant adoption yet.** COTALLY is live on QIE Mainnet (`0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`). The only activity on it is the team-operated canary of 29 November: three orders and 17 transactions from the three wallets in `docs/traction/excluded-wallets.md`, moving 0.016 QUSDC of net value. That proves the settlement, rebate and refund mechanics with real QUSDC; it is not traction and is excluded from every adoption figure.
+**Current state (29 Nov 2026): no customer or merchant adoption yet.** COTALLY is live on QIE Mainnet (`0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`). The only activity on it is the team-operated canary of 29 November: three orders (#1–#3) and 17 transactions from three team wallets (see `docs/traction/excluded-wallets.md`), moving 0.016 QUSDC of net value. That proves the settlement, rebate and refund mechanics with real QUSDC; it is not traction and is excluded from every adoption figure.
 
 ## What will be counted (methodology)
 Metrics come from indexed `CotallyOrders` events, shown on `/status` and returned by `GET /api/v1/metrics/public`:
@@ -17,9 +17,8 @@ Metrics come from indexed `CotallyOrders` events, shown on `/status` and returne
 **Separation rules**
 
 - Testnet and Mainnet are reported separately. The API flags `isProductionTraction=false` for Testnet.
-- Team, QA and canary wallets are listed in `docs/traction/excluded-wallets.md` and excluded from any adoption claim.
+- Team-operated activity (the canary orders) is recorded in `docs/traction/excluded-wallets.md` and excluded from any adoption claim.
 - Accepted orders are never described as fulfilled. Fulfilment is reported only from independent merchant or buyer feedback.
 
 ## Real-world validation tracking
-- `docs/traction/merchant-interviews.md`: interview log template (no personal data in the repo; anonymise names).
-- `docs/traction/excluded-wallets.md`: wallets that must not count as customers.
+- `docs/traction/excluded-wallets.md`: team-operated orders that must not count as customer activity.

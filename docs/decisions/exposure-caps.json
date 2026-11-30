@@ -11,7 +11,7 @@
   "doesNotMitigate": "Burned tokens cannot be restored. During a deficit new deposits are refused, but existing claims are paid first come, first served until the balance runs out.",
   "approvedBy": "project owner, in chat",
   "approvedAt": "2026-11-28",
-  "ownerWords": "yes i approve but for what we are doing we will be using small units like 0.01QUSDC the caps can stay tho i will find QUSDC soon also",
+  "ownerWords": "[REDACTED: verbatim owner message withheld from the public repository; the original record is retained privately by the owner]",
   "howToApprove": "Set status APPROVED, approvedBy, approvedAt (YYYY-MM-DD) and ownerWords (the owner's own words, or different caps). The values are bound into the Mainnet authorisation phrase.",
   "intendedUse": "Owner intends small unit prices (around 0.01 QUSDC); the caps are ceilings, not targets."
 }

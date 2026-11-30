@@ -31,7 +31,7 @@ Then the contract takes over: buyers deposit the maximum price, the final quanti
 
 ## Mainnet evidence
 
-Three team-operated canary orders with real QUSDC, 29 November 2026. These used the team's own wallets ([list](docs/traction/excluded-wallets.md)); they prove the mechanics, not customer demand.
+Three team-operated canary orders with real QUSDC, 29 November 2026. These used the team's own wallets ([excluded from adoption figures](docs/traction/excluded-wallets.md); every transaction is in [`evidence/mainnet/canary.json`](evidence/mainnet/canary.json)); they prove the mechanics, not customer demand.
 
 | Order | Scenario | Result |
 |---|---|---|

@@ -2,8 +2,8 @@
   "status": "APPROVED",
   "approvedAt": "2026-11-29",
   "approvedBy": "project owner, in chat",
-  "ownerWords": "Yes, open checkout",
-  "context": "Reply to: \"Do you approve opening public checkout on cotally.pages.dev and accept the risks above?\" after the owner was shown: QUSDC issuer burn of escrowed tokens (capped at 200 QUSDC, burned tokens cannot be restored; F-04/IR-01); merchant acceptance does not prove delivery (F-05/IR-02); a full shared 200 QUSDC cap blocks new deposits until orders settle (F-10/IR-03); the security review was limited and AI-assisted, not a professional audit.",
+  "ownerWords": "[REDACTED: verbatim owner message withheld from the public repository; the original record is retained privately by the owner]",
+  "context": "Reply to: \"[REDACTED: verbatim chat question withheld from the public repository; the original record is retained privately by the owner]\" after the owner was shown: QUSDC issuer burn of escrowed tokens (capped at 200 QUSDC, burned tokens cannot be restored; F-04/IR-01); merchant acceptance does not prove delivery (F-05/IR-02); a full shared 200 QUSDC cap blocks new deposits until orders settle (F-10/IR-03); the security review was limited and AI-assisted, not a professional audit.",
   "prerequisitesMet": {
     "sourceVerification": "evidence/mainnet/verification.json (VERIFIED)",
     "canary": "evidence/mainnet/canary.json (PASS, 17/17 receipts, exact reconciliation)",

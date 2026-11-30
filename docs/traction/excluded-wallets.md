@@ -1,9 +1,5 @@
-# Wallets excluded from adoption metrics
+# Team-operated activity excluded from adoption metrics
 
-Team-operated wallets. Their activity proves the settlement mechanics; it is never counted as customer or merchant adoption.
+Orders **#1, #2 and #3** on QIE Mainnet (chain 1990, contract `0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca`) are the team-operated canary orders of 29 November 2026. They were created and funded from team wallets to prove settlement, rebates and refunds with real QUSDC. They are never counted as customer or merchant adoption.
 
-| Address | Network | Role |
-|---|---|---|
-| `0xf57274fB569327135D88CE6F0e024Fcaf487a638` | QIE Mainnet 1990 | Deployer; merchant and payout in the canary orders |
-| `0xd6431F9DAef91decA3560E3adc16A37FAd4763dE` | QIE Mainnet 1990 | Canary buyer 1 |
-| `0x13F0301E5B7B8c922573BBb8cBd02e4B3C8611Ba` | QIE Mainnet 1990 | Canary buyer 2 |
+Every canary transaction, with its sender, is recorded in [`evidence/mainnet/canary.json`](../../evidence/mainnet/canary.json) and can be checked on the QIE explorer.
