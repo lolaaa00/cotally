@@ -1,6 +1,6 @@
 /*
  * COTALLY design system v2 ("More together. Less per person.")
- * Scoped under .cot so it can be previewed on /design without touching existing pages.
+ * Scoped under .cot, which the root layout applies to <body>.
  *
  * Two section tones alternate through every page:
  *   .tone-night  cinematic: night plum, glow, grain. Always dark.
