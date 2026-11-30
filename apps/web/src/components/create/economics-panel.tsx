@@ -63,7 +63,7 @@ function ProfitChart({ current, proposed, floor, cliffs }: { current: QuantityPo
         return <span key={u} className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-2 ring-card" style={{ left: `${(x(u) / W) * 100}%`, top: `${(y(p.profit) / H) * 100}%` }} />;
       })}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-muted-foreground tabular"><span>{lo} units</span><span>{hi} units</span></div>
+      <div className="mt-1 flex justify-between text-[0.8125rem] text-muted-foreground tabular"><span>{lo} units</span><span>{hi} units</span></div>
     </div>
   );
 }
@@ -92,14 +92,14 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
     <div className="space-y-1">
       <Label htmlFor={id}>{text}</Label>
       <Input id={id} inputMode="decimal" value={value} onChange={(e) => { set(e.target.value); setApplied(false); }} placeholder="0" aria-invalid={bad} data-testid={id} />
-      <p className={cn("text-[11px]", bad ? "text-danger" : "text-muted-foreground")}>{bad ? "Enter an amount with at most 6 decimals" : hint}</p>
+      <p className={cn("text-[0.8125rem]", bad ? "text-danger" : "text-muted-foreground")}>{bad ? "Enter an amount with at most 6 decimals" : hint}</p>
     </div>
   );
 
   return (
-    <section aria-labelledby="eco-title" className="space-y-4 rounded-lg border-2 border-foreground/80 p-4" data-testid="economics">
+    <section aria-labelledby="eco-title" className="space-y-5 rounded-[18px] border border-border bg-muted/40 p-5 sm:p-7" data-testid="economics">
       <div className="space-y-1">
-        <h3 id="eco-title" className="font-display text-xl">Will this schedule pay?</h3>
+        <h3 id="eco-title" className="font-display text-[1.9rem] leading-tight">Will this schedule pay?</h3>
         <p className="text-sm text-muted-foreground">
           Every discount applies to <em>all</em> units, including ones already sold. Cotally checks every quantity from your minimum to your maximum for points where one more buyer makes you worse off.
           The figures below are your private estimates: they stay in this browser, are never published and are not enforced by the contract.
@@ -112,14 +112,14 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
         <div className="space-y-1">
           <Label htmlFor="eco-capacity">Capacity (units)</Label>
           <Input id="eco-capacity" inputMode="numeric" value={capacityText} onChange={(e) => { setCapacityText(e.target.value); setApplied(false); }} placeholder="No limit" aria-invalid={capacity === null} data-testid="eco-capacity" />
-          <p className={cn("text-[11px]", capacity === null ? "text-danger" : "text-muted-foreground")}>{capacity === null ? "Whole number, at least 1" : "Most you can deliver"}</p>
+          <p className={cn("text-[0.8125rem]", capacity === null ? "text-danger" : "text-muted-foreground")}>{capacity === null ? "Whole number, at least 1" : "Most you can deliver"}</p>
         </div>
       </div>
 
       {report ? (
         <>
           <ProfitChart current={report.points} proposed={rec?.schedule && rec.report.points.length ? rec.report.points : undefined} floor={costs!.minProfit} cliffs={report.issues.flatMap((i) => (i.kind === "cliff" ? [i.units] : []))} />
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+          <p className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-muted-foreground">
             <span><span className={cn("mr-1 inline-block h-0.5 w-4 align-middle", rec ? "bg-foreground/50" : "bg-primary")} />Your schedule ({label})</span>
             {rec ? <span><span className="mr-1 inline-block h-0.5 w-4 bg-success align-middle" />Corrected</span> : null}
             <span><span className="mr-1 inline-block size-2 rounded-full bg-danger align-middle" />Cliff</span>
@@ -127,7 +127,7 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
           </p>
 
           {report.viable ? (
-            <p className="rounded-md bg-success-bg p-3 text-sm text-success" role="status" data-testid="eco-verdict">
+            <p className="rounded-[12px] bg-success-bg p-4 text-sm text-success" role="status" data-testid="eco-verdict">
               {applied ? "Correction applied. " : ""}No cliffs{hasCosts ? " and no quantity below your profit floor" : ""} across all {report.points.length} possible outcomes. Lowest estimated {label}: {fmt(report.worstProfit.profit)} {symbol} at {report.worstProfit.units} units.
             </p>
           ) : (
@@ -138,7 +138,7 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
               </ul>
               {rec ? (
                 rec.feasible ? (
-                  <div className="space-y-2 rounded-md bg-muted p-3">
+                  <div className="space-y-2 rounded-[12px] bg-card p-4">
                     <p className="text-sm font-medium">Smallest correction that removes every problem</p>
                     <ul className="space-y-1 text-sm tabular" data-testid="eco-corrections">{rec.corrections.map((c, k) => <li key={k}>{correctionText(c, symbol)}</li>)}</ul>
                     <p className="text-xs text-muted-foreground">Your deposit price is never changed and no discount is made deeper. Lowest estimated {label} after correction: {fmt(rec.report.worstProfit.profit)} {symbol}.</p>

@@ -247,20 +247,21 @@ export function CreateOffer() {
   if (created) {
     const url = typeof window !== "undefined" ? `${window.location.origin}${orderHref(chainId, created.orderId)}` : orderHref(chainId, created.orderId);
     return (
-      <Card data-testid="create-success">
-        <CardHeader>
-          <CardTitle>Offer #{created.orderId.toString()} is live on {dep?.label}</CardTitle>
-          <CardDescription>The order ID was read from the OrderCreated event in the successful transaction receipt.</CardDescription>
+      <Card data-testid="create-success" className="overflow-hidden">
+        <CardHeader className="space-y-3 p-7 sm:p-10">
+          <p className="t-label">Published · {dep?.label}</p>
+          <CardTitle className="text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1]">Offer #{created.orderId.toString()} is <em>live</em> on {dep?.label}</CardTitle>
+          <CardDescription className="text-base">The order ID was read from the OrderCreated event in the successful transaction receipt.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-sm">
-          <div className="flex items-center gap-2 rounded-md bg-muted p-3">
+        <CardContent className="space-y-5 px-7 pb-8 text-sm sm:px-10 sm:pb-10">
+          <div className="flex items-center gap-2 rounded-full border border-border bg-muted/60 py-2 pl-5 pr-2">
             <span className="min-w-0 flex-1 truncate font-mono text-xs" data-testid="share-url">{url}</span>
             <CopyButton value={url} label="checkout link" />
           </div>
           <TxLink hash={created.hash} chainId={chainId} />
           {metaState.phase !== "stored" ? <Alert variant="warning" title="Description not stored">Buyers will see an integrity notice instead of your description. The on-chain offer is valid.</Alert> : null}
           {!created.linked ? <p className="text-xs text-muted-foreground">The discovery index will list this offer after its next scan.</p> : null}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 pt-2">
             <Link className={buttonVariants()} href={orderHref(chainId, created.orderId)}>Open checkout</Link>
             <Link className={buttonVariants({ variant: "outline" })} href={receiptHref(chainId, created.orderId)}>Public receipt</Link>
           </div>
@@ -272,10 +273,10 @@ export function CreateOffer() {
   const field = (name: FieldPath<FormValues>, label: string, el: React.ReactNode, hint?: string) => {
     const err = name.split(".").reduce<unknown>((acc, k) => (acc as Record<string, unknown> | undefined)?.[k], errors) as { message?: string } | undefined;
     return (
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor={name}>{label}</Label>
         {el}
-        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+        {hint ? <p className="t-meta">{hint}</p> : null}
         <FieldError id={`${name}-error`} message={err?.message} />
       </div>
     );
@@ -285,28 +286,29 @@ export function CreateOffer() {
   const ad = formatDateTime(fromLocalInput(v.acceptanceDeadline) || 0);
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} noValidate className="grid gap-6 lg:grid-cols-[220px_1fr]">
-      <ol className="flex gap-2 overflow-x-auto lg:flex-col" aria-label="Steps">
+    <form onSubmit={(e) => e.preventDefault()} noValidate className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+      <ol className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s.title}>
-            <button type="button" onClick={() => i < step && setStep(i)} className={`w-full whitespace-nowrap rounded-md px-3 py-2 text-left text-sm ${i === step ? "bg-primary text-primary-foreground" : i < step ? "bg-muted" : "text-muted-foreground"}`} aria-current={i === step ? "step" : undefined} disabled={i > step}>
-              {i + 1}. {s.title}
+            <button type="button" onClick={() => i < step && setStep(i)} className={`group flex w-full items-baseline gap-3 whitespace-nowrap rounded-full px-4 py-2 text-left text-[0.95rem] transition-colors lg:rounded-none lg:border-l-2 lg:px-4 lg:py-3 ${i === step ? "bg-primary text-primary-foreground lg:border-foreground lg:bg-transparent lg:text-foreground" : i < step ? "bg-muted lg:border-foreground/25 lg:bg-transparent lg:hover:border-foreground/60" : "text-muted-foreground lg:border-foreground/10"}`} aria-current={i === step ? "step" : undefined} disabled={i > step}>
+              <span className="font-display text-[1.35rem] leading-none lg:text-[1.75rem]">{String(i + 1).padStart(2, "0")}</span> <span>{s.title}</span>
             </button>
           </li>
         ))}
       </ol>
 
       <Card>
-        <CardHeader>
-          <CardTitle>{STEPS[step]!.title}</CardTitle>
-          <CardDescription>
+        <CardHeader className="space-y-3 p-6 sm:p-8">
+          <p className="t-label">Step {step + 1} of {STEPS.length}</p>
+          <CardTitle className="text-[clamp(2rem,3.5vw,2.75rem)] leading-[1.02]">{STEPS[step]!.title}</CardTitle>
+          <CardDescription className="flex flex-wrap items-center gap-2">
             Network:{" "}
-            <select aria-label="Network for this offer" className="rounded border bg-card px-1" value={chainId} onChange={(e) => setChainId(Number(e.target.value))} disabled={step > 0}>
+            <select aria-label="Network for this offer" className="h-8 rounded-full border border-foreground/20 bg-card px-3 text-sm disabled:opacity-70" value={chainId} onChange={(e) => setChainId(Number(e.target.value))} disabled={step > 0}>
               {ENABLED_CHAIN_IDS.map((id) => <option key={id} value={id}>{deploymentFor(id)!.label}</option>)}
             </select>
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6 px-6 pb-6 sm:px-8 sm:pb-8">
           {verified.data && (verified.data.state === "failed" || verified.data.state === "disabled") ? <Alert variant="warning" title="Offer creation unavailable on this network">{verified.data.reason}</Alert> : null}
 
           {step === 0 ? (
@@ -322,8 +324,8 @@ export function CreateOffer() {
               {field("merchantDisplayName", "Display name (optional, unverified)", <Input {...register("merchantDisplayName")} {...aria("merchantDisplayName")} />)}
               {field("imageUrl", "Image URL (optional, https)", <Input {...register("imageUrl")} {...aria("imageUrl")} inputMode="url" />)}
               <div className="sm:col-span-2">
-                <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" className="mt-1" {...register("ackDelivery")} data-testid="f-ack" />
+                <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-border p-3.5 text-[0.9375rem] leading-snug transition-colors hover:border-foreground/30">
+                  <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--ring)]" {...register("ackDelivery")} data-testid="f-ack" />
                   <span>I am solely responsible for delivering this offer off-chain. I understand buyers&apos; funds are released to me on acceptance and COTALLY does not verify delivery.</span>
                 </label>
                 <FieldError id="ackDelivery-error" message={errors.ackDelivery?.message} />
@@ -339,7 +341,7 @@ export function CreateOffer() {
                 {field("maxUnits", "Maximum units (sell-out)", <Input {...register("maxUnits")} {...aria("maxUnits")} inputMode="numeric" data-testid="f-max" />, `Up to ${LIMITS.MAX_UNITS}`)}
               </div>
               <fieldset className="space-y-3">
-                <legend className="text-sm font-medium">Discount tiers (total units funded → price per unit)</legend>
+                <legend className="t-label mb-1">Discount tiers (total units funded → price per unit)</legend>
                 {tiersArray.fields.map((f, i) => (
                   <div key={f.id} className="grid grid-cols-[1fr_1fr_auto] items-start gap-2">
                     <div>
@@ -363,11 +365,11 @@ export function CreateOffer() {
               <EconomicsPanel schedule={schedule} symbol={sym} onApply={applySchedule} />
               {terms.base && stepIssues.length === 0 ? (
                 <table className="w-full text-sm tabular" data-testid="pricing-preview">
-                  <caption className="mb-2 text-left text-xs text-muted-foreground">Exact outcome if funding closes at each tier boundary (example: a buyer with 1 unit)</caption>
-                  <thead className="text-left text-xs text-muted-foreground"><tr><th className="pb-1 font-medium">Total units</th><th className="pb-1 font-medium">Price</th><th className="pb-1 font-medium">Merchant receives</th><th className="pb-1 font-medium">Rebate / unit</th></tr></thead>
-                  <tbody className="divide-y">
+                  <caption className="mb-3 text-left t-meta">Exact outcome if funding closes at each tier boundary (example: a buyer with 1 unit)</caption>
+                  <thead className="text-left"><tr><th className="t-label pb-2 font-normal">Total units</th><th className="t-label pb-2 font-normal">Price</th><th className="t-label pb-2 font-normal">Merchant receives</th><th className="t-label pb-2 font-normal">Rebate / unit</th></tr></thead>
+                  <tbody className="divide-y divide-border border-y border-border">
                     {[{ thresholdUnits: Number(v.minUnits), pricePerUnit: terms.tiers.filter((t) => t.thresholdUnits <= Number(v.minUnits)).at(-1)?.pricePerUnit ?? terms.base }, ...terms.tiers.filter((t) => t.thresholdUnits > Number(v.minUnits))].map((t) => (
-                      <tr key={t.thresholdUnits}><td className="py-1.5">{t.thresholdUnits}</td><td>{formatTokenAmount(t.pricePerUnit)}</td><td>{formatTokenAmount(t.pricePerUnit * BigInt(t.thresholdUnits))}</td><td>{formatTokenAmount(terms.base! - t.pricePerUnit)}</td></tr>
+                      <tr key={t.thresholdUnits}><td className="py-2.5">{t.thresholdUnits}</td><td>{formatTokenAmount(t.pricePerUnit)}</td><td>{formatTokenAmount(t.pricePerUnit * BigInt(t.thresholdUnits))}</td><td>{formatTokenAmount(terms.base! - t.pricePerUnit)}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -391,28 +393,28 @@ export function CreateOffer() {
               {field("payoutAddress", "Payout address", <Input {...register("payoutAddress")} {...aria("payoutAddress")} className="font-mono" placeholder="0x…" data-testid="f-payout" />, "Proceeds can only ever be sent here. It cannot be changed after creation.")}
               {address ? <Button type="button" variant="outline" size="sm" onClick={() => setValue("payoutAddress", address, { shouldValidate: true })}>Use connected wallet</Button> : null}
               {address && v.payoutAddress && isAddress(v.payoutAddress) && v.payoutAddress.toLowerCase() !== address.toLowerCase() ? <Alert variant="warning">This payout address differs from your connected wallet. Double-check you control it.</Alert> : null}
-              <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" {...register("confirmPayout")} data-testid="f-confirm-payout" /> <span>I have checked the payout address and it is correct and nonzero.</span></label>
+              <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-border p-3.5 text-[0.9375rem] leading-snug transition-colors hover:border-foreground/30"><input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--ring)]" {...register("confirmPayout")} data-testid="f-confirm-payout" /> <span>I have checked the payout address and it is correct and nonzero.</span></label>
               <FieldError id="confirmPayout-error" message={errors.confirmPayout?.message} />
             </div>
           ) : null}
 
           {step === 4 && terms.base ? (
             <div className="space-y-4 text-sm" data-testid="review">
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <div><dt className="text-xs text-muted-foreground">Network</dt><dd>{dep?.label} (chain {chainId})</dd></div>
-                <div><dt className="text-xs text-muted-foreground">COTALLY contract</dt><dd>{dep?.ordersAddress ? <AddressDisplay address={dep.ordersAddress} chainId={chainId} full /> : "—"}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Payment token</dt><dd>{dep?.tokenAddress ? <AddressDisplay address={dep.tokenAddress} chainId={chainId} full /> : "—"}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Merchant (signer)</dt><dd>{address ? <AddressDisplay address={address} chainId={chainId} full /> : "Connect wallet"}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Payout address</dt><dd><AddressDisplay address={v.payoutAddress} chainId={chainId} full /></dd></div>
-                <div><dt className="text-xs text-muted-foreground">Base (deposit) price</dt><dd data-testid="review-base">{formatTokenAmount(terms.base)} {sym}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Units</dt><dd>min {String(v.minUnits)} · max {String(v.maxUnits)}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Tiers</dt><dd data-testid="review-tiers">{terms.tiers.map((t) => `${t.thresholdUnits}+ → ${formatTokenAmount(t.pricePerUnit)}`).join(" · ")}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Funding deadline</dt><dd>{fd.utc}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Acceptance deadline</dt><dd>{ad.utc}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Offer hash (keccak256 of canonical description)</dt><dd className="break-all font-mono text-xs" data-testid="review-hash">{(() => { try { return buildMetadata().offerHash; } catch { return "invalid description"; } })()}</dd></div>
+              <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 [&>div]:border-t [&>div]:border-border [&>div]:pt-3 [&_dt]:mb-1">
+                <div><dt className="t-label">Network</dt><dd>{dep?.label} (chain {chainId})</dd></div>
+                <div><dt className="t-label">COTALLY contract</dt><dd>{dep?.ordersAddress ? <AddressDisplay address={dep.ordersAddress} chainId={chainId} full /> : "—"}</dd></div>
+                <div><dt className="t-label">Payment token</dt><dd>{dep?.tokenAddress ? <AddressDisplay address={dep.tokenAddress} chainId={chainId} full /> : "—"}</dd></div>
+                <div><dt className="t-label">Merchant (signer)</dt><dd>{address ? <AddressDisplay address={address} chainId={chainId} full /> : "Connect wallet"}</dd></div>
+                <div><dt className="t-label">Payout address</dt><dd><AddressDisplay address={v.payoutAddress} chainId={chainId} full /></dd></div>
+                <div><dt className="t-label">Base (deposit) price</dt><dd data-testid="review-base">{formatTokenAmount(terms.base)} {sym}</dd></div>
+                <div><dt className="t-label">Units</dt><dd>min {String(v.minUnits)} · max {String(v.maxUnits)}</dd></div>
+                <div><dt className="t-label">Tiers</dt><dd data-testid="review-tiers">{terms.tiers.map((t) => `${t.thresholdUnits}+ → ${formatTokenAmount(t.pricePerUnit)}`).join(" · ")}</dd></div>
+                <div><dt className="t-label">Funding deadline</dt><dd>{fd.utc}</dd></div>
+                <div><dt className="t-label">Acceptance deadline</dt><dd>{ad.utc}</dd></div>
+                <div className="sm:col-span-2"><dt className="t-label">Offer hash (keccak256 of canonical description)</dt><dd className="break-all font-mono text-xs" data-testid="review-hash">{(() => { try { return buildMetadata().offerHash; } catch { return "invalid description"; } })()}</dd></div>
               </dl>
               <Alert variant="warning" title="These terms are permanent">After creation nobody can change prices, tiers, deadlines or the payout address. You can cancel only until the first buyer joins.</Alert>
-              <label className="flex items-start gap-2"><input type="checkbox" className="mt-1" {...register("confirmImmutable")} data-testid="f-confirm-immutable" /> <span>I understand and want to publish this offer.</span></label>
+              <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-border p-3.5 text-[0.9375rem] leading-snug transition-colors hover:border-foreground/30"><input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--ring)]" {...register("confirmImmutable")} data-testid="f-confirm-immutable" /> <span>I understand and want to publish this offer.</span></label>
               <FieldError id="confirmImmutable-error" message={errors.confirmImmutable?.message} />
               {!address ? <WalletButton /> : (
                 <NetworkGuard chainId={chainId}>
@@ -436,7 +438,7 @@ export function CreateOffer() {
             </div>
           ) : null}
 
-          <div className="flex justify-between border-t pt-4">
+          <div className="flex justify-between border-t border-border pt-6">
             <Button type="button" variant="ghost" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>Back</Button>
             {step < STEPS.length - 1 ? <Button type="button" onClick={next} data-testid="next-step">Continue</Button> : null}
           </div>
