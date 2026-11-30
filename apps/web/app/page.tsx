@@ -46,8 +46,8 @@ export default function Home() {
         </div>
         <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(({ title, body }, i) => (
-            <li key={title} className="border-t border-foreground/80 pt-5" data-reveal style={d(i * 90)}>
-              <span className="font-display text-[3.25rem] leading-none text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
+            <li key={title} className="step-glow border-t border-foreground/80 pt-5" data-reveal style={d(i * 180)}>
+              <span className="step-no font-display text-[3.25rem] leading-none text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-4 text-[1.0625rem] font-medium leading-snug">{title}</p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{body}</p>
             </li>

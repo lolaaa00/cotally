@@ -559,3 +559,53 @@
     transition: none !important;
   }
 }
+
+/* ---------- Step glow (Home settlement sequence) ----------
+ * On reveal, one light pass travels 01 → 05 (each numeral ignites, then settles): the group filling up.
+ * On hover, the step's numeral glows and its rule lights. Restrained lilac on ivory, citrus at night.
+ */
+.cot .step-glow {
+  position: relative;
+  --glow: 91 63 208; /* lilac-deep on ivory */
+  --glow-hi: #5b3fd0;
+}
+.dark .cot .step-glow {
+  --glow: 216 243 106; /* citrus at night */
+  --glow-hi: #d8f36a;
+}
+.cot .step-glow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--glow-hi), #b8a4f7 70%, transparent);
+  box-shadow: 0 0 12px rgb(var(--glow) / 0.55);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-travel);
+}
+.cot .step-glow:hover::before {
+  transform: scaleX(1);
+}
+.cot .step-glow .step-no {
+  transition: color 500ms var(--ease-enter), text-shadow 500ms var(--ease-enter);
+}
+.cot .step-glow:hover .step-no {
+  color: var(--glow-hi);
+  text-shadow: 0 0 30px rgb(var(--glow) / 0.6), 0 0 3px rgb(var(--glow) / 0.4);
+}
+@keyframes cot-ignite {
+  0% { color: inherit; text-shadow: none; }
+  35% { color: var(--glow-hi); text-shadow: 0 0 32px rgb(var(--glow) / 0.55), 0 0 2px rgb(var(--glow) / 0.4); }
+  100% { text-shadow: none; }
+}
+.cot .step-glow.is-in .step-no {
+  animation: cot-ignite 1100ms var(--ease-enter) both;
+  animation-delay: calc(var(--d, 0ms) + 500ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cot .step-glow.is-in .step-no { animation: none; }
+  .cot .step-glow::before { transition: none; }
+}
