@@ -63,6 +63,14 @@ export function OrderPageClient() {
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
   const media = meta.data?.status === "VERIFIED" ? meta.data.metadata : null;
+  // The headline price must never imply a charge on an order that will not settle.
+  const priceLabel = o.priceIsFinal
+    ? { label: "Final clearing price", note: "Locked when the merchant accepted.", charged: true }
+    : liveStatus === "OPEN"
+      ? { label: "Everyone pays now", note: "Provisional until funding closes and the merchant accepts.", charged: true }
+      : liveStatus === "AWAITING_ACCEPTANCE"
+        ? { label: "Price if accepted", note: "Fixed if the merchant accepts before the acceptance deadline; otherwise everyone is refunded.", charged: true }
+        : { label: "Not charged", note: liveStatus === "CANCELLED" ? "The merchant cancelled this offer before anyone joined." : "This order did not complete, so no one pays this price. Every deposit is refundable in full.", charged: false };
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -103,11 +111,11 @@ export function OrderPageClient() {
             <CardContent className="space-y-6 p-5 text-sm sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
                 <div>
-                  <p className="t-label">{o.priceIsFinal ? "Final clearing price" : "Everyone pays now"}</p>
-                  <p className="mt-2 font-display text-[2.75rem] leading-none tracking-[-0.02em] sm:text-[3.25rem]">
+                  <p className="t-label">{priceLabel.label}</p>
+                  <p className={`mt-2 font-display text-[2.75rem] leading-none tracking-[-0.02em] sm:text-[3.25rem] ${priceLabel.charged ? "" : "text-muted-foreground line-through decoration-1"}`}>
                     <span key={String(o.currentPrice)} className="value-in" data-testid="current-price"><Amount value={o.currentPrice} symbol={sym} className="[&>span]:ml-2 [&>span]:font-sans [&>span]:text-base" /></span>
                   </p>
-                  <p className="t-meta mt-2">{o.priceIsFinal ? "Locked when funding closed." : "Provisional until funding closes and the merchant accepts."}</p>
+                  <p className="t-meta mt-2">{priceLabel.note}</p>
                 </div>
                 <div className="text-right">
                   <p className="t-label">Funded</p>
@@ -123,6 +131,7 @@ export function OrderPageClient() {
                 preview={liveStatus === "OPEN" && /^\d{1,5}$/.test(qtyText) ? Math.min(Number(qtyText), o.maxUnits - o.totalUnits) : 0}
                 symbol={sym}
                 final={o.priceIsFinal}
+                closed={liveStatus !== "OPEN"}
               />
               <dl className="divide-y divide-border border-y border-border">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{o.minUnits} units · {o.totalUnits >= o.minUnits ? "reached" : `${o.minUnits - o.totalUnits} more needed`}</dd></div>
