@@ -113,13 +113,18 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
             {qtyError ?? `${remaining} of ${o.maxUnits} units remaining`}
           </p>
         </div>
-        <dl className="space-y-2 rounded-lg bg-muted p-3">
-          <div className="flex justify-between gap-2"><dt>Your deposit now</dt><dd className="font-semibold" data-testid="deposit-amount"><Amount value={deposit} symbol={sym} /></dd></div>
-          <div className="flex justify-between gap-2 text-muted-foreground"><dt>Price if funding closed with your units</dt><dd><Amount value={priceIfClosedNow} symbol={sym} /></dd></div>
-          <div className="flex justify-between gap-2 text-muted-foreground"><dt>Potential rebate (not guaranteed)</dt><dd data-testid="potential-rebate"><Amount value={potentialRebate} symbol={sym} /></dd></div>
-          {nt ? <p className="text-xs text-muted-foreground">Next tier: {nt.thresholdUnits} total units → {formatTokenAmount(nt.pricePerUnit)} {sym} per unit.</p> : null}
+        <dl className="overflow-hidden rounded-[14px] border border-border">
+          <div className="flex items-end justify-between gap-3 bg-muted/60 px-4 py-4">
+            <dt className="t-label pb-1">Your deposit now</dt>
+            <dd className="font-display text-[2.25rem] leading-none" data-testid="deposit-amount"><span key={String(deposit)} className="value-in"><Amount value={deposit} symbol={sym} className="[&>span]:ml-1.5 [&>span]:font-sans [&>span]:text-sm" /></span></dd>
+          </div>
+          <div className="divide-y divide-border px-4">
+            <div className="flex justify-between gap-3 py-2.5"><dt className="text-muted-foreground">Price if funding closed with your units</dt><dd><span key={String(priceIfClosedNow)} className="value-in"><Amount value={priceIfClosedNow} symbol={sym} /></span></dd></div>
+            <div className="flex justify-between gap-3 py-2.5"><dt className="text-muted-foreground">Potential rebate (not guaranteed)</dt><dd data-testid="potential-rebate"><Amount value={potentialRebate} symbol={sym} /></dd></div>
+          </div>
+          {nt ? <p className="border-t border-border px-4 py-2.5 t-meta">Next step: <strong className="tabular">{nt.thresholdUnits}</strong> total units → <strong className="tabular">{formatTokenAmount(nt.pricePerUnit)} {sym}</strong> per unit.</p> : null}
         </dl>
-        <p className="text-xs text-muted-foreground">
+        <p className="t-meta">
           Your deposit is {formatTokenAmount(deposit)} {sym}. The discount is provisional until funding closes and the merchant accepts. You may have to return to claim a rebate or refund, which requires QIE gas. Merchant acceptance does not confirm delivery.
         </p>
 
@@ -143,8 +148,8 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
             </div>
             {insufficient ? <Alert variant="danger" title="Insufficient token balance">You need <Amount value={deposit} symbol={sym} /> but hold <Amount value={b!.tokenBalance} symbol={sym} />.{o.chainId !== 1990 ? " On Testnet, use the MockQUSDC faucet on the dashboard." : ""}</Alert> : null}
             {noGas ? <Alert variant="warning" title="No QIE for gas">Approvals and deposits need native QIE for fees.{o.chainId === 1983 ? " Get Testnet QIE from https://www.qie.digital/faucet." : ""}</Alert> : null}
-            <label className="flex items-start gap-2 text-xs">
-              <input type="checkbox" className="mt-0.5" checked={ack} onChange={(e) => setAck(e.target.checked)} data-testid="risk-ack" />
+            <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-border p-3.5 text-[0.875rem] leading-snug transition-colors hover:border-foreground/30">
+              <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--ring)]" checked={ack} onChange={(e) => setAck(e.target.checked)} data-testid="risk-ack" />
               <span>I understand the final price depends on the final funded quantity, the order can fail (then I claim a refund), and on-chain acceptance does not guarantee delivery.</span>
             </label>
             {o.chainId === 1990 ? (

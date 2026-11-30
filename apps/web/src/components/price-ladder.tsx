@@ -40,36 +40,36 @@ export function PriceLadder({ baseUnitPrice, tiers, minUnits, maxUnits, funded, 
           {bands.map((b) => {
             const active = funded >= b.from && funded <= b.to;
             return (
-              <span key={b.from} className={cn("truncate pl-1 text-xs tabular", active ? "font-semibold text-foreground" : "text-muted-foreground")} style={{ width: pct(b.to - b.from + 1) }}>
+              <span key={active ? `on-${b.from}` : b.from} className={cn("truncate pl-1.5 text-[0.8125rem] tabular transition-colors duration-500", active ? "step-lock font-semibold text-foreground" : "text-muted-foreground")} style={{ width: pct(b.to - b.from + 1) }}>
                 {formatTokenAmount(b.price, 6, { minFraction: 0 })}
               </span>
             );
           })}
         </div>
-        <div className="flex h-12 overflow-hidden rounded-md border border-foreground/15">
+        <div className="flex h-12 overflow-hidden rounded-[10px] border border-foreground/15">
           {bands.map((b, i) => {
             const active = funded >= b.from && funded <= b.to;
-            return <div key={b.from} className={cn("border-foreground/15", i && "border-l", active ? "bg-accent" : "bg-card")} style={{ width: pct(b.to - b.from + 1) }} />;
+            return <div key={b.from} className={cn("border-foreground/15 transition-colors duration-500", i && "border-l", active ? "bg-accent" : "bg-card")} style={{ width: pct(b.to - b.from + 1) }} />;
           })}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-7 overflow-hidden rounded-md">
-          <div className="absolute inset-y-0 left-0 bg-primary/80 transition-[width] duration-500" style={{ width: pct(funded) }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-7 overflow-hidden rounded-[10px]">
+          <div className="absolute inset-y-0 left-0 bg-[#5b3fd0] transition-[width] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] dark:bg-[#b8a4f7]" style={{ width: pct(funded) }} />
           {preview ? (
             <div
-              className="absolute inset-y-0 bg-[repeating-linear-gradient(135deg,var(--primary)_0_4px,transparent_4px_8px)] opacity-60 transition-[left,width] duration-300"
+              className="absolute inset-y-0 bg-[repeating-linear-gradient(135deg,#1b1622_0_3px,transparent_3px_7px)] shadow-[inset_0_0_0_1.5px_#1b1622] transition-[left,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] dark:bg-[repeating-linear-gradient(135deg,#d8f36a_0_3px,transparent_3px_7px)] dark:shadow-[inset_0_0_0_1.5px_#d8f36a]"
               style={{ left: pct(funded), width: pct(after - funded) }}
             />
           ) : null}
         </div>
         <div className="absolute bottom-0 top-5 w-px bg-foreground" style={{ left: pct(minUnits) }}>
-          <span className="absolute -bottom-5 -translate-x-1/2 whitespace-nowrap text-[10px] uppercase tracking-wide text-muted-foreground">min {minUnits}</span>
+          <span className="absolute -bottom-5 -translate-x-1/2 whitespace-nowrap font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">min {minUnits}</span>
         </div>
       </div>
       <div className="flex items-baseline justify-between pt-3 text-xs text-muted-foreground tabular">
         <span>0</span>
         <span>{max} units</span>
       </div>
-      <p className="text-sm" aria-hidden>
+      <p className="text-[0.95rem] leading-snug" aria-hidden>
         {final ? (
           <>Final price <strong className="tabular">{formatTokenAmount(current)} {symbol}</strong> for every unit.</>
         ) : next ? (

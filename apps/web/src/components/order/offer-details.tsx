@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
 import { DELIVERY_DISCLAIMER, formatTokenAmount, type OfferMetadata } from "@cotally/shared";
@@ -17,8 +18,9 @@ export function IntegrityBanner({ meta }: { meta: MetadataState | undefined }) {
   switch (meta.status) {
     case "VERIFIED":
       return (
-        <p className="flex items-center gap-2 text-xs text-success" data-testid="integrity-verified">
-          <ShieldCheck className="size-4" aria-hidden /> Description matches the hash committed on-chain. (This proves the text is unchanged — not that it is true.)
+        <p className="flex items-start gap-3 border-l-[3px] border-success py-1 pl-4 text-sm text-success" data-testid="integrity-verified">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>Description matches the hash committed on-chain. <span className="text-muted-foreground">(This proves the text is unchanged — not that it is true.)</span></span>
         </p>
       );
     case "METADATA_HASH_MISMATCH":
@@ -36,30 +38,37 @@ export function IntegrityBanner({ meta }: { meta: MetadataState | undefined }) {
   }
 }
 
+const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div className="border-t border-border pt-3"><dt className="t-label">{label}</dt><dd className="mt-1.5 first-letter:uppercase">{children}</dd></div>
+);
+
 function MetadataBody({ m }: { m: OfferMetadata }) {
+  // The merchant image (if any) is shown in the page lead, so it is not repeated here.
   return (
-    <div className="space-y-4 text-sm">
-      {m.imageUrl ? (
-        // External merchant-provided image (unverified). Not optimised, lazy, no referrer.
-        <img src={m.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="max-h-64 w-full rounded-lg border object-cover" />
-      ) : null}
-      <p className="whitespace-pre-line">{m.description}</p>
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div><dt className="text-xs text-muted-foreground">Product type</dt><dd>{m.productType.replace(/_/g, " ")}</dd></div>
-        <div><dt className="text-xs text-muted-foreground">Unit</dt><dd>{m.unitLabel}</dd></div>
-        <div><dt className="text-xs text-muted-foreground">Fulfilment method</dt><dd>{m.fulfilment.method.replace(/_/g, " ")}</dd></div>
-        <div><dt className="text-xs text-muted-foreground">Merchant&apos;s timeline</dt><dd>{m.fulfilment.timeline}</dd></div>
+    <section className="space-y-10" aria-label="About this offer">
+      <div>
+        <h2 className="t-label">About this offer</h2>
+        <p className="mt-4 whitespace-pre-line text-[1.1875rem] leading-[1.6]">{m.description}</p>
+      </div>
+      <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <Fact label="Product type">{m.productType.replace(/_/g, " ")}</Fact>
+        <Fact label="Unit">{m.unitLabel}</Fact>
+        <Fact label="Fulfilment method">{m.fulfilment.method.replace(/_/g, " ")}</Fact>
+        <Fact label="Merchant's timeline">{m.fulfilment.timeline}</Fact>
       </dl>
-      <div>
-        <p className="text-xs text-muted-foreground">Fulfilment details (merchant-provided, unverified)</p>
-        <p className="whitespace-pre-line">{m.fulfilment.details}</p>
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div>
+          <h3 className="t-label">Fulfilment details</h3>
+          <p className="mt-2 whitespace-pre-line">{m.fulfilment.details}</p>
+          <p className="t-meta mt-1">Merchant-provided, unverified.</p>
+        </div>
+        <div>
+          <h3 className="t-label">Merchant terms</h3>
+          <p className="mt-2 whitespace-pre-line">{m.merchantTerms}</p>
+        </div>
       </div>
-      <div>
-        <p className="text-xs text-muted-foreground">Merchant terms</p>
-        <p className="whitespace-pre-line">{m.merchantTerms}</p>
-      </div>
-      <p className="rounded-md bg-muted p-3 text-xs">{DELIVERY_DISCLAIMER}</p>
-    </div>
+      <p className="rounded-[14px] border border-border bg-muted/60 px-5 py-4 text-sm leading-relaxed">{DELIVERY_DISCLAIMER}</p>
+    </section>
   );
 }
 
@@ -71,11 +80,11 @@ export function MerchantProfile({ address, chainId }: { address: string; chainId
     queryFn: async () => (await apiFetch<{ display_name: string; bio: string; website: string }>(`/merchants/${address}`)).data,
   });
   return (
-    <div className="space-y-1 text-sm">
-      <p className="text-xs text-muted-foreground">Merchant wallet (on-chain)</p>
+    <div className="space-y-2 border-t border-border pt-5 text-sm">
+      <p className="t-label">Merchant wallet (on-chain)</p>
       <AddressDisplay address={address} chainId={chainId} full label="merchant address" />
       {q.data ? (
-        <p className="text-xs">
+        <p className="t-meta">
           Self-described profile: <strong>{q.data.display_name}</strong>
           {q.data.website ? <> · <a href={q.data.website} target="_blank" rel="noopener noreferrer nofollow" className="underline">{new URL(q.data.website).host}</a></> : null}
           <span className="ml-1 text-muted-foreground">(unverified — not an identity check)</span>
@@ -98,21 +107,21 @@ export function TermsTable({ o }: { o: OrderView }) {
       <CardHeader>
         <CardTitle>Committed on-chain terms</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4 text-sm">
+      <CardContent className="space-y-6 text-sm">
         <table className="w-full tabular" data-testid="tier-table">
           <caption className="sr-only">Unit price by total funded units</caption>
-          <thead className="text-left text-xs text-muted-foreground">
+          <thead className="text-left">
             <tr>
-              <th className="pb-2 font-medium">Total units funded</th>
-              <th className="pb-2 font-medium">Price per unit</th>
+              <th className="t-label pb-3 font-normal">Total units funded</th>
+              <th className="t-label pb-3 font-normal">Price per unit</th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-border border-y border-border">
             {rows.map((r, i) => (
-              <tr key={r.from} className={i === activeIdx && !o.priceIsFinal ? "bg-accent/60" : i === activeIdx && o.priceIsFinal ? "bg-success-bg" : ""}>
-                <td className="py-2 pl-1">{r.from === r.to ? r.from : `${r.from} – ${r.to}`}</td>
-                <td>
-                  {formatTokenAmount(r.price)} {sym}
+              <tr key={r.from} className={i === activeIdx && !o.priceIsFinal ? "bg-accent/70 shadow-[inset_3px_0_0_var(--ring)]" : i === activeIdx && o.priceIsFinal ? "bg-success-bg shadow-[inset_3px_0_0_var(--success)]" : ""}>
+                <td className="py-3.5 pl-4 text-base">{r.from === r.to ? r.from : `${r.from} – ${r.to}`}</td>
+                <td className="py-3.5">
+                  <span className="font-display text-[1.6rem] leading-none">{formatTokenAmount(r.price)}</span> <span className="text-muted-foreground">{sym}</span>
                   {i === 0 ? <span className="ml-1 text-xs text-muted-foreground">(deposit price)</span> : null}
                   {i === activeIdx ? <span className="ml-2 text-xs font-medium">{o.priceIsFinal ? "← final" : "← current (provisional)"}</span> : null}
                 </td>
@@ -120,21 +129,21 @@ export function TermsTable({ o }: { o: OrderView }) {
             ))}
           </tbody>
         </table>
-        <dl className="grid gap-3 sm:grid-cols-2">
-          <div><dt className="text-xs text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{o.minUnits} units</dd></div>
-          <div><dt className="text-xs text-muted-foreground">Maximum (sells out at)</dt><dd className="tabular">{o.maxUnits} units</dd></div>
-          <div><dt className="text-xs text-muted-foreground">Funding deadline</dt><dd>{fd.local}<br /><span className="text-xs text-muted-foreground">{fd.utc}</span></dd></div>
-          <div><dt className="text-xs text-muted-foreground">Merchant must accept before</dt><dd>{ad.local}<br /><span className="text-xs text-muted-foreground">{ad.utc}</span></dd></div>
+        <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <Fact label="Minimum to succeed"><span className="tabular">{o.minUnits} units</span></Fact>
+          <Fact label="Maximum (sells out at)"><span className="tabular">{o.maxUnits} units</span></Fact>
+          <Fact label="Funding deadline">{fd.local}<br /><span className="t-meta">{fd.utc}</span></Fact>
+          <Fact label="Merchant must accept before">{ad.local}<br /><span className="t-meta">{ad.utc}</span></Fact>
         </dl>
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Fixed payout address</p>
+        <div className="space-y-1.5 border-t border-border pt-3">
+          <p className="t-label">Fixed payout address</p>
           <AddressDisplay address={o.payoutRecipient} chainId={o.chainId} full label="payout address" />
         </div>
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Offer hash</p>
-          <p className="break-all font-mono text-xs">{o.offerHash}</p>
+        <div className="space-y-1.5 border-t border-border pt-3">
+          <p className="t-label">Offer hash</p>
+          <p className="break-all font-mono text-xs text-muted-foreground">{o.offerHash}</p>
         </div>
-        <p className="text-xs text-muted-foreground">If the order sells out before the funding deadline it closes immediately and the merchant may accept early.</p>
+        <p className="t-meta">If the order sells out before the funding deadline it closes immediately and the merchant may accept early.</p>
       </CardContent>
     </Card>
   );

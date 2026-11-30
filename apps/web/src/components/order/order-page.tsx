@@ -20,6 +20,7 @@ import { IntegrityBanner, MerchantProfile, OfferDescription, TermsTable } from "
 import { Checkout } from "./checkout";
 import { BuyerPosition, MerchantPanel } from "./settlement";
 import { PriceLadder } from "../price-ladder";
+import { OfferImage } from "../brand/offer-image";
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -61,38 +62,57 @@ export function OrderPageClient() {
   const sym = tokenSymbol(o.chainId);
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
+  const media = meta.data?.status === "VERIFIED" ? meta.data.metadata : null;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-12 sm:space-y-16">
       {dep.isProductionValue ? null : <Alert variant="info" title={`${dep.label} — test environment`}>Payments use MockQUSDC, a test token with no value.</Alert>}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">{dep.label} · Order #{o.orderId.toString()}</p>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl" data-testid="order-title">{title}</h1>
-          <div className="flex flex-wrap items-center gap-2">
+
+      {/* Lead: the offer as a magazine opener. Merchant photo first, COTALLY artwork as the labelled fallback. */}
+      <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+        {media ? (
+          <div className="media-frame aspect-[4/3] overflow-hidden rounded-[18px] bg-[#120d17] lg:col-span-5">
+            <div className="media-inner h-full w-full"><OfferImage src={media.imageUrl} category={media.productType} alt={media.title} priority /></div>
+          </div>
+        ) : null}
+        <div className={media ? "lg:col-span-7" : "lg:col-span-12"}>
+          <p className="t-label">{dep.label} · Order #{o.orderId.toString()}</p>
+          <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.02em]" data-testid="order-title">{title}</h1>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <StatusBadge status={liveStatus} />
-            <span className="text-xs text-muted-foreground">read at block {o.readAtBlock.toString()}</span>
+            <span className="t-meta">Read from the contract at block <span className="tabular">{o.readAtBlock.toString()}</span></span>
+          </div>
+          <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground" data-testid="status-detail">{STATUS_COPY[liveStatus].detail}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/20 pl-4 pr-1.5 text-sm">Share <CopyButton value={shareUrl} label="order link" /></span>
+            <Link href={receiptHref(o.chainId, o.orderId)} className={buttonVariants({ variant: "outline", size: "sm" })}><Receipt /> Receipt</Link>
           </div>
         </div>
-        <div className="flex gap-2">
-          <span className="inline-flex items-center rounded-md border px-2 text-xs">Share <CopyButton value={shareUrl} label="order link" /></span>
-          <Link href={receiptHref(o.chainId, o.orderId)} className={buttonVariants({ variant: "outline", size: "sm" })}><Receipt /> Receipt</Link>
-        </div>
-      </div>
-      <p className="text-sm text-muted-foreground" data-testid="status-detail">{STATUS_COPY[liveStatus].detail}</p>
+      </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <div className="space-y-6">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="space-y-12 lg:col-span-7">
           <IntegrityBanner meta={meta.data} />
           <OfferDescription meta={meta.data} />
           <MerchantProfile address={o.merchant} chainId={o.chainId} />
           <TermsTable o={o} />
         </div>
-        <div className="space-y-4">
-          <Card>
-            <CardContent className="space-y-3 pt-5 text-sm">
-              <div className="flex items-baseline justify-between">
-                <span className="text-muted-foreground">Funded</span>
-                <span className="tabular text-lg font-semibold" data-testid="funded-units">{o.totalUnits} / {o.maxUnits}</span>
+        <aside className="order-first space-y-4 lg:order-none lg:col-span-5" aria-label="Price and checkout">
+          {/* The collective price: one number everyone pays, then the steps that move it. */}
+          <Card className="overflow-hidden">
+            <CardContent className="space-y-6 p-5 text-sm sm:p-7">
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+                <div>
+                  <p className="t-label">{o.priceIsFinal ? "Final clearing price" : "Everyone pays now"}</p>
+                  <p className="mt-2 font-display text-[2.75rem] leading-none tracking-[-0.02em] sm:text-[3.25rem]">
+                    <span key={String(o.currentPrice)} className="value-in" data-testid="current-price"><Amount value={o.currentPrice} symbol={sym} className="[&>span]:ml-2 [&>span]:font-sans [&>span]:text-base" /></span>
+                  </p>
+                  <p className="t-meta mt-2">{o.priceIsFinal ? "Locked when funding closed." : "Provisional until funding closes and the merchant accepts."}</p>
+                </div>
+                <div className="text-right">
+                  <p className="t-label">Funded</p>
+                  <p className="mt-2 whitespace-nowrap text-2xl font-medium tabular" data-testid="funded-units">{o.totalUnits} / {o.maxUnits}</p>
+                </div>
               </div>
               <PriceLadder
                 baseUnitPrice={o.baseUnitPrice}
@@ -104,22 +124,23 @@ export function OrderPageClient() {
                 symbol={sym}
                 final={o.priceIsFinal}
               />
-              <p className="text-xs text-muted-foreground">Minimum {o.minUnits} units {o.totalUnits >= o.minUnits ? "reached" : `· ${o.minUnits - o.totalUnits} more needed`}</p>
-              <div className="flex justify-between"><span className="text-muted-foreground">{o.priceIsFinal ? "Final clearing price" : "Current provisional price"}</span><span data-testid="current-price"><Amount value={o.currentPrice} symbol={sym} /></span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Total deposits held</span><Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} /></div>
-              <div className="flex justify-between" data-testid="pool-backing">
-                <span className="text-muted-foreground">Contract backing</span>
-                {o.pool.deficit > 0n ? <span className="font-medium text-danger">Short by <Amount value={o.pool.deficit} symbol={sym} /></span> : <span>Fully backed</span>}
-              </div>
-              {liveStatus === "OPEN" ? <p className="text-xs">Funding closes {relativeTime(o.fundingDeadline, now)}{o.totalUnits === o.maxUnits ? "" : " (or as soon as it sells out)"}.</p> : null}
-              {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="text-xs">Merchant acceptance window ends {relativeTime(o.acceptanceDeadline, now)}. If it passes, all buyers can claim full refunds.</p> : null}
+              <dl className="divide-y divide-border border-y border-border">
+                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{o.minUnits} units · {o.totalUnits >= o.minUnits ? "reached" : `${o.minUnits - o.totalUnits} more needed`}</dd></div>
+                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Total deposits held</dt><dd><Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} /></dd></div>
+                <div className="flex justify-between gap-4 py-3" data-testid="pool-backing">
+                  <dt className="text-muted-foreground">Contract backing</dt>
+                  {o.pool.deficit > 0n ? <dd className="font-medium text-danger">Short by <Amount value={o.pool.deficit} symbol={sym} /></dd> : <dd>Fully backed</dd>}
+                </div>
+              </dl>
+              {liveStatus === "OPEN" ? <p className="t-meta">Funding closes <strong>{relativeTime(o.fundingDeadline, now)}</strong>{o.totalUnits === o.maxUnits ? "" : " (or as soon as it sells out)"}.</p> : null}
+              {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="t-meta">Merchant acceptance window ends <strong>{relativeTime(o.acceptanceDeadline, now)}</strong>. If it passes, all buyers can claim full refunds.</p> : null}
             </CardContent>
           </Card>
           {liveStatus === "OPEN" ? <Checkout o={o} verified={verified.data ?? { state: "loading" }} qtyText={qtyText} setQtyText={setQtyText} /> : null}
           <BuyerPosition o={o} verified={verified.data ?? { state: "loading" }} />
           <MerchantPanel o={o} verified={verified.data ?? { state: "loading" }} />
           {verified.data?.state === "failed" ? <Alert variant="danger" title="Deployment verification failed">{verified.data.reason}. Financial actions are disabled.</Alert> : null}
-        </div>
+        </aside>
       </div>
     </div>
   );
