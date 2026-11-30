@@ -36,7 +36,14 @@ export function CollectiveEngine(props: EngineProps) {
     const el = host.current;
     if (!el) return;
     const probe = document.createElement("canvas");
-    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) {
+    const gl = (probe.getContext("webgl2") || probe.getContext("webgl")) as WebGLRenderingContext | null;
+    // A software rasteriser (no GPU) would render the scene on the CPU every frame and starve the page,
+    // so those browsers get the static SVG instead.
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const renderer = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "") : "";
+    const software = /swiftshader|llvmpipe|softpipe|software|basic render driver/i.test(renderer);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    if (!gl || software) {
       // Deferred so the fallback swaps in after mount without a synchronous re-render inside the effect.
       queueMicrotask(() => !cancelled && setFallback(true));
       return () => {
@@ -60,14 +67,18 @@ export function CollectiveEngine(props: EngineProps) {
 
   return (
     <div ref={host} className={props.className} role="img" aria-label={props.label ?? `${props.units} of ${props.maxUnits} units funded`}>
-      {fallback ? <EngineFallback {...props} /> : null}
+      {fallback ? (
+        <div className={`flex h-full w-full items-center justify-center p-8 ${props.framing === "right" ? "lg:justify-end lg:pr-[8%]" : ""}`}>
+          <div className="aspect-square h-full max-h-[520px] max-w-full lg:max-h-[min(60vh,560px)]"><EngineFallback {...props} /></div>
+        </div>
+      ) : null}
     </div>
   );
 }
 
 function EngineFallback({ units, maxUnits, tierIndex }: EngineProps) {
   const n = Math.max(1, maxUnits);
-  const gap = 0.06;
+  const gap = 0.1;
   const seg = (2 * Math.PI) / n;
   const arc = (i: number) => {
     const a0 = -Math.PI / 2 + i * seg + gap / 2;
@@ -78,7 +89,7 @@ function EngineFallback({ units, maxUnits, tierIndex }: EngineProps) {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
       {Array.from({ length: n }, (_, i) => (
-        <path key={i} d={arc(i)} fill="none" strokeLinecap="round" strokeWidth={22} stroke={i < units ? "#3a2748" : "rgb(247 245 239 / 0.14)"} />
+        <path key={i} d={arc(i)} fill="none" strokeLinecap="butt" strokeWidth={24} stroke={i < units ? "#4a3166" : "rgb(247 245 239 / 0.12)"} />
       ))}
       <circle cx={200} cy={200} r={40} fill={tierIndex > 0 ? "#d8f36a" : "#b8a4f7"} opacity={0.9} />
     </svg>
