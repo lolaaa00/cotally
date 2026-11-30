@@ -58,7 +58,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   const camBase = new THREE.Vector3(1.2, 1.85, 12.6);
   // "right" framing pushes the sculpture into the right third so editorial type can sit on the left.
   const framed = initial.framing === "right" && !small;
-  const look = new THREE.Vector3(framed ? -2.9 : 0, framed ? 1.55 : 1.35, 0);
+  const look = new THREE.Vector3(framed ? -2.9 : 0, framed ? 1.2 : 1.45, 0);
   if (!framed && small) camBase.set(0.6, 1.7, 9.4);
 
   // Set: floor, back panels, light shaft.
@@ -84,17 +84,18 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   scene.add(pedestal);
 
   // The ring: one segment per unit, standing on the pedestal.
+  const RING_Y = 1.82; // outer edge clears the pedestal top with air beneath it, even at the bottom of its float
   const group = new THREE.Group();
-  group.position.y = 1.5;
+  group.position.y = RING_Y;
   scene.add(group);
   const n = Math.max(2, Math.min(initial.maxUnits, 40));
   const R = 1.25;
   const tube = n > 16 ? 0.11 : 0.17;
   const seg = (Math.PI * 2) / n;
-  const gap = Math.min(0.08, seg * 0.18);
+  const gap = Math.min(0.11, seg * 0.2);
   const segGeo = new THREE.TorusGeometry(R, tube, 28, 48, seg - gap);
   // Empty seats: smoked iridescent glass that still catches the rim light.
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#d9d2ec", roughness: 0.26, metalness: 0, transmission: 0.55, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.9, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 520], envMapIntensity: 1.5, specularIntensity: 0.8 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#8d84a6", roughness: 0.2, metalness: 0, transmission: 0.85, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.5, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 520], envMapIntensity: 1.5, specularIntensity: 0.8 });
   // Funded seats: deep aubergine lacquer; colour comes from the lights, as in a studio shot.
   const funded = new THREE.MeshPhysicalMaterial({ color: LACQUER, roughness: 0.32, metalness: 0.12, clearcoat: 0.5, clearcoatRoughness: 0.2, sheen: 0.25, sheenRoughness: 0.6, sheenColor: LILAC, envMapIntensity: 0.85 });
   type Seg = { mesh: THREE.Mesh; slotAngle: number; t: number; target: number };
@@ -189,9 +190,9 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
       const k = easeOut(s.t);
       // Funded units arrive from outside the ring and lock into their slot.
       const out = (1 - k) * (s.target > 0 ? 1.4 : 0);
-      s.mesh.position.set(Math.cos(s.slotAngle + seg / 2) * out, Math.sin(s.slotAngle + seg / 2) * out, (1 - k) * (s.target > 0 ? 1.2 : 0));
+      const mid = s.slotAngle + (seg - gap) / 2;
+      s.mesh.position.set(Math.cos(mid) * out, Math.sin(mid) * out, (1 - k) * (s.target > 0 ? 1.2 : 0));
       s.mesh.material = k > 0.5 ? funded : glass;
-      s.mesh.scale.setScalar(0.92 + 0.08 * k);
     }
     coreMat.emissive.lerp(coreTarget.color, Math.min(1, dt * 3));
     coreMat.emissiveIntensity += (coreTarget.intensity - coreMat.emissiveIntensity) * Math.min(1, dt * 3);
@@ -199,7 +200,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
     coreLight.intensity = 2 + coreMat.emissiveIntensity * 7;
     (glowPool.material as THREE.MeshBasicMaterial).color.copy(coreMat.emissive);
     group.rotation.y = Math.sin(time * 0.35) * 0.18 + pointer.x * 0.12;
-    group.position.y = 1.5 + Math.sin(time * 0.8) * 0.03;
+    group.position.y = RING_Y + Math.sin(time * 0.8) * 0.03;
     camera.position.set(camBase.x + look.x - pointer.x * 0.35, camBase.y + pointer.y * 0.2, camBase.z);
     camera.lookAt(look);
     renderer.render(scene, camera);
