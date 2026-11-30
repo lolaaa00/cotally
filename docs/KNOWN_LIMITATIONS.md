@@ -13,6 +13,7 @@
 - **QUSDC issuer burn (F-04).** A QUSDC `VAULT_ROLE` holder can burn tokens held by COTALLY. Refunds and rebates are entitlements that can be paid only while the contract holds the tokens; after a burn, claims are paid first come, first served until the balance runs out, and new deposits are refused.
 - **Exposure caps.** Each order's potential deposits are capped at 50 QUSDC and all outstanding liabilities at 200 QUSDC. The caps are immutable; raising them needs a new deployment.
 - **Shared capacity (F-12).** When outstanding deposits reach 200 QUSDC, new deposits wait until earlier orders settle. Claims are never blocked by the cap.
+- **Unclaimed entitlements hold capacity (F-14).** Buyer rebates and refunds can only be claimed by the buyer and never expire, so unclaimed ones keep counting toward the 200 QUSDC cap. If enough is left unclaimed, new deposits stop until it is claimed. No funds are lost; every entitlement stays claimable.
 - A zero rebate (no tier reached) is not claimable; `claimRebate` reverts `NothingToClaim`.
 - Tokens sent directly to the contract stay locked; there is no sweep, by design.
 

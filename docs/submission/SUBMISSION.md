@@ -36,13 +36,13 @@ Merchants will sell cheaper when enough buyers commit, but group buying today de
 - **Contract:** `CotallyOrders`, Solidity 0.8.28 for the Shanghai EVM. No owner, upgrade, pause, sweep or fee. Immutable exposure caps (50 QUSDC per order, 200 QUSDC outstanding) and refusal of new deposits while the contract holds less than it owes.
 - **Web app:** Next.js static export on Cloudflare Pages with wagmi and viem; every financial view reads the contract directly; transactions are simulated before signing and shown as successful only after a receipt.
 - **API and indexer:** Hono on Cloudflare Workers with D1, holding product descriptions (bound to their on-chain hash), discovery, receipts and metrics. It has no keys and no authority over money; the app works without it.
-- **Pricing engine:** `packages/shared/src/economics.ts`, bigint-only, with a randomised property test proving every suggested schedule is contract-valid, cliff-free and above the floor.
+- **Pricing engine:** `packages/shared/src/economics.ts`, bigint-only, with a randomised property test checking that every suggested schedule is contract-valid, cliff-free and above the floor.
 
 ## What is new
 
 Escrow, deadline refunds and group discounts exist elsewhere, including on QIE (for example Qantara's collective invoices and escrow). COTALLY's contribution is narrower and concrete:
 
-- a merchant-side check that makes uniform volume pricing economically safe before it is published;
+- a merchant-side check that warns, before an offer is published, wherever uniform volume pricing would cost the merchant money, and suggests the smallest fix (advisory; the contract does not enforce it);
 - quantity commitments rather than amount contributions, settled at one uniform clearing price from an immutable on-chain tier schedule;
 - exact per-buyer rebates and permissionless refunds, with conservation `deposits = merchant proceeds + rebates` checked on every public receipt;
 - on-chain exposure caps and insolvency refusal as a response to the payment token's issuer controls.
@@ -53,7 +53,7 @@ QIE Mainnet hosts the settlement contract; QUSDC is the only payment token, chec
 
 ## Commercial applicability
 
-The first users are creators and communities that sell repeatable digital goods to their own audience: workshop seats, course cohorts, software licences, resource bundles. They gain a volume discount that cannot backfire and settlement without spreadsheets; buyers gain a known maximum price, a visible path to a lower one and a refund that does not depend on the seller. Later: recurring procurement for small teams and pricing tooling for merchants. The current contract charges no fee; a merchant subscription for pricing and analytics tools is a hypothesis to test, not revenue.
+The first users are creators and communities that sell repeatable digital goods to their own audience: workshop seats, course cohorts, software licences, resource bundles. They gain a volume discount that is checked for backfiring before it goes live and settlement without spreadsheets; buyers gain a known maximum price, a visible path to a lower one and a refund that does not depend on the seller. Later: recurring procurement for small teams and pricing tooling for merchants. The current contract charges no fee; a merchant subscription for pricing and analytics tools is a hypothesis to test, not revenue.
 
 ## Evidence
 
@@ -66,7 +66,7 @@ Traction: no external merchants or customers yet. The only Mainnet activity is t
 
 ## Limitations
 
-No professional audit. QUSDC's vault role can burn tokens from any address including COTALLY's escrow; the caps limit the loss and new deposits stop, but refunds and rebates are paid only while the contract holds the tokens. Acceptance does not prove delivery. All orders share the 200 QUSDC cap. Real QIE Wallet behaviour has been tested automatically only; the manual check is pending. Public Testnet was skipped by the owner's decision in favour of a Mainnet-fork rehearsal.
+No professional audit. QUSDC's vault role can burn tokens from any address including COTALLY's escrow; the caps limit the loss and new deposits stop, but refunds and rebates are paid only while the contract holds the tokens. Acceptance does not prove delivery. All orders share the 200 QUSDC cap, and unclaimed buyer rebates and refunds keep counting toward it until claimed (F-14). Real QIE Wallet behaviour has been tested automatically only; the manual check is pending. Public Testnet was skipped by the owner's decision in favour of a Mainnet-fork rehearsal.
 
 ## Roadmap
 

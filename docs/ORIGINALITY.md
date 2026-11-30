@@ -41,4 +41,4 @@ COTALLY is **not** the first group-payment, group-buying or escrow protocol, on 
 - Pull-payment and checks-effects-interactions patterns are standard Solidity practice.
 - The particular combination may exist in projects we did not review. We claim no "first" and no novelty certificate.
 
-Our claim is narrower. COTALLY is a working, tested and Mainnet-deployed implementation of merchant-committed, quantity-triggered uniform pricing, with a merchant-side check that keeps volume discounts economically safe, and exact individual rebates and refunds on QIE.
+Our claim is narrower. COTALLY is a working, tested and Mainnet-deployed implementation of merchant-committed, quantity-triggered uniform pricing, with a merchant-side check that warns merchants wherever a volume discount would cost them money (advisory, not enforced on-chain), and exact individual rebates and refunds on QIE.

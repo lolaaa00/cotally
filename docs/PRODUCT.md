@@ -39,7 +39,7 @@ All four rows were computed with the shipped engine. The first two are illustrat
 
 | Persona | Outcome |
 |---|---|
-| Creator or community selling repeatable digital goods (workshop seats, licences, bundles) | A volume discount that cannot backfire, exact payout, no manual reconciliation |
+| Creator or community selling repeatable digital goods (workshop seats, licences, bundles) | A volume discount checked for backfiring before it goes live, exact payout, no manual reconciliation |
 | Buyer | Knows the maximum spend up front; sees the next price step; claims a rebate or refund independently |
 | Group organiser | One link; never holds anyone else's money |
 | Reviewer or judge | Public receipt with chain, contract, hash, totals, clearing price and transaction links |
