@@ -17,7 +17,7 @@ import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 import { Alert } from "./ui/alert";
 import { StatusBadge } from "./status-badge";
-import { relativeTime } from "@/lib/utils";
+import { lowestPrice, relativeTime } from "@/lib/utils";
 
 type Category = (typeof PRODUCT_TYPES)[number];
 
@@ -66,7 +66,7 @@ async function fromChain(client: PublicClient, chainId: number, contract: `0x${s
     minUnits: v.minUnits,
     maxUnits: v.maxUnits,
     baseUnitPrice: v.baseUnitPrice,
-    bestPrice: v.tiers.at(-1)?.pricePerUnit ?? v.baseUnitPrice,
+    bestPrice: lowestPrice(v.baseUnitPrice, v.tiers),
     fundingDeadline: Number(v.fundingDeadline),
     productType: null,
     offerHash: null,
@@ -100,7 +100,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
               minUnits: o.minUnits,
               maxUnits: o.maxUnits,
               baseUnitPrice: BigInt(o.baseUnitPrice),
-              bestPrice: BigInt(o.baseUnitPrice),
+              bestPrice: lowestPrice(BigInt(o.baseUnitPrice), o.tiers),
               fundingDeadline: o.fundingDeadline,
               productType: o.integrity === "VERIFIED" ? o.productType : null,
               offerHash: o.integrity === "VERIFIED" ? (o.offerHash as `0x${string}`) : null,
@@ -185,7 +185,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                     <span className="font-display text-[1.6rem] leading-none tabular">{formatTokenAmount(r.baseUnitPrice)}</span>
                     <span className="t-meta">{sym} per unit</span>
                   </p>
-                  {r.bestPrice < r.baseUnitPrice ? <p className="t-meta mt-1">As low as <strong className="tabular">{formatTokenAmount(r.bestPrice)}</strong> with enough buyers</p> : null}
+                  {r.bestPrice < r.baseUnitPrice && (r.status === "OPEN" || r.status === null) ? <p className="t-meta mt-1" data-testid={`offer-best-${r.orderId}`}>As low as <strong className="tabular">{formatTokenAmount(r.bestPrice)}</strong> with enough buyers</p> : null}
                   {pct != null ? (
                     <div className="mt-4">
                       <div className="relative h-[3px] bg-border" role="progressbar" aria-valuenow={r.totalUnits!} aria-valuemin={0} aria-valuemax={r.maxUnits} aria-label="Units funded">

@@ -7,7 +7,7 @@ import type { OrderView } from "@/hooks/use-chain-reads";
 import type { MetadataState } from "@/hooks/use-metadata";
 import { apiFetch } from "@/lib/api";
 import { tokenSymbol } from "@/lib/config";
-import { formatDateTime, unitCount } from "@/lib/utils";
+import { activeTierLabel, formatDateTime, isUncharged, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { AddressDisplay } from "../address";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -101,6 +101,8 @@ export function TermsTable({ o }: { o: OrderView }) {
     o.tiers.map((t, i) => ({ from: t.thresholdUnits, to: (o.tiers[i + 1]?.thresholdUnits ?? o.maxUnits + 1) - 1, price: t.pricePerUnit })),
   );
   const activeIdx = rows.findLastIndex((r) => o.totalUnits >= r.from);
+  const activeLabel = activeTierLabel(o.status, o.priceIsFinal);
+  const uncharged = isUncharged(o.status);
   const fd = formatDateTime(o.fundingDeadline);
   const ad = formatDateTime(o.acceptanceDeadline);
   return (
@@ -119,12 +121,12 @@ export function TermsTable({ o }: { o: OrderView }) {
           </thead>
           <tbody className="divide-y divide-border border-y border-border">
             {rows.map((r, i) => (
-              <tr key={r.from} className={i === activeIdx && !o.priceIsFinal ? "bg-accent/70 shadow-[inset_3px_0_0_var(--ring)]" : i === activeIdx && o.priceIsFinal ? "bg-success-bg shadow-[inset_3px_0_0_var(--success)]" : ""}>
+              <tr key={r.from} className={i !== activeIdx ? "" : o.priceIsFinal ? "bg-success-bg shadow-[inset_3px_0_0_var(--success)]" : uncharged ? "bg-muted/60 shadow-[inset_3px_0_0_var(--border)]" : "bg-accent/70 shadow-[inset_3px_0_0_var(--ring)]"}>
                 <td className="py-3.5 pl-4 text-base">{r.from === r.to ? r.from : `${r.from} – ${r.to}`}</td>
                 <td className="py-3.5">
                   <span className="font-display text-[1.6rem] leading-none">{formatTokenAmount(r.price)}</span> <span className="text-muted-foreground">{sym}</span>
                   {i === 0 ? <span className="ml-1 text-xs text-muted-foreground">(deposit price)</span> : null}
-                  {i === activeIdx ? <span className="ml-2 text-xs font-medium">{o.priceIsFinal ? "← final" : "← current (provisional)"}</span> : null}
+                  {i === activeIdx && activeLabel ? <span className="ml-2 text-xs font-medium" data-testid="active-tier-label">{activeLabel}</span> : null}
                 </td>
               </tr>
             ))}

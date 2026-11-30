@@ -21,7 +21,7 @@ export function ReceiptView() {
   const order = useOrder(ref?.chainId, ref?.orderId);
   const events = useOrderEvents(ref?.chainId, ref?.orderId);
   const meta = useOfferMetadata(order.data?.offerHash);
-  if (!ref) return <Alert variant="danger" title="Invalid receipt link">Receipt links look like <code>/receipt?id=1983:12</code>.</Alert>;
+  if (!ref) return <Alert variant="danger" title="Invalid receipt link">Receipt links look like <code>/receipt?id=1990:12</code>.</Alert>;
   if (!dep?.ordersAddress) return <Alert variant="warning" title="Network not available">{dep?.disabledReason ?? `Chain ${ref.chainId} is not enabled.`}</Alert>;
   if (order.isLoading) return <Skeleton className="h-96" />;
   if (order.isError) return <Alert variant="danger" title="Could not read this order from the chain">{/OrderNotFound/.test(String(order.error)) ? "This order does not exist." : "The QIE RPC is not responding. Please retry shortly."}</Alert>;

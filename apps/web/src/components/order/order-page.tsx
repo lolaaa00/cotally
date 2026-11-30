@@ -8,7 +8,7 @@ import { useOrder, useVerifiedDeployment } from "@/hooks/use-chain-reads";
 import { useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, receiptHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
-import { relativeTime, unitCount } from "@/lib/utils";
+import { isUncharged, relativeTime, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { Skeleton } from "../ui/skeleton";
 import { Card, CardContent } from "../ui/card";
@@ -41,7 +41,7 @@ export function OrderPageClient() {
   const now = useNow();
   const [qtyText, setQtyText] = useState("1");
 
-  if (!ref) return <Alert variant="danger" title="Invalid order link">Order links look like <code>/order?id=1983:12</code> (chain ID, then order ID).</Alert>;
+  if (!ref) return <Alert variant="danger" title="Invalid order link">Order links look like <code>/order?id=1990:12</code> (chain ID, then order ID).</Alert>;
   if (!dep) return <Alert variant="danger" title="Network not enabled">Chain {ref.chainId} is not enabled in this build.</Alert>;
   if (!dep.ordersAddress) return <Alert variant="warning" title={`COTALLY is not deployed on ${dep.label}`}>{dep.disabledReason}</Alert>;
   if (order.isLoading) return <div className="space-y-4" aria-busy><Skeleton className="h-10 w-2/3" /><Skeleton className="h-64" /></div>;
@@ -132,6 +132,7 @@ export function OrderPageClient() {
                 symbol={sym}
                 final={o.priceIsFinal}
                 closed={liveStatus !== "OPEN"}
+                uncharged={isUncharged(liveStatus)}
               />
               <dl className="divide-y divide-border border-y border-border">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{unitCount(o.minUnits)} · {o.totalUnits >= o.minUnits ? "reached" : `${o.minUnits - o.totalUnits} more needed`}</dd></div>

@@ -136,6 +136,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
   await expect(page.getByTestId("position-units")).toHaveText("3");
   await expect(page.getByTestId("funded-units")).toHaveText("3 / 20");
+  // Explore shows the lowest committed price for an open tiered order (100 -> 90 at 5 -> 81 at 10).
+  await page.goto("/explore");
+  await expect(page.getByTestId(`offer-best-${createdOrderId}`)).toContainText("As low as 81.00");
 });
 
 test("unfunded wallet sees insufficient balance and cannot sign", async ({ page }) => {
@@ -171,6 +174,7 @@ test("merchant accepts after funding closes and withdraws; buyers claim rebates;
   await t.travelTo(o.fundingDeadline + 1n);
   await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.merchant.address });
   await openOrder(page, createdOrderId);
+  await expect(page.getByTestId("active-tier-label")).toHaveText("← applies if the merchant accepts");
   await connect(page);
   await page.getByTestId("accept-order").click();
   await expect(page.getByText("Order accepted on-chain")).toBeVisible();
@@ -215,6 +219,10 @@ test("failed minimum: buyer claims a full refund; dashboard lists the position",
   await t.travelTo(o.fundingDeadline + 1n);
   await page.reload();
   await expect(page.getByTestId("status-detail")).toContainText("full refund");
+  // A failed order never presents a price as current or provisional.
+  await expect(page.getByTestId("active-tier-label")).toHaveText("← where funding closed (not charged)");
+  await expect(page.getByTestId("tier-table")).not.toContainText("provisional");
+  await expect(page.getByTestId("price-ladder").locator("figcaption")).toContainText("no price is charged");
   await expect(page.getByTestId("claimable-refund")).toHaveText(/^50\.00\s*mQUSDC$/);
   await page.getByTestId("claim-refund").click();
   await expect(page.getByText("Refund transferred to your wallet")).toBeVisible();

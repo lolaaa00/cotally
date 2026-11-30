@@ -56,4 +56,6 @@ export type ApiOffer = {
   title: string | null;
   productType: string | null;
   snapshot: { status: string; totalUnits: number; atBlock: number; consistent: boolean } | null;
+  /** Committed discount tiers (base units as decimal strings). */
+  tiers?: { thresholdUnits: number; pricePerUnit: string }[];
 };

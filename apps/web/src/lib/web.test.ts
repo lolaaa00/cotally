@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
-import { failureOutcomeText } from "./utils";
+import { activeTierLabel, failureOutcomeText, isUncharged, lowestPrice } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -61,5 +61,24 @@ describe("checkout failure outcome", () => {
     const text = failureOutcomeText(1, "F", "A");
     expect(text).toBe("If the merchant has not accepted by A, the order fails and you can claim back your full deposit.");
     expect(text).not.toContain("fewer than");
+  });
+});
+
+describe("order display helpers", () => {
+  it("finds the lowest committed price from API strings or chain bigints", () => {
+    expect(lowestPrice(10_000n, [{ pricePerUnit: "8000" }])).toBe(8_000n);
+    expect(lowestPrice(100n, [{ pricePerUnit: 90n }, { pricePerUnit: 81n }])).toBe(81n);
+    expect(lowestPrice(100n, [])).toBe(100n);
+    expect(lowestPrice(100n, undefined)).toBe(100n);
+  });
+  it("never labels a failed or cancelled order's price as current", () => {
+    expect(activeTierLabel("OPEN", false)).toBe("← current (provisional)");
+    expect(activeTierLabel("AWAITING_ACCEPTANCE", false)).toBe("← applies if the merchant accepts");
+    expect(activeTierLabel("ACCEPTED", true)).toBe("← final");
+    expect(activeTierLabel("FAILED_MINIMUM", false)).toBe("← where funding closed (not charged)");
+    expect(activeTierLabel("FAILED_ACCEPTANCE", false)).toBe("← where funding closed (not charged)");
+    expect(activeTierLabel("CANCELLED", false)).toBeNull();
+    for (const s of ["FAILED_MINIMUM", "FAILED_ACCEPTANCE", "CANCELLED"] as const) expect(isUncharged(s)).toBe(true);
+    for (const s of ["OPEN", "AWAITING_ACCEPTANCE", "ACCEPTED"] as const) expect(isUncharged(s)).toBe(false);
   });
 });

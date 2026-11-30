@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { StatusKey } from "@cotally/shared";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -26,6 +27,30 @@ export function failureOutcomeText(minUnits: number, fundingLocal: string, accep
   const refund = "the order fails and you can claim back your full deposit.";
   if (minUnits <= 1) return `If the merchant has not accepted by ${acceptanceLocal}, ${refund}`;
   return `If fewer than ${unitCount(minUnits)} are funded by ${fundingLocal}, or the merchant has not accepted by ${acceptanceLocal}, ${refund}`;
+}
+
+/** The lowest price an order's committed schedule can reach (the deposit price if there are no tiers). */
+export function lowestPrice(baseUnitPrice: bigint, tiers: readonly { pricePerUnit: bigint | string }[] | null | undefined): bigint {
+  let low = baseUnitPrice;
+  for (const t of tiers ?? []) {
+    const p = BigInt(t.pricePerUnit);
+    if (p < low) low = p;
+  }
+  return low;
+}
+
+/** Statuses in which no buyer pays any price: every deposit is refundable, or nothing was ever deposited. */
+export function isUncharged(status: StatusKey | null | undefined): boolean {
+  return status === "FAILED_MINIMUM" || status === "FAILED_ACCEPTANCE" || status === "CANCELLED";
+}
+
+/** Label for the tier row the funded quantity falls in, by order status. */
+export function activeTierLabel(status: StatusKey, priceIsFinal: boolean): string | null {
+  if (priceIsFinal || status === "ACCEPTED") return "← final";
+  if (status === "OPEN") return "← current (provisional)";
+  if (status === "AWAITING_ACCEPTANCE") return "← applies if the merchant accepts";
+  if (status === "FAILED_MINIMUM" || status === "FAILED_ACCEPTANCE") return "← where funding closed (not charged)";
+  return null;
 }
 
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {

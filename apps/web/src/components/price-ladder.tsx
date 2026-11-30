@@ -14,6 +14,8 @@ type Props = {
   final?: boolean;
   /** Funding has closed: no more units can join, so never suggest that more units would lower the price. */
   closed?: boolean;
+  /** The order failed or was cancelled: nobody pays any price, so never describe one as the current price. */
+  uncharged?: boolean;
   className?: string;
 };
 
@@ -21,7 +23,7 @@ type Props = {
  * The collective price, drawn as bands: each band is a range of total funded units at one uniform price.
  * Band width is proportional to the units it spans, so how far the group is from the next price is visible.
  */
-export function PriceLadder({ baseUnitPrice, tiers, minUnits, maxUnits, funded, preview = 0, symbol, final, closed, className }: Props) {
+export function PriceLadder({ baseUnitPrice, tiers, minUnits, maxUnits, funded, preview = 0, symbol, final, closed, uncharged, className }: Props) {
   const max = Math.max(1, maxUnits);
   const bands = [{ from: 1, price: baseUnitPrice }, ...tiers.map((t) => ({ from: t.thresholdUnits, price: t.pricePerUnit }))]
     .map((b, i, all) => ({ ...b, to: (all[i + 1]?.from ?? max + 1) - 1 }))
@@ -32,7 +34,9 @@ export function PriceLadder({ baseUnitPrice, tiers, minUnits, maxUnits, funded, 
   const pct = (u: number) => `${(u / max) * 100}%`;
   const lowest = bands.at(-1)!.price;
   const next = tiers.find((t) => t.thresholdUnits > after);
-  const summary = `${funded} of ${max} units funded. Price now ${formatTokenAmount(current)} ${symbol} per unit${preview ? `, ${formatTokenAmount(withYou)} with your ${preview}` : ""}. Lowest possible ${formatTokenAmount(lowest)}.`;
+  const summary = uncharged
+    ? `${funded} of ${max} units funded. The order did not complete, so no price is charged and every deposit is refundable.`
+    : `${funded} of ${max} units funded. Price now ${formatTokenAmount(current)} ${symbol} per unit${preview ? `, ${formatTokenAmount(withYou)} with your ${preview}` : ""}. Lowest possible ${formatTokenAmount(lowest)}.`;
 
   return (
     <figure className={cn("space-y-3", className)} data-testid="price-ladder">
