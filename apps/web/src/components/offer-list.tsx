@@ -1,21 +1,31 @@
 "use client";
+import type { PointerEvent } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { usePublicClient } from "wagmi";
 import { ArrowRight, Database, Link2 } from "lucide-react";
 import { cotallyOrdersAbi } from "@cotally/chain";
-import { formatTokenAmount, priceAtUnits, STATUS_KEYS, type StatusKey } from "@cotally/shared";
+import { formatTokenAmount, priceAtUnits, PRODUCT_TYPES, STATUS_KEYS, type StatusKey } from "@cotally/shared";
 import type { PublicClient } from "viem";
 import { apiFetch, type ApiOffer, type IndexerFreshness } from "@/lib/api";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
 import { useNetworkStore } from "@/lib/store";
 import { readOrderView } from "@/hooks/use-chain-reads";
-import { Card } from "./ui/card";
+import { OfferImage } from "./brand/offer-image";
 import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 import { Alert } from "./ui/alert";
 import { StatusBadge } from "./status-badge";
 import { relativeTime } from "@/lib/utils";
+
+type Category = (typeof PRODUCT_TYPES)[number];
+
+/** Pointer-following sheen on the media plate (see .media-frame). */
+function onSheen(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+  e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / Math.max(1, r.width * 0.8)) * 100}%`);
+}
 
 type Row = {
   orderId: string;
@@ -28,6 +38,7 @@ type Row = {
   baseUnitPrice: bigint;
   bestPrice: bigint;
   fundingDeadline: number;
+  productType: string | null;
 };
 
 type Result = { rows: Row[]; source: "indexer" | "chain"; freshness?: IndexerFreshness; apiError?: string };
@@ -48,6 +59,7 @@ async function fromChain(client: PublicClient, chainId: number, contract: `0x${s
     baseUnitPrice: v.baseUnitPrice,
     bestPrice: v.tiers.at(-1)?.pricePerUnit ?? v.baseUnitPrice,
     fundingDeadline: Number(v.fundingDeadline),
+    productType: null,
   }));
 }
 
@@ -80,6 +92,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
               baseUnitPrice: BigInt(o.baseUnitPrice),
               bestPrice: BigInt(o.baseUnitPrice),
               fundingDeadline: o.fundingDeadline,
+              productType: o.integrity === "VERIFIED" ? o.productType : null,
             })),
           };
         }
@@ -101,9 +114,9 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
   }
   if (q.isLoading) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy>
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" aria-busy>
         {Array.from({ length: compact ? 3 : 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-40" />
+          <div key={i} className="space-y-4"><Skeleton className="aspect-[5/4] rounded-[6px]" /><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/2" /></div>
         ))}
       </div>
     );
@@ -112,8 +125,8 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
   const { rows, source, freshness, apiError } = q.data!;
   const sym = tokenSymbol(viewChainId);
   return (
-    <div className="space-y-3">
-      <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground" data-testid="offer-source">
+    <div className="space-y-8">
+      <p className="flex flex-wrap items-center gap-2 t-meta" data-testid="offer-source">
         {source === "indexer" ? <Database className="size-3.5" aria-hidden /> : <Link2 className="size-3.5" aria-hidden />}
         {source === "indexer"
           ? `Indexed data up to block ${freshness?.lastIndexedBlock ?? "?"} (${freshness?.ageSeconds ?? "?"}s old). Open an offer to read live contract state.`
@@ -121,45 +134,56 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
         {apiError ? <span>· {apiError}</span> : null}
       </p>
       {rows.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="font-medium">No offers on {dep.label} yet.</p>
-          <p className="mt-1 text-sm text-muted-foreground">COTALLY shows only real on-chain offers — there are no sample listings.</p>
-          <Link href="/create" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+        <div className="rounded-[18px] border border-dashed border-foreground/20 px-6 py-14 text-center">
+          <p className="font-display text-[2rem] leading-tight">No offers on {dep.label} yet.</p>
+          <p className="mx-auto mt-3 max-w-md text-muted-foreground">COTALLY shows only real on-chain offers — there are no sample listings.</p>
+          <Link href="/create" className="mt-6 inline-flex items-center gap-1.5 font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
             Create the first offer <ArrowRight className="size-4" />
           </Link>
-        </Card>
+        </div>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((r) => {
             const pct = r.totalUnits != null ? Math.min(100, Math.round((r.totalUnits / r.maxUnits) * 100)) : null;
+            const cat = r.productType && (PRODUCT_TYPES as readonly string[]).includes(r.productType) ? (r.productType as Category) : null;
             return (
               <li key={r.orderId}>
-                <Link href={`/order?id=${viewChainId}:${r.orderId}`} className="block h-full rounded-xl focus-visible:outline-2" data-testid={`offer-card-${r.orderId}`}>
-                  <Card className="flex h-full flex-col gap-3 p-4 transition-colors hover:border-primary/40">
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="line-clamp-2 font-medium">{r.title ?? `Order #${r.orderId}`}</p>
-                      <span className="shrink-0 text-xs text-muted-foreground">#{r.orderId}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {r.status ? <StatusBadge status={r.status} /> : <Badge variant="muted">Status: open to check</Badge>}
-                      {r.integrity === "VERIFIED" ? <Badge variant="outline">Description hash verified</Badge> : r.integrity === "NOT_CHECKED" ? null : <Badge variant="warning">Description unavailable</Badge>}
-                    </div>
-                    <p className="text-sm">
-                      Deposit <strong className="tabular">{formatTokenAmount(r.baseUnitPrice)} {sym}</strong> / unit
-                      {r.bestPrice < r.baseUnitPrice ? <span className="text-muted-foreground"> · as low as {formatTokenAmount(r.bestPrice)} with enough buyers</span> : null}
-                    </p>
-                    {pct != null ? (
-                      <div>
-                        <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={r.totalUnits!} aria-valuemin={0} aria-valuemax={r.maxUnits} aria-label="Units funded">
-                          <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
-                        </div>
-                        <p className="mt-1 text-xs text-muted-foreground tabular">
-                          {r.totalUnits} / {r.maxUnits} units · minimum {r.minUnits}
-                        </p>
+                <Link href={`/order?id=${viewChainId}:${r.orderId}`} className="group block h-full rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-4" data-testid={`offer-card-${r.orderId}`} onPointerMove={onSheen}>
+                  <div className="media-frame aspect-[5/4] rounded-[6px] bg-[#141019]">
+                    {cat ? (
+                      <div className="media-inner h-full w-full"><OfferImage category={cat} alt="" /></div>
+                    ) : (
+                      // No verified description indexed: a typographic plate, never stand-in imagery.
+                      <div className="media-inner flex h-full w-full items-end justify-between gap-4 bg-[radial-gradient(70%_60%_at_80%_10%,rgb(184_164_247/0.18),transparent_70%)] p-5 text-[#f7f5ef]">
+                        <span className="font-display text-[5.5rem] leading-[0.8]">{r.orderId.padStart(2, "0")}</span>
+                        <span className="pb-1 text-right font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-[#f7f5ef]/55">No verified<br />description</span>
                       </div>
-                    ) : null}
-                    <p className="mt-auto text-xs text-muted-foreground">Funding closes {relativeTime(r.fundingDeadline)}</p>
-                  </Card>
+                    )}
+                    <span className="absolute left-4 top-4 z-10 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-white/80">No. {r.orderId.padStart(2, "0")}</span>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {r.status ? <StatusBadge status={r.status} /> : <Badge variant="muted">Status: open to check</Badge>}
+                    {r.integrity === "VERIFIED" ? <Badge variant="outline">Description hash verified</Badge> : r.integrity === "NOT_CHECKED" ? null : <Badge variant="warning">Description unavailable</Badge>}
+                  </div>
+                  <h3 className="mt-3 line-clamp-2 font-display text-[1.75rem] leading-[1.08] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">{r.title ?? `Order #${r.orderId}`}</h3>
+                  <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
+                    <span className="t-meta">Deposit</span>
+                    <span className="font-display text-[1.6rem] leading-none tabular">{formatTokenAmount(r.baseUnitPrice)}</span>
+                    <span className="t-meta">{sym} per unit</span>
+                  </p>
+                  {r.bestPrice < r.baseUnitPrice ? <p className="t-meta mt-1">As low as <strong className="tabular">{formatTokenAmount(r.bestPrice)}</strong> with enough buyers</p> : null}
+                  {pct != null ? (
+                    <div className="mt-4">
+                      <div className="relative h-[3px] bg-border" role="progressbar" aria-valuenow={r.totalUnits!} aria-valuemin={0} aria-valuemax={r.maxUnits} aria-label="Units funded">
+                        <div className="absolute inset-y-0 left-0 bg-foreground transition-[width] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]" style={{ width: `${pct}%` }} />
+                        <span aria-hidden className="absolute -top-[5px] h-[13px] w-px bg-foreground/50" style={{ left: `${Math.min(100, (r.minUnits / r.maxUnits) * 100)}%` }} />
+                      </div>
+                      <p className="mt-2.5 flex justify-between gap-3 t-meta tabular">
+                        <span><strong>{r.totalUnits}</strong> / {r.maxUnits} units · minimum {r.minUnits}</span>
+                      </p>
+                    </div>
+                  ) : null}
+                  <p className="mt-2 t-meta">Funding closes {relativeTime(r.fundingDeadline)}</p>
                 </Link>
               </li>
             );
