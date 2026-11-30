@@ -40,7 +40,7 @@ function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: big
   if (!o || !b) return <Skeleton className="h-16" />;
   const claimable = b.claimableRebate + b.claimableRefund;
   return (
-    <li className="grid gap-2 border-t py-3 text-sm first:border-0 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-center" data-testid={`buyer-row-${orderId}`}>
+    <li className="grid gap-2 border-t border-border py-4 text-[0.95rem] first:border-0 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-center" data-testid={`buyer-row-${orderId}`}>
       <div className="space-y-1">
         <Link className="font-medium hover:underline" href={orderHref(chainId, orderId)}>Order #{orderId.toString()}</Link>
         <div><StatusBadge status={o.status} /></div>
@@ -53,7 +53,7 @@ function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: big
       </div>
       <div className="flex flex-col items-start gap-1 sm:items-end">
         {claimable > 0n ? (
-          <Link href={orderHref(chainId, orderId)} className="text-sm font-medium text-primary">Claim <Amount value={claimable} symbol={sym} /></Link>
+          <Link href={orderHref(chainId, orderId)} className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-px">Claim <Amount value={claimable} symbol={sym} /></Link>
         ) : b.rebateClaimed || b.refundClaimed ? (
           <span className="text-xs text-success">{b.refundClaimed ? "Refund claimed" : "Rebate claimed"}</span>
         ) : (
@@ -72,7 +72,7 @@ function MerchantRows({ chainId, ids }: { chainId: number; ids: bigint[] }) {
   return (
     <ul>
       {views.data?.map((o) => (
-        <li key={o.orderId.toString()} className="grid gap-2 border-t py-3 text-sm first:border-0 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-center" data-testid={`merchant-row-${o.orderId}`}>
+        <li key={o.orderId.toString()} className="grid gap-2 border-t border-border py-4 text-[0.95rem] first:border-0 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-center" data-testid={`merchant-row-${o.orderId}`}>
           <div className="space-y-1">
             <Link href={orderHref(chainId, o.orderId)} className="font-medium hover:underline">Order #{o.orderId.toString()}</Link>
             <div><StatusBadge status={o.status} /></div>
@@ -83,7 +83,7 @@ function MerchantRows({ chainId, ids }: { chainId: number; ids: bigint[] }) {
             {o.status === "OPEN" ? <span className="text-xs text-muted-foreground">Funding closes {relativeTime(o.fundingDeadline)}</span> : null}
             {o.accepted ? <span className="text-xs">{o.merchantClaimed ? "Withdrawn " : "Claimable "}<Amount value={o.merchantEntitlement} symbol={sym} /></span> : null}
           </div>
-          <Link href={orderHref(chainId, o.orderId)} className="text-sm font-medium text-primary">Manage</Link>
+          <Link href={orderHref(chainId, o.orderId)} className="inline-flex h-9 items-center rounded-full border border-foreground/20 px-4 text-sm font-medium transition-colors hover:border-foreground/50">Manage</Link>
         </li>
       ))}
     </ul>
@@ -122,18 +122,18 @@ export function Dashboard() {
   const orders = useWalletOrders(chainId, address);
   if (!address) {
     return (
-      <Card className="p-8 text-center">
-        <p className="font-medium">Connect a wallet to see your orders</p>
-        <p className="mt-1 text-sm text-muted-foreground">Your positions are read directly from the contract; no account or sign-in is needed.</p>
-        <div className="mt-4 flex justify-center"><WalletButton /></div>
-      </Card>
+      <div className="rounded-[22px] border border-dashed border-foreground/20 px-6 py-16 text-center">
+        <p className="font-display text-[2.25rem] leading-tight">Connect a wallet to see your orders</p>
+        <p className="mx-auto mt-3 max-w-md text-muted-foreground">Your positions are read directly from the contract; no account or sign-in is needed.</p>
+        <div className="mt-6 flex justify-center"><WalletButton /></div>
+      </div>
     );
   }
   if (!dep?.ordersAddress) return <Alert variant="info" title={`COTALLY is not deployed on ${dep?.label ?? "this network"}`}>{dep?.disabledReason}</Alert>;
   return (
     <div className="space-y-6">
       {orders.data && !orders.data.complete ? <Alert variant="warning">Scanned only the most recent blocks directly from the chain because the indexer is unavailable. Older orders may be missing — open them by link.</Alert> : null}
-      <p className="text-xs text-muted-foreground" data-testid="dashboard-source">Order list source: {orders.data?.source === "indexer+chain" ? "indexer plus a direct scan of blocks since its last run" : "direct chain logs"}. Balances and claimable amounts are always live contract reads.</p>
+      <p className="t-meta" data-testid="dashboard-source">Order list source: {orders.data?.source === "indexer+chain" ? "indexer plus a direct scan of blocks since its last run" : "direct chain logs"}. Balances and claimable amounts are always live contract reads.</p>
       <Card>
         <CardHeader><CardTitle>Orders you joined</CardTitle></CardHeader>
         <CardContent>
@@ -145,7 +145,7 @@ export function Dashboard() {
       <Card>
         <CardHeader><CardTitle>Offers you created</CardTitle></CardHeader>
         <CardContent>
-          {orders.isLoading ? <Skeleton className="h-24" /> : orders.data && orders.data.asMerchant.length > 0 ? <MerchantRows chainId={chainId} ids={orders.data.asMerchant} /> : <p className="text-sm text-muted-foreground">No offers created from this wallet on {dep.label}. <Link href="/create" className="text-primary underline">Create one</Link>.</p>}
+          {orders.isLoading ? <Skeleton className="h-24" /> : orders.data && orders.data.asMerchant.length > 0 ? <MerchantRows chainId={chainId} ids={orders.data.asMerchant} /> : <p className="text-sm text-muted-foreground">No offers created from this wallet on {dep.label}. <Link href="/create" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">Create one</Link>.</p>}
         </CardContent>
       </Card>
       <TestFaucet chainId={chainId} />

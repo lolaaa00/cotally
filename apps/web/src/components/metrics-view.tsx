@@ -35,11 +35,11 @@ export function MetricsView() {
       </CardHeader>
       <CardContent>
         {q.isError ? <Alert variant="info">Metrics require the COTALLY indexer, which is not reachable for this network.</Alert> : q.isLoading ? <p className="text-sm text-muted-foreground">Loading…</p> : Object.keys(q.data!.data).length === 0 ? <p className="text-sm text-muted-foreground">No indexed activity yet. COTALLY reports zero honestly rather than estimating.</p> : (
-          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {LABELS.map(([k, label, money]) => (
-              <div key={k} className="rounded-lg border p-3">
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="mt-1 text-lg font-semibold tabular">{money ? `${formatTokenAmount(BigInt(q.data!.data[k] ?? "0"))} ${tokenSymbol(chainId)}` : (q.data!.data[k] ?? "0")}</dd>
+              <div key={k} className="border-t border-border pt-4">
+                <dt className="t-label">{label}</dt>
+                <dd className="mt-2 font-display text-[2.25rem] leading-none tabular">{money ? `${formatTokenAmount(BigInt(q.data!.data[k] ?? "0"))} ${tokenSymbol(chainId)}` : (q.data!.data[k] ?? "0")}</dd>
               </div>
             ))}
           </dl>

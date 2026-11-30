@@ -26,10 +26,10 @@ function ChainStatus({ chainId }: { chainId: number }) {
   const verified = useVerifiedDeployment(chainId);
   return (
     <Card data-testid={`chain-status-${chainId}`}>
-      <CardHeader><CardTitle>{dep.label} <span className="text-xs font-normal text-muted-foreground">chain {chainId}</span></CardTitle></CardHeader>
-      <CardContent className="space-y-2 text-sm">
+      <CardHeader><p className="t-label">Chain {chainId}</p><CardTitle>{dep.label}</CardTitle></CardHeader>
+      <CardContent className="space-y-3 text-[0.95rem] [&_p]:leading-relaxed">
         <p>RPC {dep.rpcUrl}: {rpc.isLoading ? "checking…" : rpc.isError ? <Badge variant="danger">unreachable</Badge> : rpc.data!.id === chainId ? <Badge variant="success">ok · block {rpc.data!.number.toString()} · {rpc.data!.ms} ms</Badge> : <Badge variant="danger">wrong chain {rpc.data!.id}</Badge>}</p>
-        <p>Contract: {verified.isLoading ? "checking…" : verified.data?.state === "verified" ? <Badge variant="success">bytecode present · token {verified.data.symbol} · 6 decimals</Badge> : <Badge variant={verified.data?.state === "failed" ? "danger" : "muted"}>{verified.data && "reason" in verified.data ? verified.data.reason : "unknown"}</Badge>}</p>
+        <p>Contract: {verified.isLoading ? "checking…" : verified.data?.state === "verified" ? <Badge variant="success">bytecode present · token {verified.data.symbol} · 6 decimals</Badge> : <><Badge variant={verified.data?.state === "failed" ? "danger" : "muted"}>{verified.data?.state === "failed" ? "verification failed" : "not active"}</Badge><span className="mt-1.5 block text-[0.875rem] text-muted-foreground">{verified.data && "reason" in verified.data ? verified.data.reason : "unknown"}</span></>}</p>
       </CardContent>
     </Card>
   );
@@ -49,8 +49,8 @@ export function StatusView() {
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">{ENABLED_CHAIN_IDS.map((id) => <ChainStatus key={id} chainId={id} />)}</div>
       <Card data-testid="api-status">
-        <CardHeader><CardTitle>COTALLY API &amp; indexer</CardTitle></CardHeader>
-        <CardContent className="space-y-2 text-sm">
+        <CardHeader><p className="t-label">Off-chain services</p><CardTitle>COTALLY API &amp; indexer</CardTitle></CardHeader>
+        <CardContent className="space-y-3 text-[0.95rem] [&_p]:leading-relaxed">
           {!API_BASE_URL ? <p>No API configured in this build. Discovery and receipts use direct chain reads.</p> : api.isLoading ? <p>Checking…</p> : api.isError ? (
             <p><Badge variant="danger">INDEXER_UNAVAILABLE</Badge> The API is unreachable. All financial reads and claims still work directly against the contract.</p>
           ) : (
