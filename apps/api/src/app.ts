@@ -410,7 +410,8 @@ export function createApp(deps: AppDeps = {}) {
     const p = parse(z.object({ wallet: hexAddress }), c.req.param());
     if (!p.ok) return fail(c, "BAD_REQUEST", p.message);
     const row = await c.env.DB.prepare("SELECT display_name, bio, website, contact, version, updated_at FROM merchant_profiles WHERE wallet = ?1").bind(p.data.wallet.toLowerCase()).first();
-    if (!row) return fail(c, "NOT_FOUND", "No public profile for this wallet");
+    // Most merchants have no profile; that is an ordinary answer, not an error (a 404 is logged as a console error).
+    if (!row) return ok(c, null);
     return ok(c, { wallet: p.data.wallet.toLowerCase(), ...row, verification: "UNVERIFIED_SELF_DESCRIBED" });
   });
 

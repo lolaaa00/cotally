@@ -291,6 +291,10 @@ describe("receipts, discovery bounds and profiles", () => {
 
   it("signed merchant profile updates are bound to the wallet and labelled unverified", async () => {
     const wallet = merchantAcct.address.toLowerCase();
+    // No profile yet: an ordinary empty answer, not a 404.
+    const none = await call("GET", `/merchants/${wallet}`);
+    expect(none.status).toBe(200);
+    expect(none.json).toMatchObject({ data: null, error: null });
     expect((await call("POST", "/auth/challenge", { address: wallet, chainId: 1983, action: "merchant.profile.update", subject: otherAcct.address })).status).toBe(400);
     const ch = await challenge(wallet, "merchant.profile.update", wallet);
     const signature = await merchantAcct.signMessage({ message: ch.message });

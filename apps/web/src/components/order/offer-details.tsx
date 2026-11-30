@@ -78,7 +78,8 @@ export function MerchantProfile({ address, chainId }: { address: string; chainId
     queryKey: ["profile", address],
     retry: 0,
     staleTime: 60_000,
-    queryFn: async () => (await apiFetch<{ display_name: string; bio: string; website: string }>(`/merchants/${address}`)).data,
+    // null means the merchant has no public profile.
+    queryFn: async () => (await apiFetch<{ display_name: string; bio: string; website: string } | null>(`/merchants/${address}`)).data,
   });
   return (
     <div className="space-y-2 border-t border-border pt-5 text-sm">

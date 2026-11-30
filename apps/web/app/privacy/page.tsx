@@ -24,6 +24,7 @@ export default function PrivacyPage() {
       <p>The site stores your selected network and references to your own pending transaction hashes in your browser&apos;s local storage so it can resume tracking after a reload.</p>
       <h2>Third parties</h2>
       <p>Your browser talks directly to QIE RPC endpoints and your wallet extension. Hosting is provided by Cloudflare. No analytics or advertising trackers are used.</p>
+      <p>A merchant may add an image link to their offer. When you view that offer, your browser loads the image from the merchant&apos;s chosen web host, which can see your IP address and browser details, as with any image on the web. COTALLY sends no referrer with that request, so the host is not told which page you were viewing. COTALLY does not control those hosts. Offers without a merchant image use COTALLY&apos;s own artwork.</p>
     </Prose>
   );
 }

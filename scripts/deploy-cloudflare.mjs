@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { loadEnvFile, readJson, r, npxCmd, npmCmd, isWin, writeJson, log, fail, gitCommit } from "./lib/common.mjs";
+import { productionConnectSrc, withConnectSrc } from "./lib/csp.mjs";
 
 await loadEnvFile();
 const target = process.argv[2];
@@ -93,10 +94,12 @@ if (target === "api") {
     if (hasEnvLocal) await rename(parked, envLocal);
   }
   if (production) {
-    // Production CSP: drop the local chain and local API from connect-src.
+    // Production CSP: connect-src lists the exact RPC and API origins this build uses (no wildcards, no local endpoints).
     const headersPath = r("apps/web/out/_headers");
     const headers = await readFile(headersPath, "utf8");
-    await writeFile(headersPath, headers.replace(/ http:\/\/127\.0\.0\.1:8545/g, "").replace(/ http:\/\/localhost:8787/g, ""));
+    const connectSrc = productionConnectSrc({ apiBaseUrl: env.NEXT_PUBLIC_API_BASE_URL, mainnetRpcUrl: process.env.NEXT_PUBLIC_MAINNET_RPC_URL, testnet: env.NEXT_PUBLIC_ENABLE_TESTNET === "true" });
+    await writeFile(headersPath, withConnectSrc(headers, connectSrc));
+    log(`Production connect-src: ${connectSrc}`);
     // The static bundle must not carry local deployment values, keys or local endpoints in its CSP.
     const local = await readJson("evidence/local/deployment.json");
     const needles = ["PRIVATE_KEY", "localhost:8787", ...[local?.contractAddress, local?.paymentToken].filter(Boolean).map((a) => a.toLowerCase().slice(2))];
