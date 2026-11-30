@@ -318,3 +318,41 @@ test("keyboard: skip link and focusable controls", async ({ page }) => {
   const focused = await page.evaluate(() => document.activeElement?.tagName);
   expect(["A", "BUTTON", "SELECT"]).toContain(focused);
 });
+
+test("hero headline is never stuck hidden; theme follows the system while the page is open", async ({ browser }) => {
+  // The first headline line sits inside an overflow-hidden mask; while hidden it is translated below the mask.
+  const lineInsideMask = async (page: Page) => {
+    const mask = page.locator("h1 .line-mask").first();
+    const m = await mask.boundingBox();
+    const s = await mask.locator(":scope > span").boundingBox();
+    return Boolean(m && s && s.y < m.y + m.height - 1);
+  };
+
+  // Without JavaScript nothing waits for a reveal: the headline is in place on first paint.
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  const a = await noJs.newPage();
+  await a.goto("/");
+  expect(await lineInsideMask(a)).toBe(true);
+  await noJs.close();
+
+  // Phone width with JavaScript: the above-the-fold headline reveals on load without scrolling.
+  const phone = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const b = await phone.newPage();
+  await b.goto("/");
+  await expect(b.locator("h1 .line-mask").first()).toHaveClass(/is-in/, { timeout: 5_000 });
+  await expect.poll(() => lineInsideMask(b), { timeout: 5_000 }).toBe(true);
+  // A system theme change applies without a reload.
+  await b.emulateMedia({ colorScheme: "dark" });
+  await expect(b.locator("html")).toHaveClass(/(^|\s)dark(\s|$)/);
+  await b.emulateMedia({ colorScheme: "light" });
+  await expect(b.locator("html")).not.toHaveClass(/(^|\s)dark(\s|$)/);
+  await phone.close();
+
+  // Reduced motion: no hidden-until-revealed state at all.
+  const calm = await browser.newContext({ reducedMotion: "reduce" });
+  const c = await calm.newPage();
+  await c.goto("/");
+  await expect(c.locator("html")).not.toHaveClass(/js-reveal/);
+  expect(await lineInsideMask(c)).toBe(true);
+  await calm.close();
+});

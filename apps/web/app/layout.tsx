@@ -23,7 +23,13 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeScript = `try{if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}`;
+/*
+ * Runs before first paint.
+ * Theme: follow the system setting, including changes while the page is open.
+ * Reveals: hide not-yet-revealed content only when JavaScript runs and motion is allowed; if the app has not
+ * started revealing within 6 s (for example, the bundle failed to load), show everything.
+ */
+const themeScript = `try{var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)'),t=function(){d.classList.toggle('dark',m.matches)};t();if(m.addEventListener)m.addEventListener('change',t);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-reveal');setTimeout(function(){if(!d.dataset.revealReady)d.classList.remove('js-reveal')},6000)}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

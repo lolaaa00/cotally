@@ -368,16 +368,20 @@
   --ease-settle: cubic-bezier(0.6, 0, 0.2, 1.08); /* one small settle: physical objects only */
 }
 
-/* Scroll / mount reveals: elements carry data-reveal and get .is-in from an observer. */
+/* Scroll / mount reveals: elements carry data-reveal and get .is-in from an observer.
+ * Content is visible by default. It starts hidden only under html.js-reveal, which the inline head script sets
+ * when JavaScript runs and reduced motion is off (and removes again if the app never starts revealing). */
 .cot [data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
   transition:
     opacity 900ms var(--ease-enter),
     transform 1100ms var(--ease-enter);
   transition-delay: var(--d, 0ms);
 }
-.cot [data-reveal].is-in {
+.js-reveal .cot [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.js-reveal .cot [data-reveal].is-in {
   opacity: 1;
   transform: none;
 }
@@ -390,23 +394,27 @@
 }
 .cot .line-mask > span {
   display: inline-block;
-  transform: translateY(105%);
   transition: transform 1200ms var(--ease-type);
   transition-delay: var(--d, 0ms);
 }
-.cot .is-in .line-mask > span,
-.cot .line-mask.is-in > span {
+.js-reveal .cot .line-mask > span {
+  transform: translateY(105%);
+}
+.js-reveal .cot .is-in .line-mask > span,
+.js-reveal .cot .line-mask.is-in > span {
   transform: none;
 }
 /* Hairline that draws itself (leader lines, rules). */
 .cot .draw {
-  transform: scaleX(0);
   transform-origin: left;
   transition: transform 1000ms var(--ease-travel);
   transition-delay: var(--d, 0ms);
 }
-.cot .is-in .draw,
-.cot .draw.is-in {
+.js-reveal .cot .draw {
+  transform: scaleX(0);
+}
+.js-reveal .cot .is-in .draw,
+.js-reveal .cot .draw.is-in {
   transform: none;
 }
 
@@ -553,7 +561,10 @@
 @media (prefers-reduced-motion: reduce) {
   .cot [data-reveal],
   .cot .line-mask > span,
-  .cot .draw {
+  .cot .draw,
+  .js-reveal .cot [data-reveal],
+  .js-reveal .cot .line-mask > span,
+  .js-reveal .cot .draw {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
