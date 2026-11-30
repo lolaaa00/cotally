@@ -49,8 +49,8 @@ All 17 canary transactions succeeded; duplicate claims and late acceptance were 
 | Pricing engine | Every quantity evaluated in integer arithmetic; 400-case randomised property test; mutation-checked | [`economics.test.ts`](packages/shared/src/economics.test.ts) |
 | Exposure caps | Each safeguard has a test that fails if it is removed | [`exposure.test.ts`](packages/contracts/test/exposure.test.ts) |
 | Mainnet fork rehearsal (local anvil, real QUSDC) | 30/30 checks, including a real vault-role burn and the contract then refusing deposits | [`fork-rehearsal.json`](evidence/mainnet/fork-rehearsal.json) |
-| GitHub Actions (Ubuntu, Windows, macOS, contracts and security, browser tests, release report) | Passing | [Actions](https://github.com/lolaaa00/cotally/actions), [`remote-ci.json`](evidence/ci/remote-ci.json) |
-| Release gates | `SUBMISSION_READY`; public Testnet waived by the owner, not passed | [`evidence/RELEASE_REPORT.md`](evidence/RELEASE_REPORT.md) |
+| GitHub Actions (Ubuntu, Windows, macOS, contracts and security, browser tests, release report) | Passed at commit `e23cf9f` but has not been rerun against the current code, so the current release report records it as `NOT_RUN` | [Actions](https://github.com/lolaaa00/cotally/actions), [`remote-ci.json`](evidence/ci/remote-ci.json) |
+| Release gates | Overall `BLOCKED` at commit `be52270` (achieved: `LOCAL_READY`, `TESTNET_READY`). The blocking check is the external review gate, which requires the contract source, compiler config and lockfile to be unchanged since the reviewed commit `9f78db3`. The contract source and compiler config are unchanged; `package-lock.json` changed because web-only 3D packages were added (three.js and its dependencies). A fresh sign-off from the reviewer is pending. The Mainnet deployment, source verification and canary checks pass. Public Testnet was waived by the owner, not passed. | [`evidence/RELEASE_REPORT.md`](evidence/RELEASE_REPORT.md) |
 
 ## Limitations
 
