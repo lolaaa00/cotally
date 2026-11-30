@@ -126,12 +126,14 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
   const sym = tokenSymbol(viewChainId);
   return (
     <div className="space-y-8">
-      <p className="flex flex-wrap items-center gap-2 t-meta" data-testid="offer-source">
-        {source === "indexer" ? <Database className="size-3.5" aria-hidden /> : <Link2 className="size-3.5" aria-hidden />}
+      <p className="flex items-start gap-2 t-meta" data-testid="offer-source">
+        {source === "indexer" ? <Database className="mt-[0.2em] size-3.5 shrink-0" aria-hidden /> : <Link2 className="mt-[0.2em] size-3.5 shrink-0" aria-hidden />}
+        <span>
         {source === "indexer"
           ? `Indexed data up to block ${freshness?.lastIndexedBlock ?? "?"} (${freshness?.ageSeconds ?? "?"}s old). Open an offer to read live contract state.`
           : "Read directly from the QIE contract (live)."}
-        {apiError ? <span>· {apiError}</span> : null}
+        {apiError ? <> · {apiError}</> : null}
+        </span>
       </p>
       {rows.length === 0 ? (
         <div className="rounded-[18px] border border-dashed border-foreground/20 px-6 py-14 text-center">
@@ -183,7 +185,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                       </p>
                     </div>
                   ) : null}
-                  <p className="mt-2 t-meta">Funding closes {relativeTime(r.fundingDeadline)}</p>
+                  <p className="mt-2 t-meta">{((rel) => `${rel.startsWith("in ") ? "Funding closes" : "Funding closed"} ${rel}`)(relativeTime(r.fundingDeadline))}</p>
                 </Link>
               </li>
             );

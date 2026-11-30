@@ -10,6 +10,7 @@ import { useBuyer, readOrderView, type OrderView, type VerifiedDeployment } from
 import { useTxFlow } from "@/hooks/use-tx-flow";
 import { friendlyError } from "@/lib/errors";
 import { tokenSymbol } from "@/lib/config";
+import { unitCount } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { Input, Label } from "../ui/input";
@@ -73,7 +74,7 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
     // Re-read live state immediately before asking for a signature (see SECURITY.md, "Model").
     const fresh = await readOrderView(client, o.chainId, o.contract, o.orderId);
     if (fresh.status !== "OPEN") return "This order is no longer open for funding. The page has been refreshed.";
-    if (qty > fresh.maxUnits - fresh.totalUnits) return `Only ${fresh.maxUnits - fresh.totalUnits} units remain now.`;
+    if (qty > fresh.maxUnits - fresh.totalUnits) return `Only ${unitCount(fresh.maxUnits - fresh.totalUnits)} remain now.`;
     if (fresh.baseUnitPrice !== o.baseUnitPrice) return "On-chain terms differ from what is displayed. Reload the page.";
     return null;
   }

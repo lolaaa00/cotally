@@ -30,8 +30,14 @@ export function AddressDisplay({ address, chainId, full = false, label = "addres
   const url = chainId ? explorerAddress(chainId, address) : null;
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-0.5 font-mono text-xs", className)}>
-      <span className={full ? "break-all" : "truncate"} title={address}>
-        {full ? address : shortAddress(address)}
+      <span className={full ? "min-w-0" : "truncate"} title={address}>
+        {full ? (
+          // Two unbreakable halves: if the address must wrap, it splits evenly instead of orphaning a character.
+          <>
+            <span className="inline-block">{address.slice(0, Math.ceil(address.length / 2))}</span>
+            <span className="inline-block">{address.slice(Math.ceil(address.length / 2))}</span>
+          </>
+        ) : shortAddress(address)}
       </span>
       <CopyButton value={address} label={label} />
       {url ? (

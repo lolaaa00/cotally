@@ -31,3 +31,8 @@ export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): 
   }
   return "now";
 }
+
+/** "1 unit", "3 units". */
+export function unitCount(n: number | bigint): string {
+  return `${n} unit${Number(n) === 1 ? "" : "s"}`;
+}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { analyseEconomics, formatTokenAmount, parseTokenAmount, recommendSchedule, type Correction, type EconomicsIssue, type MerchantCosts, type OfferSchedule, type QuantityPoint } from "@cotally/shared";
-import { cn } from "@/lib/utils";
+import { cn, unitCount } from "@/lib/utils";
 import { Input, Label } from "../ui/input";
 import { Button } from "../ui/button";
 
@@ -28,7 +28,7 @@ function issueText(i: EconomicsIssue, sym: string, label: string): string {
 function correctionText(c: Correction, sym: string): string {
   switch (c.kind) {
     case "tier-price": return `Tier at ${c.threshold} units: ${fmt(c.from)} → ${fmt(c.to)} ${sym}`;
-    case "raise-min": return `Minimum to succeed: ${c.from} → ${c.to} units`;
+    case "raise-min": return `Minimum to succeed: ${c.from} → ${unitCount(c.to)}`;
     case "lower-max": return `Maximum units: ${c.from} → ${c.to} (your capacity)`;
     case "drop-tier": return `Remove the ${c.threshold}-unit tier at ${fmt(c.price)} ${sym} (${c.reason})`;
   }

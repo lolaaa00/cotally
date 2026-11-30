@@ -85,6 +85,9 @@ function safeAmount(s: string | undefined): bigint | null {
   try { return s ? parseTokenAmount(s) : null; } catch { return null; }
 }
 
+/** "online_session" → "Online session" for option labels (values stay the schema enums). */
+const sentence = (v: string) => v.charAt(0).toUpperCase() + v.slice(1).replace(/_/g, " ");
+
 export function CreateOffer() {
   const viewChainId = useNetworkStore((s) => s.viewChainId);
   const [chainId, setChainId] = useState<number>(viewChainId);
@@ -290,8 +293,8 @@ export function CreateOffer() {
       <ol className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s.title}>
-            <button type="button" onClick={() => i < step && setStep(i)} className={`group flex w-full items-baseline gap-3 whitespace-nowrap rounded-full px-4 py-2 text-left text-[0.95rem] transition-colors lg:rounded-none lg:border-l-2 lg:px-4 lg:py-3 ${i === step ? "bg-primary text-primary-foreground lg:border-foreground lg:bg-transparent lg:text-foreground" : i < step ? "bg-muted lg:border-foreground/25 lg:bg-transparent lg:hover:border-foreground/60" : "text-muted-foreground lg:border-foreground/10"}`} aria-current={i === step ? "step" : undefined} disabled={i > step}>
-              <span className="font-display text-[1.35rem] leading-none lg:text-[1.75rem]">{String(i + 1).padStart(2, "0")}</span> <span>{s.title}</span>
+            <button type="button" onClick={() => i < step && setStep(i)} className={`group flex w-full items-baseline gap-3 whitespace-nowrap rounded-full px-3 py-2 text-left sm:px-4 text-[0.95rem] transition-colors lg:rounded-none lg:border-l-2 lg:px-4 lg:py-3 ${i === step ? "bg-primary text-primary-foreground lg:border-foreground lg:bg-transparent lg:text-foreground" : i < step ? "bg-muted lg:border-foreground/25 lg:bg-transparent lg:hover:border-foreground/60" : "text-muted-foreground lg:border-foreground/10"}`} aria-current={i === step ? "step" : undefined} disabled={i > step}>
+              <span className="font-display text-[1.35rem] leading-none lg:text-[1.75rem]">{String(i + 1).padStart(2, "0")}</span> <span className={i === step ? "max-[389px]:sr-only" : "sr-only lg:not-sr-only"}>{s.title}</span>
             </button>
           </li>
         ))}
@@ -315,9 +318,9 @@ export function CreateOffer() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">{field("title", "Product title", <Input {...register("title")} {...aria("title")} data-testid="f-title" />)}</div>
               <div className="sm:col-span-2">{field("description", "Description", <Textarea {...register("description")} {...aria("description")} data-testid="f-description" />, "Public and permanent. Do not include personal data.")}</div>
-              {field("productType", "Product type", <Select {...register("productType")} {...aria("productType")}>{PRODUCT_TYPES.map((p) => <option key={p} value={p}>{p.replace(/_/g, " ")}</option>)}</Select>)}
+              {field("productType", "Product type", <Select {...register("productType")} {...aria("productType")}>{PRODUCT_TYPES.map((p) => <option key={p} value={p}>{sentence(p)}</option>)}</Select>)}
               {field("unitLabel", "Unit name", <Input {...register("unitLabel")} {...aria("unitLabel")} />, "e.g. seat, licence, box")}
-              {field("fulfilmentMethod", "Delivery / access method", <Select {...register("fulfilmentMethod")} {...aria("fulfilmentMethod")}>{FULFILMENT_METHODS.map((p) => <option key={p} value={p}>{p.replace(/_/g, " ")}</option>)}</Select>)}
+              {field("fulfilmentMethod", "Delivery / access method", <Select {...register("fulfilmentMethod")} {...aria("fulfilmentMethod")}>{FULFILMENT_METHODS.map((p) => <option key={p} value={p}>{sentence(p)}</option>)}</Select>)}
               {field("timeline", "Fulfilment timeline", <Input {...register("timeline")} {...aria("timeline")} data-testid="f-timeline" />, "e.g. Within 7 days of acceptance")}
               <div className="sm:col-span-2">{field("fulfilmentDetails", "How buyers receive it", <Textarea {...register("fulfilmentDetails")} {...aria("fulfilmentDetails")} data-testid="f-fulfilment" />, "Explain the off-chain process. COTALLY cannot verify or enforce it.")}</div>
               <div className="sm:col-span-2">{field("merchantTerms", "Your terms", <Textarea {...register("merchantTerms")} {...aria("merchantTerms")} data-testid="f-terms" />)}</div>

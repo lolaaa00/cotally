@@ -1,4 +1,5 @@
 "use client";
+import { unitCount } from "@/lib/utils";
 import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
 import { cotallyOrdersAbi } from "@cotally/chain";
@@ -118,7 +119,7 @@ export function MerchantPanel({ o, verified }: { o: OrderView; verified: Verifie
           <NetworkGuard chainId={o.chainId}>
             {isMerchant && o.status === "AWAITING_ACCEPTANCE" ? (
               <div className="space-y-2">
-                <p>Funding closed with {o.totalUnits} units. Accepting fixes the clearing price at <Amount value={o.currentPrice} symbol={sym} /> and your entitlement at <Amount value={entitlementPreview} symbol={sym} />. It does not transfer funds; withdraw separately.</p>
+                <p>Funding closed with {unitCount(o.totalUnits)}. Accepting fixes the clearing price at <Amount value={o.currentPrice} symbol={sym} /> and your entitlement at <Amount value={entitlementPreview} symbol={sym} />. It does not transfer funds; withdraw separately.</p>
                 <Button className="w-full" onClick={accept.run} disabled={busy(accept.tx.state.phase)} data-testid="accept-order">Accept order</Button>
               </div>
             ) : null}

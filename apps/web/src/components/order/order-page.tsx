@@ -8,7 +8,7 @@ import { useOrder, useVerifiedDeployment } from "@/hooks/use-chain-reads";
 import { useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, receiptHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
-import { relativeTime } from "@/lib/utils";
+import { relativeTime, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { Skeleton } from "../ui/skeleton";
 import { Card, CardContent } from "../ui/card";
@@ -134,7 +134,7 @@ export function OrderPageClient() {
                 closed={liveStatus !== "OPEN"}
               />
               <dl className="divide-y divide-border border-y border-border">
-                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{o.minUnits} units · {o.totalUnits >= o.minUnits ? "reached" : `${o.minUnits - o.totalUnits} more needed`}</dd></div>
+                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Minimum to succeed</dt><dd className="tabular">{unitCount(o.minUnits)} · {o.totalUnits >= o.minUnits ? "reached" : `${o.minUnits - o.totalUnits} more needed`}</dd></div>
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Total deposits held</dt><dd><Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} /></dd></div>
                 <div className="flex justify-between gap-4 py-3" data-testid="pool-backing">
                   <dt className="text-muted-foreground">Contract backing</dt>

@@ -40,7 +40,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; // r187 removed PCFSoft; PCF is what it fell back to anyway
   renderer.domElement.style.width = "100%";
   renderer.domElement.style.height = "100%";
   renderer.domElement.style.display = "block";
@@ -95,7 +95,7 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   const gap = Math.min(0.11, seg * 0.2);
   const segGeo = new THREE.TorusGeometry(R, tube, 28, 48, seg - gap);
   // Empty seats: smoked iridescent glass that still catches the rim light.
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#8d84a6", roughness: 0.2, metalness: 0, transmission: 0.85, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.5, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 520], envMapIntensity: 1.5, specularIntensity: 0.8 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#8d84a6", roughness: 0.2, metalness: 0, transmission: 0.85, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color("#b8a4f7"), attenuationDistance: 1.4, transparent: true, opacity: 0.5, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 520, envMapIntensity: 1.5, specularIntensity: 0.8 });
   // Funded seats: deep aubergine lacquer; colour comes from the lights, as in a studio shot.
   const funded = new THREE.MeshPhysicalMaterial({ color: LACQUER, roughness: 0.32, metalness: 0.12, clearcoat: 0.5, clearcoatRoughness: 0.2, sheen: 0.25, sheenRoughness: 0.6, sheenColor: LILAC, envMapIntensity: 0.85 });
   type Seg = { mesh: THREE.Mesh; slotAngle: number; t: number; target: number };
@@ -177,13 +177,14 @@ export function mountEngine(host: HTMLElement, initial: EngineProps & { framing?
   io.observe(host);
 
   const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
   let raf = 0;
   const frame = () => {
     raf = requestAnimationFrame(frame);
     if (!visible) return;
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const time = clock.elapsedTime;
+    timer.update();
+    const dt = Math.min(timer.getDelta(), 0.05);
+    const time = timer.getElapsed();
     for (const s of segs) {
       const speed = s.target > s.t ? 1.6 : 2.4;
       s.t += Math.sign(s.target - s.t) * Math.min(Math.abs(s.target - s.t), dt * speed);

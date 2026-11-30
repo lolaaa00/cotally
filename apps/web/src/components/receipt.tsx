@@ -7,7 +7,7 @@ import { useOrderEvents } from "@/hooks/use-events";
 import { useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, orderHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime, unitCount } from "@/lib/utils";
 import { Alert } from "./ui/alert";
 import { Skeleton } from "./ui/skeleton";
 import { Amount } from "./amount";
@@ -48,7 +48,7 @@ export function ReceiptView() {
       <header className="space-y-5">
         <p className="t-label">Public receipt · {dep.label}</p>
         <h1 className="max-w-4xl text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.02em]">
-          Order #{o.orderId.toString()}
+          Order #{o.orderId.toString()}{" "}
           {meta.data?.status === "VERIFIED" ? <span className="block text-muted-foreground"><em>{meta.data.metadata.title}</em></span> : null}
         </h1>
         <div className="flex flex-wrap items-center gap-3">
@@ -138,7 +138,7 @@ export function ReceiptView() {
                       <span aria-hidden className="absolute -left-[5px] top-[1.15rem] size-[9px] rounded-full border border-foreground/40 bg-background" />
                       <span className="font-medium">{e.eventName}</span>
                       <span className="min-w-0 space-y-0.5">
-                        <span className="t-meta block">block <span className="tabular">{e.blockNumber.toString()}</span>{e.units != null ? ` · ${e.units} units` : ""}{e.amount != null ? " · " : ""}{e.amount != null ? <Amount value={e.amount} symbol={sym} /> : null}</span>
+                        <span className="t-meta block">block <span className="tabular">{e.blockNumber.toString()}</span>{e.units != null ? ` · ${unitCount(e.units)}` : ""}{e.amount != null ? " · " : ""}{e.amount != null ? <Amount value={e.amount} symbol={sym} /> : null}</span>
                         <span className="block truncate text-xs text-muted-foreground"><TxLink hash={e.transactionHash} chainId={o.chainId} label="tx" /></span>
                       </span>
                     </li>

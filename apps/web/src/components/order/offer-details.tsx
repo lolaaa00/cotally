@@ -7,7 +7,7 @@ import type { OrderView } from "@/hooks/use-chain-reads";
 import type { MetadataState } from "@/hooks/use-metadata";
 import { apiFetch } from "@/lib/api";
 import { tokenSymbol } from "@/lib/config";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { AddressDisplay } from "../address";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -130,8 +130,8 @@ export function TermsTable({ o }: { o: OrderView }) {
           </tbody>
         </table>
         <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          <Fact label="Minimum to succeed"><span className="tabular">{o.minUnits} units</span></Fact>
-          <Fact label="Maximum (sells out at)"><span className="tabular">{o.maxUnits} units</span></Fact>
+          <Fact label="Minimum to succeed"><span className="tabular">{unitCount(o.minUnits)}</span></Fact>
+          <Fact label="Maximum (sells out at)"><span className="tabular">{unitCount(o.maxUnits)}</span></Fact>
           <Fact label="Funding deadline">{fd.local}<br /><span className="t-meta">{fd.utc}</span></Fact>
           <Fact label="Merchant must accept before">{ad.local}<br /><span className="t-meta">{ad.utc}</span></Fact>
         </dl>
