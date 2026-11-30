@@ -66,7 +66,7 @@ Traction: no external merchants or customers yet. The only Mainnet activity is t
 
 ## Limitations
 
-No professional audit. QUSDC's vault role can burn tokens from any address including COTALLY's escrow; the caps limit the loss and new deposits stop, but refunds and rebates are paid only while the contract holds the tokens. Acceptance does not prove delivery. All orders share the 200 QUSDC cap, and unclaimed buyer rebates and refunds keep counting toward it until claimed (F-14). Real QIE Wallet behaviour has been tested automatically only; the manual check is pending. Public Testnet was skipped by the owner's decision in favour of a Mainnet-fork rehearsal.
+No professional audit. QUSDC's vault role can burn tokens from any address including COTALLY's escrow; the caps limit the loss and new deposits stop, but refunds and rebates are paid only while the contract holds the tokens. Acceptance does not prove delivery. All orders share the 200 QUSDC cap, and unclaimed buyer rebates and refunds keep counting toward it until claimed (F-14). Real QIE Wallet behaviour has not been tested yet: the automated browser tests use an injected test wallet, and the manual check with the real extension is pending. Public Testnet was skipped by the owner's decision in favour of a Mainnet-fork rehearsal.
 
 ## Roadmap
 
