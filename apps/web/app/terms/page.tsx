@@ -13,12 +13,14 @@ export default function TermsPage() {
         <li>Holds buyer deposits in an immutable, non-upgradeable contract with no owner and no administrative withdrawal.</li>
         <li>Computes one clearing price from the published tiers and the final funded quantity.</li>
         <li>Lets the merchant&apos;s fixed payout address receive exactly the accepted amount, and lets each buyer withdraw their own rebate or refund.</li>
+        <li>Limits its own exposure on QIE Mainnet: at most 50 QUSDC of potential deposits per order and at most 200 QUSDC owed across all orders, fixed in the contract. It refuses new deposits whenever it holds less than it owes.</li>
       </ul>
       <h2>What it does not do</h2>
       <ul>
         <li>It does not verify merchant identity. Merchant profiles are self-described and unverified.</li>
         <li>It does not guarantee delivery, quality or fulfilment. Merchant acceptance is not evidence of delivery.</li>
         <li>It does not arbitrate disputes or reverse confirmed transactions.</li>
+        <li>It does not guarantee room for new deposits. All orders share the 200 QUSDC cap, and unclaimed rebates and refunds keep counting toward it until they are claimed.</li>
         <li>It cannot protect against loss caused by the payment token itself (for example, a depeg or bridge failure). QUSDC&apos;s code also lets accounts holding its vault role burn tokens from any address, including deposits held by COTALLY. If that happened, refunds and payouts could fail and COTALLY could not prevent it.</li>
       </ul>
       <h2>Merchant responsibilities</h2>

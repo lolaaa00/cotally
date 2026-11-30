@@ -27,11 +27,19 @@ export default function HelpPage() {
       <p>A sold-out order can be accepted before its original funding deadline. Otherwise the merchant cannot close funding early to pick a worse tier.</p>
       <h2>4. Settlement is pull-based</h2>
       <p>Nothing is sent automatically. After acceptance the merchant (or anyone) triggers a payout of exactly <em>units × clearing price</em> to the fixed payout address, and each buyer claims their own rebate of <em>units × (base − clearing)</em>. Refunds are claimed the same way. Unclaimed entitlements stay claimable indefinitely; there is no admin sweep.</p>
-      <h2>5. If COTALLY&apos;s servers are down</h2>
+      <h2>5. Limits on what COTALLY holds</h2>
+      <ul>
+        <li>On QIE Mainnet, an order&apos;s potential deposits (deposit price × maximum units) can be at most <strong>50 QUSDC</strong>, and everything COTALLY owes across all orders can be at most <strong>200 QUSDC</strong>. These caps are fixed in the contract.</li>
+        <li>All orders share the 200 QUSDC capacity. When it is full, new deposits wait until earlier orders settle and their money is claimed. Checkout tells you how many units still fit.</li>
+        <li>Unclaimed rebates and refunds count toward the cap until they are claimed, so claiming promptly frees room for everyone.</li>
+        <li>If the contract ever holds less than it owes, it refuses new deposits. Claims are never blocked by the caps.</li>
+      </ul>
+      <p>Live figures are on the <Link href="/status">status page</Link>.</p>
+      <h2>6. If COTALLY&apos;s servers are down</h2>
       <p>The website reads your position and sends claims directly to the contract through your wallet. The COTALLY API only stores product descriptions and a search index; it cannot move, block or redirect funds.</p>
-      <h2>6. What acceptance does <em>not</em> mean</h2>
+      <h2>7. What acceptance does <em>not</em> mean</h2>
       <p>Acceptance is a financial event. It does not prove that the product or service was delivered. Fulfilment is the merchant&apos;s off-chain responsibility, and v1 has no dispute process.</p>
-      <h2>7. Verify it yourself</h2>
+      <h2>8. Verify it yourself</h2>
       <p>Every order has a public <Link href="/explore">receipt page</Link> showing contract address, offer hash, totals, clearing price and transaction links. See also <Link href="/terms">terms &amp; limitations</Link> and <Link href="/status">network status</Link>.</p>
     </Prose>
   );

@@ -22,6 +22,10 @@ test("landing page renders, routes work directly, no fake stats", async ({ page 
     expect(res?.status(), path).toBe(200);
   }
   await expect(page.getByText("Invalid order link")).toBeVisible();
+  // The help page explains the exposure caps and shared capacity.
+  await page.goto("/help");
+  await expect(page.getByRole("heading", { name: "5. Limits on what COTALLY holds" })).toBeVisible();
+  await expect(page.getByText(/at most 200 QUSDC/)).toBeVisible();
   await page.screenshot({ path: "tests/e2e/.artifacts/landing.png", fullPage: true });
 });
 
@@ -175,6 +179,7 @@ test("merchant accepts after funding closes and withdraws; buyers claim rebates;
   await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.merchant.address });
   await openOrder(page, createdOrderId);
   await expect(page.getByTestId("active-tier-label")).toHaveText("← applies if the merchant accepts");
+  await expect(page.getByTestId("acceptance-window")).toContainText("If the merchant has not accepted by then, every buyer can claim a full refund.");
   await connect(page);
   await page.getByTestId("accept-order").click();
   await expect(page.getByText("Order accepted on-chain")).toBeVisible();
@@ -229,6 +234,13 @@ test("failed minimum: buyer claims a full refund; dashboard lists the position",
   await expect(page.getByText("Full refund claimed.")).toBeVisible();
   await page.goto("/dashboard");
   await expect(page.getByTestId(`buyer-row-${id}`)).toContainText("Refund claimed");
+  // The status page reports the contract's live liabilities against the global cap.
+  await page.goto("/status");
+  const capacity = page.getByTestId("capacity-31337");
+  await expect(capacity).toContainText("Owed across all orders");
+  await expect(capacity).toContainText(/Global cap.+\(\d+(\.\d+)?% used\)/);
+  await expect(capacity).toContainText("Room for new deposits");
+  await expect(capacity).toContainText("fully backed");
 });
 
 test("API outage: on-chain terms and claims still work, metadata clearly unavailable", async ({ page }) => {

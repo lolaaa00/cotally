@@ -8,7 +8,7 @@ import { useOrder, useVerifiedDeployment } from "@/hooks/use-chain-reads";
 import { useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, receiptHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
-import { isUncharged, relativeTime, unitCount } from "@/lib/utils";
+import { formatDateTime, isUncharged, relativeTime, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { Skeleton } from "../ui/skeleton";
 import { Card, CardContent } from "../ui/card";
@@ -143,7 +143,7 @@ export function OrderPageClient() {
                 </div>
               </dl>
               {liveStatus === "OPEN" ? <p className="t-meta">Funding closes <strong>{relativeTime(o.fundingDeadline, now)}</strong>{o.totalUnits === o.maxUnits ? "" : " (or as soon as it sells out)"}.</p> : null}
-              {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="t-meta">Merchant acceptance window ends <strong>{relativeTime(o.acceptanceDeadline, now)}</strong>. If it passes, all buyers can claim full refunds.</p> : null}
+              {liveStatus === "AWAITING_ACCEPTANCE" ? <p className="t-meta" data-testid="acceptance-window">Merchant acceptance window ends <strong>{relativeTime(o.acceptanceDeadline, now)}</strong> ({formatDateTime(o.acceptanceDeadline).local}). If the merchant has not accepted by then, every buyer can claim a full refund.</p> : null}
             </CardContent>
           </Card>
           {liveStatus === "OPEN" ? <Checkout o={o} verified={verified.data ?? { state: "loading" }} qtyText={qtyText} setQtyText={setQtyText} /> : null}

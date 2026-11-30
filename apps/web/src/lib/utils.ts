@@ -53,6 +53,14 @@ export function activeTierLabel(status: StatusKey, priceIsFinal: boolean): strin
   return null;
 }
 
+/** Room left under the contract's global liability cap, and how much of the cap is in use (0 to 100). */
+export function capacityRoom(liabilities: bigint, cap: bigint): { room: bigint; usedPct: number } {
+  if (cap <= 0n) return { room: 0n, usedPct: 100 };
+  const room = cap > liabilities ? cap - liabilities : 0n;
+  const usedPct = liabilities >= cap ? 100 : Number((liabilities * 10_000n) / cap) / 100;
+  return { room, usedPct };
+}
+
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {
   const diff = Number(unixSeconds) * 1000 - nowMs;
   const abs = Math.abs(diff);

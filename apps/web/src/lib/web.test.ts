@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
-import { activeTierLabel, failureOutcomeText, isUncharged, lowestPrice } from "./utils";
+import { activeTierLabel, capacityRoom, failureOutcomeText, isUncharged, lowestPrice } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -80,5 +80,18 @@ describe("order display helpers", () => {
     expect(activeTierLabel("CANCELLED", false)).toBeNull();
     for (const s of ["FAILED_MINIMUM", "FAILED_ACCEPTANCE", "CANCELLED"] as const) expect(isUncharged(s)).toBe(true);
     for (const s of ["OPEN", "AWAITING_ACCEPTANCE", "ACCEPTED"] as const) expect(isUncharged(s)).toBe(false);
+  });
+});
+
+describe("global capacity", () => {
+  it("reports room left and the share of the cap in use", () => {
+    expect(capacityRoom(0n, 200_000_000n)).toEqual({ room: 200_000_000n, usedPct: 0 });
+    expect(capacityRoom(50_000_000n, 200_000_000n)).toEqual({ room: 150_000_000n, usedPct: 25 });
+    expect(capacityRoom(1n, 3n)).toEqual({ room: 2n, usedPct: 33.33 });
+  });
+  it("never reports negative room when liabilities reach or exceed the cap", () => {
+    expect(capacityRoom(200_000_000n, 200_000_000n)).toEqual({ room: 0n, usedPct: 100 });
+    expect(capacityRoom(250_000_000n, 200_000_000n)).toEqual({ room: 0n, usedPct: 100 });
+    expect(capacityRoom(5n, 0n)).toEqual({ room: 0n, usedPct: 100 });
   });
 });
