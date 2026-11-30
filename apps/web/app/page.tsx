@@ -64,7 +64,7 @@ export default function Home() {
             <span className="line-mask" style={d(120)}><span>not a round <em>80?</em></span></span>
           </h2>
           <p className="mt-6 text-[1.0625rem] leading-relaxed text-muted-foreground" data-reveal style={d(200)}>
-            At 80, the tenth buyer would cut the merchant&apos;s takings from 810 to 800, because the new price applies to all ten units. COTALLY checks every possible group size so a discount never makes the merchant worse off, and suggests the smallest fix before an offer goes live.
+            At 80, the tenth buyer would cut the merchant&apos;s takings from 810 to 800, because the new price applies to all ten units. Before an offer goes live, COTALLY checks every possible group size, warns the merchant wherever a discount would leave them worse off, and suggests the smallest fix. It is a warning, not a rule: the contract settles whatever terms the merchant signs.
           </p>
         </div>
         <div className="lg:col-span-6 lg:col-start-7" data-reveal style={d(160)}>

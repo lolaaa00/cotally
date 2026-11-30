@@ -101,7 +101,7 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
       <div className="space-y-1">
         <h3 id="eco-title" className="font-display text-[1.9rem] leading-tight">Will this schedule pay?</h3>
         <p className="text-sm text-muted-foreground">
-          Every discount applies to <em>all</em> units, including ones already sold. Cotally checks every quantity from your minimum to your maximum for points where one more buyer makes you worse off.
+          Every discount applies to <em>all</em> units, including ones already sold. COTALLY checks every quantity from your minimum to your maximum for points where one more buyer makes you worse off.
           The figures below are your private estimates: they stay in this browser, are never published and are not enforced by the contract.
         </p>
       </div>
@@ -148,7 +148,7 @@ export function EconomicsPanel({ schedule, symbol, onApply }: { schedule: OfferS
                   <p className="rounded-md bg-warning-bg p-3 text-sm" data-testid="eco-infeasible">{rec.reason ?? "No schedule with discounts satisfies these figures. Raise the deposit price or lower the profit floor."}</p>
                 )
               ) : null}
-              <p className="text-xs text-muted-foreground">You can still publish this schedule. Cotally only warns; the contract settles whatever terms you sign.</p>
+              <p className="text-xs text-muted-foreground">You can still publish this schedule. COTALLY only warns; the contract settles whatever terms you sign.</p>
             </div>
           )}
         </>

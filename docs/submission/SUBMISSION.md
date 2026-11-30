@@ -18,7 +18,7 @@ Prepared for the team to review and submit at https://hackathon.qie.digital/. It
 
 ## One line
 
-COTALLY is merchant-committed collective purchasing on QIE: merchants publish volume discounts that are checked so one more buyer never costs them money, buyers fund independently, and a single immutable contract settles one uniform price with exact proceeds, rebates and refunds.
+COTALLY is merchant-committed collective purchasing on QIE: merchants publish volume discounts with a pricing check that warns them wherever one more buyer would cost them money, buyers fund independently, and a single immutable contract settles one uniform price with exact proceeds, rebates and refunds.
 
 ## Problem
 
