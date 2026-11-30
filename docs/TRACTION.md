@@ -8,7 +8,7 @@ Metrics come from indexed `CotallyOrders` events, shown on `/status` and returne
 | Metric | Event basis | Caveat |
 |---|---|---|
 | Orders created | `OrderCreated` | Not merchant adoption |
-| Orders with deposits | distinct `orderId` in `OrderJoined` | — |
+| Orders with deposits | distinct `orderId` in `OrderJoined` | n/a |
 | Orders accepted | `OrderAccepted` | **Not** proof of delivery |
 | Units funded / deposit volume | sum over `OrderJoined` | Not revenue |
 | Proceeds, rebates and refunds withdrawn | `MerchantProceedsClaimed`, `RebateClaimed`, `RefundClaimed` | Only amounts actually claimed |

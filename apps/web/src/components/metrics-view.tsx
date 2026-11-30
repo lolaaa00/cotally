@@ -28,7 +28,7 @@ export function MetricsView() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Verifiable on-chain metrics — {dep?.label}</CardTitle>
+        <CardTitle>On-chain metrics · {dep?.label}</CardTitle>
         <CardDescription>
           Counts of indexed contract events. Wallet addresses are not people; accepted orders do not prove delivery.{dep && !dep.isProductionValue ? " Testnet activity is not production traction." : ""}
         </CardDescription>

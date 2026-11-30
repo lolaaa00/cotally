@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The Collective Engine — COTALLY's signature 3D object.
+ * The Collective Engine: COTALLY's signature 3D object.
  *
  * The brand mark as a sculpture: a standing ring made of one segment per unit on a lacquered pedestal.
  * Unfunded segments are clear glass; each funded unit flies in as lacquered aubergine and locks into place.

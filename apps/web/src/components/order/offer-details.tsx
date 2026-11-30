@@ -20,7 +20,7 @@ export function IntegrityBanner({ meta }: { meta: MetadataState | undefined }) {
       return (
         <p className="flex items-start gap-3 border-l-[3px] border-success py-1 pl-4 text-sm text-success" data-testid="integrity-verified">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>Description matches the hash committed on-chain. <span className="text-muted-foreground">(This proves the text is unchanged — not that it is true.)</span></span>
+          <span>Description matches the hash committed on-chain. <span className="text-muted-foreground">(This proves the text is unchanged, not that it is true.)</span></span>
         </p>
       );
     case "METADATA_HASH_MISMATCH":
@@ -55,6 +55,7 @@ function MetadataBody({ m }: { m: OfferMetadata }) {
         <Fact label="Unit">{m.unitLabel}</Fact>
         <Fact label="Fulfilment method">{m.fulfilment.method.replace(/_/g, " ")}</Fact>
         <Fact label="Merchant's timeline">{m.fulfilment.timeline}</Fact>
+        {m.merchantDisplayName ? <Fact label="Merchant name">{m.merchantDisplayName}<span className="t-meta block">Given by the merchant, not an identity check.</span></Fact> : null}
       </dl>
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
@@ -87,7 +88,7 @@ export function MerchantProfile({ address, chainId }: { address: string; chainId
         <p className="t-meta">
           Self-described profile: <strong>{q.data.display_name}</strong>
           {q.data.website ? <> · <a href={q.data.website} target="_blank" rel="noopener noreferrer nofollow" className="underline">{new URL(q.data.website).host}</a></> : null}
-          <span className="ml-1 text-muted-foreground">(unverified — not an identity check)</span>
+          <span className="ml-1 text-muted-foreground">(unverified, not an identity check)</span>
         </p>
       ) : null}
     </div>

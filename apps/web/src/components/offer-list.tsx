@@ -11,6 +11,7 @@ import { apiFetch, type ApiOffer, type IndexerFreshness } from "@/lib/api";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
 import { useNetworkStore } from "@/lib/store";
 import { readOrderView } from "@/hooks/use-chain-reads";
+import { useOfferMetadata } from "@/hooks/use-metadata";
 import { OfferImage } from "./brand/offer-image";
 import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
@@ -39,7 +40,15 @@ type Row = {
   bestPrice: bigint;
   fundingDeadline: number;
   productType: string | null;
+  offerHash: `0x${string}` | null;
 };
+
+/** Merchant name from the description, shown only after the browser re-checks it against the on-chain hash. */
+function MerchantName({ offerHash }: { offerHash: `0x${string}` }) {
+  const m = useOfferMetadata(offerHash);
+  const name = m.data?.status === "VERIFIED" ? m.data.metadata.merchantDisplayName : undefined;
+  return name ? <p className="t-meta mt-1.5">Listed by {name} (name given by the merchant)</p> : null;
+}
 
 type Result = { rows: Row[]; source: "indexer" | "chain"; freshness?: IndexerFreshness; apiError?: string };
 
@@ -60,6 +69,7 @@ async function fromChain(client: PublicClient, chainId: number, contract: `0x${s
     bestPrice: v.tiers.at(-1)?.pricePerUnit ?? v.baseUnitPrice,
     fundingDeadline: Number(v.fundingDeadline),
     productType: null,
+    offerHash: null,
   }));
 }
 
@@ -93,6 +103,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
               bestPrice: BigInt(o.baseUnitPrice),
               fundingDeadline: o.fundingDeadline,
               productType: o.integrity === "VERIFIED" ? o.productType : null,
+              offerHash: o.integrity === "VERIFIED" ? (o.offerHash as `0x${string}`) : null,
             })),
           };
         }
@@ -138,7 +149,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
       {rows.length === 0 ? (
         <div className="rounded-[18px] border border-dashed border-foreground/20 px-6 py-14 text-center">
           <p className="font-display text-[2rem] leading-tight">No offers on {dep.label} yet.</p>
-          <p className="mx-auto mt-3 max-w-md text-muted-foreground">COTALLY shows only real on-chain offers — there are no sample listings.</p>
+          <p className="mx-auto mt-3 max-w-md text-muted-foreground">COTALLY only lists real on-chain offers. There are no sample listings.</p>
           <Link href="/create" className="mt-6 inline-flex items-center gap-1.5 font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
             Create the first offer <ArrowRight className="size-4" />
           </Link>
@@ -168,6 +179,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                     {r.integrity === "VERIFIED" ? <Badge variant="outline">Description hash verified</Badge> : r.integrity === "NOT_CHECKED" ? null : <Badge variant="warning">Description unavailable</Badge>}
                   </div>
                   <h3 className="mt-3 line-clamp-2 font-display text-[1.75rem] leading-[1.08] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">{r.title ?? `Order #${r.orderId}`}</h3>
+                  {r.offerHash ? <MerchantName offerHash={r.offerHash} /> : null}
                   <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
                     <span className="t-meta">Deposit</span>
                     <span className="font-display text-[1.6rem] leading-none tabular">{formatTokenAmount(r.baseUnitPrice)}</span>

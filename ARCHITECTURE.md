@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-Browser — Next.js static export on Cloudflare Pages
+Browser: Next.js static export on Cloudflare Pages
   ├─ injected EIP-1193 wallet (EIP-6963 discovery; QIE Wallet via rdns me.qiewallet or window.qie)
   │    └─ signs every state change → QIE RPC → CotallyOrders → QUSDC (MockQUSDC in local tests)
   ├─ viem public client → QIE RPC        (authoritative money state: terms, status, positions, claims)

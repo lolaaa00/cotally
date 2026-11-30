@@ -24,7 +24,7 @@ export function ReceiptView() {
   if (!ref) return <Alert variant="danger" title="Invalid receipt link">Receipt links look like <code>/receipt?id=1983:12</code>.</Alert>;
   if (!dep?.ordersAddress) return <Alert variant="warning" title="Network not available">{dep?.disabledReason ?? `Chain ${ref.chainId} is not enabled.`}</Alert>;
   if (order.isLoading) return <Skeleton className="h-96" />;
-  if (order.isError) return <Alert variant="danger" title="Could not read this order from the chain">{/OrderNotFound/.test(String(order.error)) ? "This order does not exist." : "QIE RPC unavailable — retry shortly."}</Alert>;
+  if (order.isError) return <Alert variant="danger" title="Could not read this order from the chain">{/OrderNotFound/.test(String(order.error)) ? "This order does not exist." : "The QIE RPC is not responding. Please retry shortly."}</Alert>;
   const o = order.data!;
   const sym = tokenSymbol(o.chainId);
   const totalRebates = o.accepted ? rebateFor(o.baseUnitPrice, o.clearingPrice, o.totalUnits) : 0n;
@@ -61,7 +61,7 @@ export function ReceiptView() {
       {o.accepted || !dep.isProductionValue ? (
         <div className="space-y-3">
           {o.accepted ? <Alert variant="info" title="Financially accepted ≠ delivered">This receipt proves on-chain settlement terms only. It is not evidence that any product or service was delivered.</Alert> : null}
-          {!dep.isProductionValue ? <Alert variant="warning">Test network receipt — amounts are MockQUSDC with no value.</Alert> : null}
+          {!dep.isProductionValue ? <Alert variant="warning">Test network receipt. Amounts are in MockQUSDC, which has no value.</Alert> : null}
         </div>
       ) : null}
 
@@ -116,10 +116,10 @@ export function ReceiptView() {
           {row("Clearing price", o.accepted ? <Amount value={o.clearingPrice} symbol={sym} /> : <span className="text-muted-foreground">Not final (order not accepted)</span>, "r-clearing")}
           {row("Merchant entitlement", o.accepted ? <><Amount value={o.merchantEntitlement} symbol={sym} /> {o.merchantClaimed ? "· withdrawn" : "· not yet withdrawn"}</> : "0 (no acceptance)", "r-merchant")}
           {row("Total buyer rebate entitlement", <Amount value={totalRebates} symbol={sym} />, "r-rebates")}
-          {row("Refundable", failed ? <>Yes — all deposits refundable (<Amount value={o.totalDeposits} symbol={sym} />)</> : "No", "r-refundable")}
+          {row("Refundable", failed ? <>Yes, every deposit is refundable (<Amount value={o.totalDeposits} symbol={sym} />)</> : "No", "r-refundable")}
           {row("Withdrawn so far", <Amount value={o.totalWithdrawn} symbol={sym} />)}
           {row("Still held for this order", <Amount value={o.totalDeposits - o.totalWithdrawn} symbol={sym} />)}
-          {row("Conservation check", o.accepted ? (o.merchantEntitlement + totalRebates === o.totalDeposits ? "✓ deposits = merchant entitlement + rebates" : "✗ MISMATCH") : failed ? "deposits = refund entitlements" : "—", "r-conservation")}
+          {row("Conservation check", o.accepted ? (o.merchantEntitlement + totalRebates === o.totalDeposits ? "✓ deposits = merchant entitlement + rebates" : "✗ MISMATCH") : failed ? "deposits = refund entitlements" : "Not settled yet", "r-conservation")}
           {row("Deadlines", `Funding ${formatDateTime(o.fundingDeadline).utc} · Acceptance ${formatDateTime(o.acceptanceDeadline).utc}`)}
           {row("Read at block", o.readAtBlock.toString())}
         </>)}
@@ -129,7 +129,7 @@ export function ReceiptView() {
             {events.isLoading ? <Skeleton className="h-24" /> : events.isError ? <Alert variant="warning">Transaction history unavailable (API and RPC log scan failed). Live state above is unaffected.</Alert> : (
               <>
                 <p className="t-meta border-t border-border pt-4">
-                  Source: {events.data!.source === "indexer" ? `indexer, up to block ${events.data!.freshness?.lastIndexedBlock}` : "direct eth_getLogs scan"}{!events.data!.complete ? " (recent blocks only — older history not scanned)" : ""}.
+                  Source: {events.data!.source === "indexer" ? `indexer, up to block ${events.data!.freshness?.lastIndexedBlock}` : "direct eth_getLogs scan"}{!events.data!.complete ? " (recent blocks only; older history was not scanned)" : ""}.
                   Withdrawn per events: proceeds <Amount value={sum("MerchantProceedsClaimed")} />, rebates <Amount value={sum("RebateClaimed")} />, refunds <Amount value={sum("RefundClaimed")} />.
                 </p>
                 <ol className="relative ml-1.5 border-l border-border" data-testid="receipt-events">

@@ -74,7 +74,7 @@ export function OrderPageClient() {
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {dep.isProductionValue ? null : <Alert variant="info" title={`${dep.label} — test environment`}>Payments use MockQUSDC, a test token with no value.</Alert>}
+      {dep.isProductionValue ? null : <Alert variant="info" title={`${dep.label}: test environment`}>Payments use MockQUSDC, a test token with no value.</Alert>}
 
       {/* Lead: the offer as a magazine opener. Merchant photo first, COTALLY artwork as the labelled fallback. */}
       <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">

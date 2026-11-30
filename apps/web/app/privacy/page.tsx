@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <li>Rate-limit counters keyed by a salted hash of your IP address and the route; raw IP addresses are not stored.</li>
       </ul>
       <h2>What we never collect</h2>
-      <p>Private keys, seed phrases, delivery addresses, identity documents, payment card data. COTALLY never asks for them. Do not put personal information in offer descriptions — they are public and permanent.</p>
+      <p>Private keys, seed phrases, delivery addresses, identity documents, payment card data. COTALLY never asks for them. Do not put personal information in offer descriptions. They are public and permanent.</p>
       <h2>Browser storage</h2>
       <p>The site stores your selected network and references to your own pending transaction hashes in your browser&apos;s local storage so it can resume tracking after a reload.</p>
       <h2>Third parties</h2>

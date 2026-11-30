@@ -5,7 +5,7 @@ import { Providers } from "@/components/providers";
 import { SiteHeader, SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: { default: "COTALLY — Together, we buy better.", template: "%s · COTALLY" },
+  title: { default: "COTALLY · Together, we buy better.", template: "%s · COTALLY" },
   description: "Collective purchasing on QIE: merchants publish discount schedules checked for economic cliffs, buyers unlock one uniform price, and the contract pays exact proceeds, rebates and refunds.",
 };
 

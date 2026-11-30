@@ -10,7 +10,7 @@ export default function HelpPage() {
       <h1>How COTALLY works</h1>
       <p>COTALLY is a single, immutable smart contract on QIE that enforces a merchant&apos;s published quantity-discount offer. This page explains exactly what happens to your money.</p>
       <h2>1. The offer</h2>
-      <p>A merchant sets a maximum (base) unit price, minimum and maximum units, up to eight discount tiers, a funding deadline and a later acceptance deadline, plus a fixed payout address. The contract stores these terms and a hash of the product description. Nobody — including COTALLY and the merchant — can change them afterwards.</p>
+      <p>A merchant sets a maximum (base) unit price, minimum and maximum units, up to eight discount tiers, a funding deadline and a later acceptance deadline, plus a fixed payout address. The contract stores these terms and a hash of the product description. Nobody can change them afterwards, including COTALLY and the merchant.</p>
       <h2>2. Your deposit</h2>
       <ul>
         <li>You deposit <strong>base price × units</strong>. This is the most you can ever pay.</li>

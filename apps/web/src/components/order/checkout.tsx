@@ -10,7 +10,7 @@ import { useBuyer, readOrderView, type OrderView, type VerifiedDeployment } from
 import { useTxFlow } from "@/hooks/use-tx-flow";
 import { friendlyError } from "@/lib/errors";
 import { tokenSymbol } from "@/lib/config";
-import { unitCount } from "@/lib/utils";
+import { failureOutcomeText, formatDateTime, unitCount } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { Input, Label } from "../ui/input";
@@ -125,6 +125,9 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
           </div>
           {nt ? <p className="border-t border-border px-4 py-2.5 t-meta">Next step: <strong className="tabular">{nt.thresholdUnits}</strong> total units → <strong className="tabular">{formatTokenAmount(nt.pricePerUnit)} {sym}</strong> per unit.</p> : null}
         </dl>
+        <p className="t-meta" data-testid="failure-outcome">
+          {failureOutcomeText(o.minUnits, formatDateTime(o.fundingDeadline).local, formatDateTime(o.acceptanceDeadline).local)}
+        </p>
         <p className="t-meta">
           Your deposit is {formatTokenAmount(deposit)} {sym}. The discount is provisional until funding closes and the merchant accepts. You may have to return to claim a rebate or refund, which requires QIE gas. Merchant acceptance does not confirm delivery.
         </p>

@@ -12,7 +12,7 @@ const steps = [
   { title: "Buyers reserve units independently", body: "Each buyer deposits the maximum unit price × quantity from their own wallet. No organiser ever holds anyone else's money." },
   { title: "Volume sets one uniform price", body: "When funding closes, the final quantity selects the lowest published tier. Every buyer pays the same clearing price." },
   { title: "Accept, then pull settlement", body: "The merchant accepts within the acceptance window and withdraws exactly units × clearing price. Each buyer withdraws their own rebate." },
-  { title: "Failure means full refunds", body: "If the minimum isn't reached, or the merchant doesn't accept in time, every buyer can claim their full deposit — no merchant, admin or API needed." },
+  { title: "Failure means full refunds", body: "If the minimum isn't reached, or the merchant doesn't accept in time, every buyer can claim their full deposit. No merchant, admin or API is involved." },
 ];
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -41,7 +41,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="max-w-xl text-[1.125rem] leading-relaxed text-muted-foreground lg:col-span-5" data-reveal style={d(200)}>
-            Every rule below is enforced by one immutable contract on QIE. Nobody — not COTALLY, not the merchant — can hold, redirect or delay a buyer&apos;s money.
+            Every rule below is enforced by one immutable contract on QIE. Nobody can hold, redirect or delay a buyer&apos;s money: not COTALLY, and not the merchant.
           </p>
         </div>
         <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -107,7 +107,7 @@ export default function Home() {
             claiming proceeds. Only buy from merchants whose off-chain fulfilment you trust.
           </Alert>
           <Alert variant="info" title="Token and network risk">
-            Mainnet payments use QUSDC, which is USDC bridged to QIE — not Circle-issued native USDC. Accounts holding QUSDC&apos;s vault role can burn tokens from any address, including deposits held by COTALLY, and COTALLY cannot prevent it.
+            Mainnet payments use QUSDC, which is USDC bridged to QIE, not Circle-issued native USDC. Accounts holding QUSDC&apos;s vault role can burn tokens from any address, including deposits held by COTALLY, and COTALLY cannot prevent it.
             Claims require a transaction and native QIE for gas.
           </Alert>
         </div>

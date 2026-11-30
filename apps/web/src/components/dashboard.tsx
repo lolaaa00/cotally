@@ -132,7 +132,7 @@ export function Dashboard() {
   if (!dep?.ordersAddress) return <Alert variant="info" title={`COTALLY is not deployed on ${dep?.label ?? "this network"}`}>{dep?.disabledReason}</Alert>;
   return (
     <div className="space-y-6">
-      {orders.data && !orders.data.complete ? <Alert variant="warning">Scanned only the most recent blocks directly from the chain because the indexer is unavailable. Older orders may be missing — open them by link.</Alert> : null}
+      {orders.data && !orders.data.complete ? <Alert variant="warning">Scanned only the most recent blocks directly from the chain because the indexer is unavailable. Older orders may be missing; you can still open them by link.</Alert> : null}
       <p className="t-meta" data-testid="dashboard-source">Order list source: {orders.data?.source === "indexer+chain" ? "indexer plus a direct scan of blocks since its last run" : "direct chain logs"}. Balances and claimable amounts are always live contract reads.</p>
       <Card>
         <CardHeader><CardTitle>Orders you joined</CardTitle></CardHeader>

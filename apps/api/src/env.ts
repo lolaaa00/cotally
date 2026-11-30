@@ -52,7 +52,7 @@ export function loadConfig(env: Bindings): Config {
   });
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
-    throw new ConfigError(`Invalid Worker configuration — ${fields}`);
+    throw new ConfigError(`Invalid Worker configuration: ${fields}`);
   }
   const c = parsed.data;
   if (c.environment === "production" && c.chainId !== 1990) throw new ConfigError("production environment must use QIE Mainnet (1990)");

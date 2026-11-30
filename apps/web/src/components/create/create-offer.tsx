@@ -324,7 +324,7 @@ export function CreateOffer() {
               {field("timeline", "Fulfilment timeline", <Input {...register("timeline")} {...aria("timeline")} data-testid="f-timeline" />, "e.g. Within 7 days of acceptance")}
               <div className="sm:col-span-2">{field("fulfilmentDetails", "How buyers receive it", <Textarea {...register("fulfilmentDetails")} {...aria("fulfilmentDetails")} data-testid="f-fulfilment" />, "Explain the off-chain process. COTALLY cannot verify or enforce it.")}</div>
               <div className="sm:col-span-2">{field("merchantTerms", "Your terms", <Textarea {...register("merchantTerms")} {...aria("merchantTerms")} data-testid="f-terms" />)}</div>
-              {field("merchantDisplayName", "Display name (optional, unverified)", <Input {...register("merchantDisplayName")} {...aria("merchantDisplayName")} />)}
+              {field("merchantDisplayName", "Display name (optional, unverified)", <Input {...register("merchantDisplayName")} {...aria("merchantDisplayName")} data-testid="f-display-name" />)}
               {field("imageUrl", "Image URL (optional, https)", <Input {...register("imageUrl")} {...aria("imageUrl")} inputMode="url" />)}
               <div className="sm:col-span-2">
                 <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-border p-3.5 text-[0.9375rem] leading-snug transition-colors hover:border-foreground/30">
@@ -405,8 +405,8 @@ export function CreateOffer() {
             <div className="space-y-4 text-sm" data-testid="review">
               <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 [&>div]:border-t [&>div]:border-border [&>div]:pt-3 [&_dt]:mb-1">
                 <div><dt className="t-label">Network</dt><dd>{dep?.label} (chain {chainId})</dd></div>
-                <div><dt className="t-label">COTALLY contract</dt><dd>{dep?.ordersAddress ? <AddressDisplay address={dep.ordersAddress} chainId={chainId} full /> : "—"}</dd></div>
-                <div><dt className="t-label">Payment token</dt><dd>{dep?.tokenAddress ? <AddressDisplay address={dep.tokenAddress} chainId={chainId} full /> : "—"}</dd></div>
+                <div><dt className="t-label">COTALLY contract</dt><dd>{dep?.ordersAddress ? <AddressDisplay address={dep.ordersAddress} chainId={chainId} full /> : "Not configured"}</dd></div>
+                <div><dt className="t-label">Payment token</dt><dd>{dep?.tokenAddress ? <AddressDisplay address={dep.tokenAddress} chainId={chainId} full /> : "Not configured"}</dd></div>
                 <div><dt className="t-label">Merchant (signer)</dt><dd>{address ? <AddressDisplay address={address} chainId={chainId} full /> : "Connect wallet"}</dd></div>
                 <div><dt className="t-label">Payout address</dt><dd><AddressDisplay address={v.payoutAddress} chainId={chainId} full /></dd></div>
                 <div><dt className="t-label">Base (deposit) price</dt><dd data-testid="review-base">{formatTokenAmount(terms.base)} {sym}</dd></div>
@@ -426,7 +426,7 @@ export function CreateOffer() {
                     {metaState.phase === "stored" ? <Alert variant="success">Description stored and bound to its hash.</Alert> : null}
                     {metaState.phase === "failed" ? (
                       <Alert variant="warning" title="Could not store the description" live>
-                        {metaState.message} You can retry, or publish the on-chain offer anyway — buyers will see a &ldquo;description unavailable&rdquo; notice.
+                        {metaState.message} You can retry, or publish the on-chain offer anyway. Buyers will then see a &ldquo;description unavailable&rdquo; notice.
                         <div className="pt-2"><Button type="button" size="sm" variant="outline" onClick={() => submit(true)} data-testid="create-without-metadata">Publish without stored description</Button></div>
                       </Alert>
                     ) : null}

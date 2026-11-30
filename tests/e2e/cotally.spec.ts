@@ -55,6 +55,7 @@ test("merchant creates an offer: validation, review, signed metadata, receipt-de
   await page.getByTestId("f-timeline").fill("Within 7 days of acceptance");
   await page.getByTestId("f-fulfilment").fill("Calendar invite sent to the email you provide to the merchant.");
   await page.getByTestId("f-terms").fill("Seats are non-transferable. Recording provided afterwards.");
+  await page.getByTestId("f-display-name").fill("Reentrancy Lab");
   await page.getByTestId("f-ack").check();
   await page.getByTestId("next-step").click();
   // Step 2: invalid tiers first
@@ -103,6 +104,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await openOrder(page, createdOrderId);
   await expect(page.getByTestId("integrity-verified")).toBeVisible();
   await expect(page.getByTestId("tier-table")).toContainText("90.00");
+  // The merchant's name comes from the hash-verified description and is labelled as self-described.
+  await expect(page.getByText("Reentrancy Lab")).toBeVisible();
+  await expect(page.getByText("Given by the merchant, not an identity check.")).toBeVisible();
   await connect(page);
   await expect(page.getByText("Wrong network")).toBeVisible();
   await page.getByTestId("switch-network").click();
@@ -113,6 +117,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByText(/Only 20 units remain/)).toBeVisible();
   await page.getByTestId("qty-input").fill("3");
   await expect(page.getByTestId("deposit-amount")).toHaveText(/^300\.00\s*mQUSDC$/);
+  // Minimum of 3: the failure note names the minimum and both deadlines.
+  await expect(page.getByTestId("failure-outcome")).toContainText("If fewer than 3 units are funded by");
+  await expect(page.getByTestId("failure-outcome")).toContainText("or the merchant has not accepted by");
   // The ladder previews the buyer's 3 units against the committed schedule (2 more after them reach 90).
   await expect(page.getByTestId("price-ladder")).toContainText("2 more units after yours lowers everyone's price to 90.00 mQUSDC");
   await page.screenshot({ path: "tests/e2e/.artifacts/checkout.png", fullPage: true });
@@ -226,6 +233,9 @@ test("API outage: on-chain terms and claims still work, metadata clearly unavail
   await expect(page.getByTestId("tier-table")).toContainText("8.00");
   await connect(page);
   await page.getByTestId("qty-input").fill("1");
+  // Minimum of 1: only the acceptance deadline can make this order fail.
+  await expect(page.getByTestId("failure-outcome")).toContainText("If the merchant has not accepted by");
+  await expect(page.getByTestId("failure-outcome")).not.toContainText("fewer than");
   await page.getByTestId("risk-ack").check();
   await page.getByTestId("approve-button").click();
   await expect(page.getByText("Approval confirmed")).toBeVisible();
@@ -246,6 +256,8 @@ test("tampered metadata is flagged and financial terms still come from chain", a
   await openOrder(page, createdOrderId);
   await expect(page.getByText("Integrity warning: description does not match the on-chain hash")).toBeVisible();
   await expect(page.getByTestId("tier-table")).toContainText("90.00");
+  // A description that fails the hash check never supplies a merchant name.
+  await expect(page.getByText("Reentrancy Lab")).toHaveCount(0);
 });
 
 test("mobile viewport: checkout usable without horizontal overflow", async ({ browser }) => {

@@ -358,7 +358,7 @@
 }
 
 /* =====================================================================================
- * v2.1 — motion grammar (from the Formaloo film), materials and editorial devices
+ * v2.1: motion grammar (from the Formaloo film), materials and editorial devices
  * ===================================================================================== */
 .cot {
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);

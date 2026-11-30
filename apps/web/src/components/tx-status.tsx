@@ -18,7 +18,7 @@ export function TxStatus({ state, chainId, successText, onReset, onRecheck }: { 
       );
     case "pending":
       return (
-        <Alert variant="info" live title="Transaction submitted — waiting for a receipt">
+        <Alert variant="info" live title="Transaction submitted. Waiting for a receipt.">
           <p>Not final yet. Do not treat this as complete until it is confirmed. You can reload safely.</p>
           {link}
         </Alert>

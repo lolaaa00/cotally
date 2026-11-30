@@ -1,5 +1,5 @@
 /**
- * The COTALLY mark: a ring of ten seats, seven taken, around a citrus core — the flat, 2D echo of the
+ * The COTALLY mark: a ring of ten seats, seven taken, around a citrus core: the flat, 2D echo of the
  * Collective Engine (which itself appears only in the home hero).
  */
 export function BrandMark({ className, title }: { className?: string; title?: string }) {

@@ -23,7 +23,7 @@ export function NetworkFacts() {
               <p className="flex flex-wrap items-center gap-1 text-muted-foreground">COTALLY contract: {d.ordersAddress ? <AddressDisplay address={d.ordersAddress} chainId={id} /> : "not deployed"}</p>
               <p className="flex flex-wrap items-center gap-1 text-muted-foreground">
                 Payment token: {d.tokenAddress ? <AddressDisplay address={d.tokenAddress} chainId={id} /> : "not deployed"}
-                {id === 1990 ? " (official QUSDC)" : " (MockQUSDC — test token, no value)"}
+                {id === 1990 ? " (official QUSDC)" : " (MockQUSDC, a test token with no value)"}
               </p>
               {d.disabledReason ? <p className="text-xs text-muted-foreground">{d.disabledReason}</p> : null}
             </div>

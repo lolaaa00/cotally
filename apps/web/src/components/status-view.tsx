@@ -56,7 +56,7 @@ export function StatusView() {
           ) : (
             <>
               <p>API: <Badge variant="success">{api.data!.health.environment}</Badge> chain {api.data!.health.chainId} · database {api.data!.health.database} · RPC {api.data!.health.rpc.ok ? "ok" : "degraded"}</p>
-              <p>Indexer: <Badge variant={api.data!.indexer.stale ? "warning" : "success"}>{api.data!.indexer.state}{api.data!.indexer.stale ? " · STALE" : ""}</Badge> last block {api.data!.indexer.lastIndexedBlock ?? "—"} · {api.data!.indexer.ageSeconds ?? "—"}s ago · lag {api.data!.indexer.lagBlocks ?? "—"} blocks</p>
+              <p>Indexer: <Badge variant={api.data!.indexer.stale ? "warning" : "success"}>{api.data!.indexer.state}{api.data!.indexer.stale ? " · STALE" : ""}</Badge> last block {api.data!.indexer.lastIndexedBlock ?? "n/a"} · {api.data!.indexer.ageSeconds ?? "n/a"}s ago · lag {api.data!.indexer.lagBlocks ?? "n/a"} blocks</p>
               {api.data!.indexer.lastError ? <p className="text-xs text-muted-foreground">Last error: {api.data!.indexer.lastError}</p> : null}
             </>
           )}

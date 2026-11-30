@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function shortAddress(a?: string | null, chars = 4): string {
-  if (!a) return "—";
+  if (!a) return "Not set";
   return `${a.slice(0, 2 + chars)}…${a.slice(-chars)}`;
 }
 
@@ -16,6 +16,16 @@ export function formatDateTime(unixSeconds: number | bigint): { local: string; u
     local: d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }),
     utc: d.toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC"),
   };
+}
+
+/**
+ * What happens if the order fails, for the checkout. With a minimum of one unit the minimum is met as soon as
+ * anyone joins, so only the acceptance deadline can make the order fail.
+ */
+export function failureOutcomeText(minUnits: number, fundingLocal: string, acceptanceLocal: string): string {
+  const refund = "the order fails and you can claim back your full deposit.";
+  if (minUnits <= 1) return `If the merchant has not accepted by ${acceptanceLocal}, ${refund}`;
+  return `If fewer than ${unitCount(minUnits)} are funded by ${fundingLocal}, or the merchant has not accepted by ${acceptanceLocal}, ${refund}`;
 }
 
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {

@@ -68,13 +68,13 @@ export function useTxFlow(opts: { key: string; chainId: number; onConfirmed?: (r
           setState({ phase: "reverted", hash: receipt.transactionHash, receipt, error: { kind: "revert", message: "The transaction was mined but reverted. No state changed and nothing was transferred." } });
         }
       } catch (e) {
-        // Timeout or RPC failure: status unknown — never claim success or failure.
+        // Timeout or RPC failure: the status is unknown, so never claim success or failure.
         const tx = await client.getTransaction({ hash }).catch(() => null);
         if (!tx) {
           write(key, null);
           setState({ phase: "unknown", hash, note: "This transaction is not known to the network (it may have been dropped or replaced). Check the explorer before retrying." });
         } else {
-          setState({ phase: "unknown", hash, error: friendlyError(e), note: "Still waiting for a receipt. You can safely reload — tracking resumes." });
+          setState({ phase: "unknown", hash, error: friendlyError(e), note: "Still waiting for a receipt. You can reload safely; tracking will resume." });
         }
       } finally {
         waiting.current = null;

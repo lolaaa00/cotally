@@ -32,7 +32,7 @@ export const STATUS_COPY: Record<StatusKey, { headline: string; detail: string }
   OPEN: { headline: "Funding in progress", detail: "Buyers can still join. The discount shown is provisional until funding closes and the merchant accepts." },
   AWAITING_ACCEPTANCE: { headline: "Minimum met; awaiting merchant", detail: "Funding has closed. The merchant may accept before the acceptance deadline; otherwise every buyer can claim a full refund." },
   ACCEPTED: { headline: "Order financially accepted", detail: "The clearing price is final. The merchant can withdraw proceeds and each buyer can withdraw any rebate. Acceptance does not confirm delivery." },
-  FAILED_MINIMUM: { headline: "Minimum was not reached", detail: "Every buyer can claim a full refund of their deposit. Refunds are not sent automatically — each buyer must claim." },
+  FAILED_MINIMUM: { headline: "Minimum was not reached", detail: "Every buyer can claim a full refund of their deposit. Refunds are not sent automatically; each buyer claims their own." },
   FAILED_ACCEPTANCE: { headline: "Merchant did not accept in time", detail: "Every buyer can claim a full refund of their deposit. The merchant cannot withdraw anything." },
   CANCELLED: { headline: "Offer cancelled before contributions", detail: "The merchant cancelled before anyone joined. No funds were collected and none are owed." },
 };

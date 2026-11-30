@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
+import { failureOutcomeText } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -46,5 +47,19 @@ describe("network configuration is fail-closed for Mainnet", () => {
     expect(DEPLOYMENT_BY_CHAIN[1990]!.financialActionsEnabled).toBe(false);
     expect(DEPLOYMENT_BY_CHAIN[1990]!.disabledReason).toMatch(/not the official QUSDC/);
     vi.unstubAllEnvs();
+  });
+});
+
+describe("checkout failure outcome", () => {
+  it("names the minimum and both deadlines when the minimum is above one unit", () => {
+    expect(failureOutcomeText(3, "1 Dec 2026, 10:00", "3 Dec 2026, 10:00")).toBe(
+      "If fewer than 3 units are funded by 1 Dec 2026, 10:00, or the merchant has not accepted by 3 Dec 2026, 10:00, the order fails and you can claim back your full deposit.",
+    );
+    expect(failureOutcomeText(2, "F", "A")).toContain("fewer than 2 units are funded by F");
+  });
+  it("mentions only the acceptance deadline when the minimum is one unit", () => {
+    const text = failureOutcomeText(1, "F", "A");
+    expect(text).toBe("If the merchant has not accepted by A, the order fails and you can claim back your full deposit.");
+    expect(text).not.toContain("fewer than");
   });
 });
