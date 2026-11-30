@@ -63,6 +63,14 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Default semantic tokens outside a tone section: follow the app's light/dark theme variables. */
+.cot {
+  --fg: var(--foreground);
+  --fg-muted: var(--muted-foreground);
+  --line: var(--border);
+  --surface: var(--card);
+}
+
 /* ---------- Section tones (semantic tokens) ---------- */
 .cot .tone-night,
 .cot.tone-night {
@@ -209,7 +217,7 @@
   line-height: 0.9;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.cot em,
+/* em stays in the surrounding family: serif italic inside display type, plain italic in body copy. */
 .cot .t-italic {
   font-style: italic;
   font-family: var(--font-display);

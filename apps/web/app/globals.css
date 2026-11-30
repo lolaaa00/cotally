@@ -1,56 +1,60 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../src/design/cotally.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Design tokens. Ink + warm off-white + one accessible accent (deep teal). Contrast checked for WCAG AA. */
+/* Design system v2 ("More together. Less per person."). Variable names are unchanged so every existing
+   component inherits the palette; values map onto the COTALLY tokens in src/design/cotally.css.
+   Light = warm ivory paper. Dark = warm "dusk paper" (the app stays ivory-led in both). All pairs pass WCAG AA. */
 :root {
-  --background: oklch(0.985 0.004 85);
-  --foreground: oklch(0.2 0.015 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.015 260);
-  --muted: oklch(0.955 0.006 85);
-  --muted-foreground: oklch(0.45 0.015 260);
-  --border: oklch(0.9 0.008 85);
-  --input: oklch(0.88 0.008 85);
-  --ring: oklch(0.5 0.1 190);
-  --primary: oklch(0.42 0.085 190);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.01 190);
-  --secondary-foreground: oklch(0.3 0.06 190);
-  --accent: oklch(0.94 0.02 190);
-  --accent-foreground: oklch(0.28 0.06 190);
-  --success: oklch(0.45 0.11 150);
-  --success-bg: oklch(0.95 0.04 150);
-  --warning: oklch(0.48 0.11 70);
-  --warning-bg: oklch(0.96 0.05 85);
-  --danger: oklch(0.5 0.17 27);
-  --danger-bg: oklch(0.96 0.03 27);
-  --radius: 0.625rem;
+  --background: #f7f5ef;
+  --foreground: #1b1622;
+  --card: #fbfaf6;
+  --card-foreground: #1b1622;
+  --muted: #eeeae0;
+  --muted-foreground: #4a4357;
+  --border: #ddd6c8;
+  --input: #d3cbbb;
+  --ring: #5b3fd0;
+  --primary: #1b1622;
+  --primary-foreground: #d8f36a;
+  --secondary: #ebe5fb;
+  --secondary-foreground: #3b2a7a;
+  --accent: #efeafc;
+  --accent-foreground: #3b2a7a;
+  --success: #23704b;
+  --success-bg: #e3efe7;
+  --warning: #a3431f;
+  --warning-bg: #fbe9e1;
+  --danger: #b3261e;
+  --danger-bg: #f9e3e1;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: oklch(0.17 0.01 260);
-  --foreground: oklch(0.95 0.005 85);
-  --card: oklch(0.21 0.012 260);
-  --card-foreground: oklch(0.95 0.005 85);
-  --muted: oklch(0.25 0.012 260);
-  --muted-foreground: oklch(0.72 0.01 260);
-  --border: oklch(0.3 0.012 260);
-  --input: oklch(0.34 0.012 260);
-  --ring: oklch(0.7 0.1 190);
-  --primary: oklch(0.72 0.1 190);
-  --primary-foreground: oklch(0.17 0.02 260);
-  --secondary: oklch(0.27 0.02 190);
-  --secondary-foreground: oklch(0.9 0.03 190);
-  --accent: oklch(0.28 0.03 190);
-  --accent-foreground: oklch(0.92 0.03 190);
-  --success: oklch(0.75 0.13 150);
-  --success-bg: oklch(0.27 0.04 150);
-  --warning: oklch(0.8 0.12 80);
-  --warning-bg: oklch(0.28 0.04 80);
-  --danger: oklch(0.72 0.15 27);
-  --danger-bg: oklch(0.28 0.05 27);
+  --background: #1d1916;
+  --foreground: #f3ede2;
+  --card: #26211d;
+  --card-foreground: #f3ede2;
+  --muted: #312a25;
+  --muted-foreground: #c4b9aa;
+  --border: #3b332d;
+  --input: #4a4038;
+  --ring: #b8a4f7;
+  --primary: #d8f36a;
+  --primary-foreground: #1b1622;
+  --secondary: #2d2640;
+  --secondary-foreground: #ddd2ff;
+  --accent: #2c2540;
+  --accent-foreground: #e3daff;
+  --success: #9fe0bb;
+  --success-bg: #1d3227;
+  --warning: #ff9a7a;
+  --warning-bg: #3a251e;
+  --danger: #ff8a80;
+  --danger-bg: #3b2020;
 }
 
 @theme inline {
@@ -79,9 +83,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @layer base {
@@ -98,7 +102,14 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    /* Instrument Serif ships one weight: never synthesise bold when a utility asks for semibold. */
+    font-synthesis: none;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: #d8f36a;
+    color: #1b1622;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;

@@ -2,15 +2,16 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium [&_svg]:size-3", {
+// Status chips: readable sans (not tiny caps), a tinted fill and a hairline in the same hue.
+const badgeVariants = cva("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.8rem] font-medium leading-none [&_svg]:size-3.5", {
   variants: {
     variant: {
-      default: "border-transparent bg-secondary text-secondary-foreground",
-      outline: "text-foreground",
-      success: "border-transparent bg-success-bg text-success",
-      warning: "border-transparent bg-warning-bg text-warning",
-      danger: "border-transparent bg-danger-bg text-danger",
-      muted: "border-transparent bg-muted text-muted-foreground",
+      default: "border-secondary-foreground/15 bg-secondary text-secondary-foreground",
+      outline: "border-foreground/20 text-foreground",
+      success: "border-success/20 bg-success-bg text-success",
+      warning: "border-warning/20 bg-warning-bg text-warning",
+      danger: "border-danger/20 bg-danger-bg text-danger",
+      muted: "border-border bg-muted text-muted-foreground",
     },
   },
   defaultVariants: { variant: "default" },
