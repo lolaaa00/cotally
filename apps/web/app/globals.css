@@ -2,13 +2,18 @@
 @import "tw-animate-css";
 @import "../src/design/cotally.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark styles never reach inside an ivory marketplace surface (.surface-ivory stays light in both themes). */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.surface-ivory, .surface-ivory *)));
 
 /* Design tokens. Ink + warm off-white + one accessible accent (deep teal). Contrast checked for WCAG AA. */
 /* Design system v2 ("More together. Less per person."). Variable names are unchanged so every existing
    component inherits the palette; values map onto the COTALLY tokens in src/design/cotally.css.
-   Light = warm ivory paper. Dark = warm "dusk paper" (the app stays ivory-led in both). All pairs pass WCAG AA. */
-:root {
+   Light = warm ivory paper. Dark = aubergine night; the marketplace (.surface-ivory) stays ivory in both.
+   All text pairs pass WCAG AA. */
+/* .surface-ivory re-declares the light tokens so the marketplace keeps its warm ivory canvas in dark mode too
+   (owner direction, 30 Nov 2026: ivory canvas, aubergine type, citrus and lilac as restrained accents). */
+:root,
+.surface-ivory {
   --background: #f7f5ef;
   --foreground: #1b1622;
   --card: #fbfaf6;
@@ -33,15 +38,17 @@
   --radius: 0.75rem;
 }
 
+/* Dark = aubergine night, the same family as the cinematic night sections, with ivory type.
+   Contrast (WCAG): foreground 15.8:1 on background, muted text 9.0:1 on cards. */
 .dark {
-  --background: #1d1916;
+  --background: #17121c;
   --foreground: #f3ede2;
-  --card: #26211d;
+  --card: #211b2d;
   --card-foreground: #f3ede2;
-  --muted: #312a25;
-  --muted-foreground: #c4b9aa;
-  --border: #3b332d;
-  --input: #4a4038;
+  --muted: #2a2236;
+  --muted-foreground: #c5bad3;
+  --border: #3a3049;
+  --input: #4c405f;
   --ring: #b8a4f7;
   --primary: #d8f36a;
   --primary-foreground: #1b1622;
@@ -50,11 +57,11 @@
   --accent: #2c2540;
   --accent-foreground: #e3daff;
   --success: #9fe0bb;
-  --success-bg: #1d3227;
+  --success-bg: #1b2f25;
   --warning: #ff9a7a;
-  --warning-bg: #3a251e;
+  --warning-bg: #3a2420;
   --danger: #ff8a80;
-  --danger-bg: #3b2020;
+  --danger-bg: #3b1f26;
 }
 
 @theme inline {

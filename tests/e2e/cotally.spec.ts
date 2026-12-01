@@ -359,3 +359,30 @@ test("hero headline is never stuck hidden; theme follows the system while the pa
   expect(await lineInsideMask(c)).toBe(true);
   await calm.close();
 });
+
+test("marketplace keeps its ivory canvas in dark mode; the rest of dark mode is aubergine", async ({ browser }) => {
+  const colours = async (page: Page) =>
+    page.evaluate(() => {
+      const surface = document.querySelector(".surface-ivory") as HTMLElement;
+      return {
+        body: getComputedStyle(document.body).backgroundColor,
+        surface: getComputedStyle(surface).backgroundColor,
+        heading: getComputedStyle(surface.querySelector("h1, h2")!).color,
+      };
+    });
+  const ivory = "rgb(247, 245, 239)";
+  const ink = "rgb(27, 22, 34)";
+
+  const dark = await browser.newContext({ colorScheme: "dark" });
+  const d = await dark.newPage();
+  await d.goto("/explore");
+  await expect(d.locator("html")).toHaveClass(/(^|\s)dark(\s|$)/);
+  expect(await colours(d)).toEqual({ body: "rgb(23, 18, 28)", surface: ivory, heading: ink });
+  await dark.close();
+
+  const light = await browser.newContext({ colorScheme: "light" });
+  const l = await light.newPage();
+  await l.goto("/explore");
+  expect(await colours(l)).toEqual({ body: ivory, surface: ivory, heading: ink });
+  await light.close();
+});

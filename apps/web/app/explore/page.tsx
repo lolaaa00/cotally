@@ -5,7 +5,8 @@ export const metadata: Metadata = { title: "Explore offers" };
 
 export default function ExplorePage() {
   return (
-    <div className="space-y-12 sm:space-y-16">
+    // The marketplace keeps its warm ivory canvas in both themes; the header and footer keep the site theme.
+    <div className="surface-ivory bleed page-surface space-y-12 sm:space-y-16">
       <header className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p className="t-label">Explore · Live on-chain offers</p>

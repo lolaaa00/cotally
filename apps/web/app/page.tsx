@@ -85,7 +85,8 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal aria-labelledby="offers" className="space-y-10">
+      {/* The marketplace keeps its warm ivory canvas in both themes. */}
+      <Reveal aria-labelledby="offers" className="surface-ivory bleed space-y-10 py-16 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel no="03">On COTALLY now</SectionLabel>

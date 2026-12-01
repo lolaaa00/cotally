@@ -4,8 +4,8 @@
  *
  * Two section tones alternate through every page:
  *   .tone-night  cinematic: night plum, glow, grain. Always dark.
- *   .tone-ivory  editorial: warm ivory paper. In dark mode it becomes "dusk paper", a warm low-light
- *                tone, so the rhythm survives without blinding the reader.
+ *   .tone-ivory  editorial: warm ivory paper. In dark mode it becomes an aubergine low-light paper.
+ *   .surface-ivory  the marketplace: warm ivory in both themes (see globals.css).
  * Light/dark still follows the system setting exactly as today (the .dark class on <html>).
  */
 
@@ -34,8 +34,8 @@
   --mint-deep: #23704b;
   --risk: #ff6b6b;
   --risk-deep: #b3261e;
-  --dusk-paper: #221d1a;
-  --dusk-paper-2: #2b2521;
+  --dusk-paper: #1c1623; /* ivory sections in dark mode: aubergine low light, matching the dark theme */
+  --dusk-paper-2: #251e31;
 
   /* Type */
   --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
@@ -69,6 +69,46 @@
   --fg-muted: var(--muted-foreground);
   --line: var(--border);
   --surface: var(--card);
+}
+
+/* ---------- Ivory marketplace surface ----------
+ * Warm ivory in both themes (globals.css re-declares the light tokens on .surface-ivory). The semantic
+ * tokens below are resolved on <body>, so they are declared again here to follow the ivory values.
+ */
+.cot .surface-ivory {
+  --fg: var(--foreground);
+  --fg-muted: var(--muted-foreground);
+  --line: var(--border);
+  --surface: var(--card);
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
+}
+/* Full-bleed band inside the page container (main is max 1240px with 1.25rem / 2rem side padding). */
+.cot .bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(1.25rem, calc((100vw - 1240px) / 2 + 1.25rem));
+}
+@media (min-width: 640px) {
+  .cot .bleed {
+    padding-inline: max(2rem, calc((100vw - 1240px) / 2 + 2rem));
+  }
+}
+/* A whole route on the ivory surface: also covers main's vertical padding and the gap above the footer. */
+.cot .page-surface {
+  margin-top: -2.5rem;
+  margin-bottom: -8.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 8.5rem;
+}
+@media (min-width: 640px) {
+  .cot .page-surface {
+    margin-top: -3.5rem;
+    margin-bottom: -9.5rem;
+    padding-top: 3.5rem;
+    padding-bottom: 9.5rem;
+  }
 }
 
 /* ---------- Section tones (semantic tokens) ---------- */
@@ -110,9 +150,9 @@
 .dark .cot.tone-ivory {
   --bg: var(--dusk-paper);
   --surface: var(--dusk-paper-2);
-  --surface-2: #352e29;
+  --surface-2: #2f2740;
   --fg: #f3ede2;
-  --fg-muted: #c4b9aa;
+  --fg-muted: #c5bad3;
   --line: rgb(243 237 226 / 0.12);
   --accent: var(--citrus);
   --accent-fg: var(--ink);
