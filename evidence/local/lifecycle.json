@@ -1,9 +1,9 @@
 {
   "environment": "local-hardhat (chain 31337, simulated clock)",
   "note": "Local simulation. Not evidence of QIE Testnet or Mainnet behaviour.",
-  "sourceCommit": "24316c36be751e37e616f15e27c92702ec05605c",
-  "startedAt": "2026-12-01T03:43:24.845Z",
-  "finishedAt": "2026-12-01T03:43:30.840Z",
+  "sourceCommit": "247f10d03970268174c85d71075a970939383b50",
+  "startedAt": "2026-12-01T14:28:32.197Z",
+  "finishedAt": "2026-12-01T14:28:37.011Z",
   "deployment": {
     "environment": "local",
     "chainId": 31337,
@@ -91,8 +91,8 @@
         }
       ]
     },
-    "sourceCommit": "24316c36be751e37e616f15e27c92702ec05605c",
-    "deployedAt": "2026-12-01T03:43:29.909Z"
+    "sourceCommit": "247f10d03970268174c85d71075a970939383b50",
+    "deployedAt": "2026-12-01T14:28:36.224Z"
   },
   "status": "PASS",
   "transactions": [
@@ -127,7 +127,7 @@
       "label": "T-01: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0x5dca5ce7def62390beb7e4fd332f8a889f9e0fea2b132f481425c5f06dc414f0",
+      "hash": "0x44ac2c0cf45dd0188f312f16225e2a6e9b80ae05ce08fe3700b2b509cde512ed",
       "blockNumber": "12",
       "status": "success",
       "gasUsed": "218472"
@@ -208,10 +208,10 @@
       "label": "T-02: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xf3067f7d13aae790bd921aa53f786eed6f98026522d17b2b63fca516065abe07",
+      "hash": "0x33460e6f9c9544e4b6bf8757b7f7a726a89dccf62384971f7bfd0a301723ec79",
       "blockNumber": "21",
       "status": "success",
-      "gasUsed": "175865"
+      "gasUsed": "175853"
     },
     {
       "label": "T-02: buyer A joins 1",
@@ -226,7 +226,7 @@
       "label": "T-02: buyer B joins 2",
       "functionName": "joinOrder",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0xd0a13a63345ebacacbfafd7b61bdd45e0b691c73d09a2d024f2e0ffadf5b4fec",
+      "hash": "0x6ab27bddf829e0fa73971edced5ac2dff2e84a45a74153e71bf05a14d41b5b4f",
       "blockNumber": "23",
       "status": "success",
       "gasUsed": "120971"
@@ -235,7 +235,7 @@
       "label": "T-03: createOrder",
       "functionName": "createOrder",
       "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-      "hash": "0xed43942345d5604179bd3d1b733652c0f5d18273ec8de2a7b58ace63c5c91564",
+      "hash": "0x43539aba5da3c07e91944dbe47bb7a1a1725094e7e005e3ae4766e5a6f54dfe8",
       "blockNumber": "24",
       "status": "success",
       "gasUsed": "175853"
@@ -244,7 +244,7 @@
       "label": "T-03: buyer C joins 2",
       "functionName": "joinOrder",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0xb68ab027eab966e48aaaa6e8b9bce1c7e15edbff0ca0eaec18c17468b3d21ff9",
+      "hash": "0x9c05e341402838dd9f84ef2850f0301a9a567f09300147ae8d56ceaa833057aa",
       "blockNumber": "25",
       "status": "success",
       "gasUsed": "138071"
@@ -253,7 +253,7 @@
       "label": "T-02: buyer A refund",
       "functionName": "claimRefund",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "hash": "0xe4724eef720807ff26e81e5bf8d1b045b7baceabb17bc87a7486d5f473169e84",
+      "hash": "0x646f54d414d5f587387dd7138c2aadb40d649b95083b4f1d699916ba2d425669",
       "blockNumber": "27",
       "status": "success",
       "gasUsed": "83721"
@@ -262,7 +262,7 @@
       "label": "T-02: buyer B refund",
       "functionName": "claimRefund",
       "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
-      "hash": "0x7d552d5474e7f3956908a6a3020627b7cb56272d129ce9e0c91cf167dd2fa450",
+      "hash": "0xc500169e24cefd721ac0b60e7fa7c79445c085eeabb8091f8035b1eb72664b64",
       "blockNumber": "28",
       "status": "success",
       "gasUsed": "66621"
@@ -271,7 +271,7 @@
       "label": "T-03: buyer C refund",
       "functionName": "claimRefund",
       "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "hash": "0x368615273d0a7742b98eba7e3ccb3daf56b74adab6531dfef8146ae199fe90bc",
+      "hash": "0x187cb3ca00664cd5ea7be604c94765656a05beccaae31f8d81029284c27ef90d",
       "blockNumber": "30",
       "status": "success",
       "gasUsed": "76328"

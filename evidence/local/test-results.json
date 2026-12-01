@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T03:46:28.442Z",
+  "generatedAt": "2026-12-01T14:32:05.844Z",
   "host": "darwin-x64 node v22.23.5",
-  "sourceCommit": "24316c36be751e37e616f15e27c92702ec05605c",
+  "sourceCommit": "247f10d03970268174c85d71075a970939383b50",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 62,
+      "durationSec": 55,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 33,
+      "durationSec": 53,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 48,
+      "durationSec": 24,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 36,
+      "durationSec": 31,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,9 +43,9 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 28,
+      "durationSec": 32,
       "counts": {
-        "vitestPassed": 68
+        "vitestPassed": 70
       }
     },
     {
@@ -53,7 +53,7 @@
       "command": "npm run test:integration",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 7,
+      "durationSec": 6,
       "counts": {
         "lifecycleChecksPassed": 27,
         "lifecycleChecks": 27,
@@ -73,16 +73,16 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 164,
+      "durationSec": 195,
       "counts": {
-        "playwrightPassed": 15
+        "playwrightPassed": 18
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-12-01T03:43:45.591Z",
-    "duration": 162749.201,
-    "expected": 15,
+    "startTime": "2026-12-01T14:28:52.016Z",
+    "duration": 193761.351,
+    "expected": 18,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

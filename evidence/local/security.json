@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T03:43:31.455Z",
+  "generatedAt": "2026-12-01T14:28:37.585Z",
   "tools": {
     "solhint": {
       "status": "PASS",
@@ -161,8 +161,8 @@
         "low": 0,
         "moderate": 3,
         "high": 7,
-        "critical": 0,
-        "total": 10
+        "critical": 1,
+        "total": 11
       },
       "productionDependencies": {
         "info": 0,
@@ -222,6 +222,15 @@
           "fixAvailable": true
         },
         {
+          "name": "cross-spawn",
+          "severity": "critical",
+          "isDirect": false,
+          "via": [
+            "cross-spawn: Command injection on Windows when spawning batch files"
+          ],
+          "fixAvailable": true
+        },
+        {
           "name": "glob",
           "severity": "moderate",
           "isDirect": false,
@@ -239,7 +248,7 @@
             "@nomicfoundation/hardhat-zod-utils",
             "zod"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         },
         {
           "name": "minimatch",
@@ -266,7 +275,7 @@
           "via": [
             "Zod can exhaust memory while validating oversized constrained collections"
           ],
-          "fixAvailable": true
+          "fixAvailable": false
         }
       ],
       "policy": "High/critical in production (shipped) dependencies block release. Dev-only tooling findings are listed in docs/security/FINDINGS.md with disposition."

@@ -1,10 +1,10 @@
 # COTALLY release report
 
-Generated 2026-12-01T03:47:48.131Z from `evidence/release-status.json` · commit `24316c36be751e37e616f15e27c92702ec05605c`
+Generated 2026-12-01T14:34:43.670Z from `evidence/release-status.json` · commit `247f10d03970268174c85d71075a970939383b50`
 
 **Overall:** BLOCKED · **Achieved gates:** LOCAL_READY, TESTNET_READY
 
-**Waived (not passed):** TESTNET_VERIFIED: owner waiver 2026-11-23; fork rehearsal PASS at 24316c36be751e37e616f15e27c92702ec05605c (docs/decisions/testnet-waiver.json)
+**Waived (not passed):** TESTNET_VERIFIED: owner waiver 2026-11-23; fork rehearsal PASS at 247f10d03970268174c85d71075a970939383b50 (docs/decisions/testnet-waiver.json)
 
 ## Checks
 
@@ -14,10 +14,10 @@ Generated 2026-12-01T03:47:48.131Z from `evidence/release-status.json` · commit
 | PASS | npm typecheck | exit 0 {} |
 | PASS | npm lint | exit 0 {} |
 | PASS | npm test:contracts | exit 0 {"nodeTestPassing":53} |
-| PASS | npm test:unit | exit 0 {"vitestPassed":68} |
+| PASS | npm test:unit | exit 0 {"vitestPassed":70} |
 | PASS | npm test:integration | exit 0 {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20} |
-| PASS | npm test:e2e | exit 0 {"playwrightPassed":15} |
-| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 24316c36be751e37e616f15e27c92702ec05605c; HEAD 24316c36be751e37e616f15e27c92702ec05605c; code changed since: none |
+| PASS | npm test:e2e | exit 0 {"playwrightPassed":18} |
+| PASS | Test evidence recorded for the current code (docs/evidence-only commits allowed) | tested 247f10d03970268174c85d71075a970939383b50; HEAD 247f10d03970268174c85d71075a970939383b50; code changed since: none |
 | PASS | Solhint |  |
 | PASS | Slither static analysis (no High/Medium in CotallyOrders) |  |
 | PASS | No high/critical advisories in shipped dependencies |  |
@@ -27,14 +27,14 @@ Generated 2026-12-01T03:47:48.131Z from `evidence/release-status.json` · commit
 | BLOCKED | Receipt-verified Testnet deployment | No authorised Testnet deployer key configured |
 | BLOCKED | Testnet success / failed-minimum / failed-acceptance / adversarial lifecycle |  |
 | BLOCKED | Explorer source verification (Testnet) |  |
-| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 24316c36be751e37e616f15e27c92702ec05605c |
+| PASS | Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result) | owner waiver 2026-11-23; fork rehearsal PASS at 247f10d03970268174c85d71075a970939383b50 |
 | BLOCKED | Read-only Mainnet preflight |  |
 | PASS | Authorised Mainnet deployment |  |
 | PASS | Mainnet source verification |  |
 | PASS | Real-value QUSDC canary (settlement + refund) |  |
 | PASS | Worker API deployed |  |
 | PASS | Public frontend deployed |  |
-| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46299437239 tested e23cf9f; code changed since: .gitignore, apps/api/src/app.ts, apps/api/src/env.ts |
+| NOT_RUN | GitHub Actions run completed successfully for the current code | recorded run https://github.com/lolaaa00/cotally/actions/runs/46646710135 tested 70706e8; code changed since: apps/web/app/order/page.tsx, apps/web/app/receipt/page.tsx, apps/web/src/components/dashboard.tsx |
 | PASS | README.md present |  |
 | PASS | ARCHITECTURE.md present |  |
 | PASS | SECURITY.md present |  |
@@ -45,14 +45,14 @@ Generated 2026-12-01T03:47:48.131Z from `evidence/release-status.json` · commit
 
 ## Local test counts
 
-- build: PASS (62s) {}
-- typecheck: PASS (33s) {}
-- lint: PASS (48s) {}
-- test:contracts: PASS (36s) {"nodeTestPassing":53}
-- test:unit: PASS (28s) {"vitestPassed":68}
-- test:integration: PASS (7s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
+- build: PASS (55s) {}
+- typecheck: PASS (53s) {}
+- lint: PASS (24s) {}
+- test:contracts: PASS (31s) {"nodeTestPassing":53}
+- test:unit: PASS (32s) {"vitestPassed":70}
+- test:integration: PASS (6s) {"lifecycleChecksPassed":27,"lifecycleChecks":27,"lifecycleTransactions":20}
 - test:security: PASS (14s) {}
-- test:e2e: PASS (164s) {"playwrightPassed":15}
+- test:e2e: PASS (195s) {"playwrightPassed":18}
 
 ## Blocked gates and continuation
 
