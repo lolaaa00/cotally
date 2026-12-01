@@ -234,6 +234,9 @@ test("failed minimum: buyer claims a full refund; dashboard lists the position",
   await expect(page.getByText("Full refund claimed.")).toBeVisible();
   await page.goto("/dashboard");
   await expect(page.getByTestId(`buyer-row-${id}`)).toContainText("Refund claimed");
+  // A failed order is never shown with a "provisional" price on the dashboard.
+  await expect(page.getByTestId(`buyer-row-${id}`)).toContainText("Not charged: full refund");
+  await expect(page.getByTestId(`buyer-row-${id}`)).not.toContainText("Provisional");
   // The status page reports the contract's live liabilities against the global cap.
   await page.goto("/status");
   const capacity = page.getByTestId("capacity-31337");

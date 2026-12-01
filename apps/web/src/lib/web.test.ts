@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
-import { activeTierLabel, capacityRoom, failureOutcomeText, isUncharged, lowestPrice } from "./utils";
+import { activeTierLabel, capacityRoom, failureOutcomeText, isUncharged, lowestPrice, sortForDiscovery } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -93,5 +93,22 @@ describe("global capacity", () => {
     expect(capacityRoom(200_000_000n, 200_000_000n)).toEqual({ room: 0n, usedPct: 100 });
     expect(capacityRoom(250_000_000n, 200_000_000n)).toEqual({ room: 0n, usedPct: 100 });
     expect(capacityRoom(5n, 0n)).toEqual({ room: 0n, usedPct: 100 });
+  });
+});
+
+describe("offer discovery order", () => {
+  it("lists joinable offers first, then awaiting, settled and failed; newest first within a group", () => {
+    const rows = [
+      { orderId: "1", status: "FAILED_MINIMUM" as const },
+      { orderId: "2", status: "OPEN" as const },
+      { orderId: "3", status: "ACCEPTED" as const },
+      { orderId: "4", status: "AWAITING_ACCEPTANCE" as const },
+      { orderId: "5", status: "OPEN" as const },
+      { orderId: "6", status: null },
+      { orderId: "7", status: "CANCELLED" as const },
+      { orderId: "10", status: "FAILED_ACCEPTANCE" as const },
+    ];
+    expect(sortForDiscovery(rows).map((r) => r.orderId)).toEqual(["6", "5", "2", "4", "3", "10", "1", "7"]);
+    expect(rows[0]!.orderId).toBe("1"); // the input is not mutated
   });
 });

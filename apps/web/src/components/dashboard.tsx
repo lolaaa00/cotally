@@ -10,7 +10,8 @@ import { useTxFlow } from "@/hooks/use-tx-flow";
 import { useNetworkStore } from "@/lib/store";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
 import { orderHref, receiptHref } from "@/lib/order-id";
-import { relativeTime } from "@/lib/utils";
+import { isUncharged, relativeTime } from "@/lib/utils";
+import { OrderTitle } from "./order-title";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { Alert } from "./ui/alert";
 import { Skeleton } from "./ui/skeleton";
@@ -42,14 +43,20 @@ function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: big
   return (
     <li className="grid gap-2 border-t border-border py-4 text-[0.95rem] first:border-0 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-center" data-testid={`buyer-row-${orderId}`}>
       <div className="space-y-1">
-        <Link className="font-medium hover:underline" href={orderHref(chainId, orderId)}>Order #{orderId.toString()}</Link>
+        <Link className="font-medium hover:underline" href={orderHref(chainId, orderId)}><OrderTitle orderId={orderId} offerHash={o.offerHash} /></Link>
         <div><StatusBadge status={o.status} /></div>
       </div>
       <div><span className="text-xs text-muted-foreground sm:hidden">Units </span><span className="tabular">{b.units}</span></div>
       <div><span className="text-xs text-muted-foreground">Deposited </span><Amount value={b.deposited} symbol={sym} /></div>
       <div>
-        <span className="text-xs text-muted-foreground">{o.accepted ? "Final price " : "Provisional "}</span>
-        <Amount value={o.currentPrice} />
+        {isUncharged(o.status) ? (
+          <span className="text-xs text-muted-foreground">Not charged: full refund</span>
+        ) : (
+          <>
+            <span className="text-xs text-muted-foreground">{o.accepted ? "Final price " : "Provisional "}</span>
+            <Amount value={o.currentPrice} />
+          </>
+        )}
       </div>
       <div className="flex flex-col items-start gap-1 sm:items-end">
         {claimable > 0n ? (
@@ -74,7 +81,7 @@ function MerchantRows({ chainId, ids }: { chainId: number; ids: bigint[] }) {
       {views.data?.map((o) => (
         <li key={o.orderId.toString()} className="grid gap-2 border-t border-border py-4 text-[0.95rem] first:border-0 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-center" data-testid={`merchant-row-${o.orderId}`}>
           <div className="space-y-1">
-            <Link href={orderHref(chainId, o.orderId)} className="font-medium hover:underline">Order #{o.orderId.toString()}</Link>
+            <Link href={orderHref(chainId, o.orderId)} className="font-medium hover:underline"><OrderTitle orderId={o.orderId} offerHash={o.offerHash} /></Link>
             <div><StatusBadge status={o.status} /></div>
           </div>
           <div className="tabular">{o.totalUnits} / {o.maxUnits} units <span className="text-xs text-muted-foreground">(min {o.minUnits})</span></div>
@@ -82,6 +89,7 @@ function MerchantRows({ chainId, ids }: { chainId: number; ids: bigint[] }) {
             {o.status === "AWAITING_ACCEPTANCE" ? <span className="text-xs text-warning">Accept {relativeTime(o.acceptanceDeadline)}</span> : null}
             {o.status === "OPEN" ? <span className="text-xs text-muted-foreground">Funding closes {relativeTime(o.fundingDeadline)}</span> : null}
             {o.accepted ? <span className="text-xs">{o.merchantClaimed ? "Withdrawn " : "Claimable "}<Amount value={o.merchantEntitlement} symbol={sym} /></span> : null}
+            {o.status === "FAILED_MINIMUM" || o.status === "FAILED_ACCEPTANCE" ? <span className="text-xs text-muted-foreground">Failed: buyers claim full refunds; no proceeds</span> : null}
           </div>
           <Link href={orderHref(chainId, o.orderId)} className="inline-flex h-9 items-center rounded-full border border-foreground/20 px-4 text-sm font-medium transition-colors hover:border-foreground/50">Manage</Link>
         </li>

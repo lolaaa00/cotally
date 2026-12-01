@@ -17,7 +17,7 @@ import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 import { Alert } from "./ui/alert";
 import { StatusBadge } from "./status-badge";
-import { lowestPrice, relativeTime } from "@/lib/utils";
+import { lowestPrice, relativeTime, sortForDiscovery } from "@/lib/utils";
 
 type Category = (typeof PRODUCT_TYPES)[number];
 
@@ -133,7 +133,8 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
     );
   }
   if (q.isError) return <Alert variant="danger" title="Could not load offers">Neither the COTALLY API nor the QIE RPC responded. Try again shortly, or check the status page.</Alert>;
-  const { rows, source, freshness, apiError } = q.data!;
+  const { source, freshness, apiError } = q.data!;
+  const rows = sortForDiscovery(q.data!.rows);
   const sym = tokenSymbol(viewChainId);
   return (
     <div className="space-y-8">

@@ -61,6 +61,25 @@ export function capacityRoom(liabilities: bigint, cap: bigint): { room: bigint; 
   return { room, usedPct };
 }
 
+/**
+ * Discovery order for offers: ones a buyer can still join first, then those awaiting the merchant, then
+ * settled, failed and cancelled ones. Within a group, newest (highest order ID) first. Unknown status is
+ * treated as joinable, since the offer page re-reads it from the contract.
+ */
+export function discoveryRank(status: StatusKey | null | undefined): number {
+  switch (status ?? "OPEN") {
+    case "OPEN": return 0;
+    case "AWAITING_ACCEPTANCE": return 1;
+    case "ACCEPTED": return 2;
+    case "FAILED_MINIMUM":
+    case "FAILED_ACCEPTANCE": return 3;
+    default: return 4;
+  }
+}
+export function sortForDiscovery<T extends { status: StatusKey | null; orderId: string }>(rows: readonly T[]): T[] {
+  return [...rows].sort((a, b) => discoveryRank(a.status) - discoveryRank(b.status) || Number(BigInt(b.orderId) - BigInt(a.orderId)));
+}
+
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {
   const diff = Number(unixSeconds) * 1000 - nowMs;
   const abs = Math.abs(diff);

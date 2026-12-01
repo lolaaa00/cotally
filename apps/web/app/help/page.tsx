@@ -40,7 +40,7 @@ export default function HelpPage() {
       <h2>7. What acceptance does <em>not</em> mean</h2>
       <p>Acceptance is a financial event. It does not prove that the product or service was delivered. Fulfilment is the merchant&apos;s off-chain responsibility, and v1 has no dispute process.</p>
       <h2>8. Verify it yourself</h2>
-      <p>Every order has a public <Link href="/explore">receipt page</Link> showing contract address, offer hash, totals, clearing price and transaction links. See also <Link href="/terms">terms &amp; limitations</Link> and <Link href="/status">network status</Link>.</p>
+      <p>Every order has a public receipt page showing the contract address, offer hash, totals, clearing price and transaction links. Open any order from <Link href="/explore">Explore</Link> and choose Receipt. See also <Link href="/terms">terms &amp; limitations</Link> and <Link href="/status">network status</Link>.</p>
     </Prose>
   );
 }
