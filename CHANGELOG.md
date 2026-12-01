@@ -2,6 +2,22 @@
 
 Notable changes. Dates are UTC. The full history is in git.
 
+## Unreleased (committed locally 30 Nov to 1 Dec 2026; not yet deployed)
+
+The contract, its address, the payment token, the caps and all pricing and settlement logic are unchanged. These are web, API and tooling changes.
+
+- **Marketplace colour.** Explore and the home "Live offers" band keep a warm ivory canvas in both themes (`.surface-ivory`). The dark theme moves from brown to aubergine, matching the night sections; text contrast 15.8:1, muted text 9.0:1.
+- **Offer cards state the real outcome.** Joinable offers are listed first. Cards show the lowest price while open, the price if accepted, the final price once accepted (same tier rule as the contract), "Not charged" for failed orders, and never say a sold-out order is still funding. Merchant names appear only from hash-verified descriptions.
+- **Order page and checkout.** Failed orders are never shown with a current or provisional price. Checkout states what happens if the order fails, with the real minimum and both deadlines. The acceptance deadline is shown as a date while awaiting the merchant.
+- **Dashboard.** Verified titles, "Not charged" for failed orders, merchant rows for failed orders, labelled columns.
+- **Status page.** Live capacity: owed across all orders, the 200 QUSDC cap and the room left, contract holdings and backing.
+- **Help and terms** explain the 50 and 200 QUSDC caps, shared capacity and unclaimed entitlements (F-12, F-14).
+- **Accessibility and layout.** Zero axe violations (WCAG 2.0 to 2.2 A/AA) on every route in both themes; valid description lists; readable token symbols on primary buttons; wallet button name; header fits from 375 to 1440 px (it overflowed tablets by 157 px).
+- **Resilience.** Content is visible without JavaScript; above-the-fold text reveals on load; the theme follows system changes live.
+- **API.** `GET /merchants/:wallet` answers `200 { data: null }` when there is no profile instead of 404.
+- **Deployment.** The production CSP lists exact RPC and API origins (`scripts/lib/csp.mjs`) instead of `*.qie.digital` and `*.workers.dev`.
+- **Copy.** No em dashes in the UI; accurate pricing-check and release-gate wording; privacy note on merchant images.
+
 ## 2026-11-29: Mainnet canary, public checkout
 
 - Team-operated Mainnet canary with real QUSDC passed: accepted order with rebates, failed-minimum and failed-acceptance refunds, 17 transactions, exact reconciliation (`evidence/mainnet/canary.json`).

@@ -9,10 +9,11 @@ Run everything locally with `npm run test:all` (macOS, Linux or Windows; no acco
 | Pricing engine and shared code | `npm test -w packages/shared` | Every quantity evaluated; cliffs, loss ranges, capacity; corrections are contract-valid, cliff-free and above the profit floor (400-case property test, mutation-checked); canonical JSON and offer hash; bigint money | 26 passing |
 | Chain package | `npm test -w packages/chain` | Network identities; manifests never claim fake deployments; event decoding | 4 passing |
 | API and indexer (workerd + D1) | `npm test -w apps/api` | Config fail-fast; sign-in replay, expiry, signer, chain, origin and subject checks; receipt-proven linking; checkpointing, idempotent rescans, reorg rewind, RPC failure handling; rate limiting | 20 passing |
-| Web unit | `npm test -w apps/web` | URL parsing, error mapping, fail-closed Mainnet configuration | 5 passing |
+| Web unit | `npm test -w apps/web` | URL parsing, error mapping, fail-closed Mainnet configuration; display rules for offer cards, failure outcomes, tier labels, discovery order and capacity | 18 passing |
 | Local lifecycle | `npm run test:integration` | Success, failed minimum, failed acceptance and 14 rejected attacks on a local node, with exact balance reconciliation | 27/27 checks, 20 transactions ([`lifecycle.json`](evidence/local/lifecycle.json)) |
-| Browser (Playwright) | `npm run test:e2e` | Every route; wallet missing or rejected; merchant create with the pricing check and correction; price ladder; wrong network; exact approval; rejected and successful join; insufficient balance; refresh; accept, withdraw, rebate, refund; receipt conservation; API outage; tampered description; 320 / 360 px; keyboard | 13 passing |
-| Security | `npm run test:security` | Solhint (0 warnings); Slither (no High or Medium; 2 Low timestamp findings by design); npm audit of shipped dependencies | PASS |
+| Browser (Playwright) | `npm run test:e2e` | Every route; wallet missing or rejected; merchant create with the pricing check and correction; price ladder; wrong network; exact approval; rejected and successful join; insufficient balance; refresh; accept, withdraw, rebate, refund; receipt conservation; API outage; tampered description; failed-order labels; capacity on `/status`; 320 / 360 / 768 / 1024 px; keyboard; content without JavaScript; live theme switch; ivory marketplace in dark mode; readable claim button | 15 passing |
+| Security | `npm run test:security` | Solhint (0 warnings); Slither (no High or Medium; 2 Low timestamp findings by design); npm audit of shipped dependencies. Slither needs `solc` 0.8.28 on `PATH` (solc-select); without it the gate fails rather than passing | PASS |
+| Production CSP | `node --test scripts/lib/csp.test.mjs` | `connect-src` lists only exact https origins; refuses http and malformed URLs; changes only that directive in `_headers` (not part of `npm test`) | 5 passing |
 | Mainnet fork (local anvil, real QUSDC state) | `npm run rehearse:mainnet-fork` | Full lifecycle against real QUSDC; a real vault-role burn then refused deposits; proposed caps enforced; deployed bytecode equals the build | 30/30 ([`fork-rehearsal.json`](evidence/mainnet/fork-rehearsal.json)) |
 
 ## Mainnet evidence (real transactions)
@@ -26,10 +27,15 @@ Run everything locally with `npm run test:all` (macOS, Linux or Windows; no acco
 
 GitHub Actions runs the quality checks on Ubuntu, Windows and macOS, the contract and security checks with Slither, the browser tests, and the release report: [Actions](https://github.com/lolaaa00/cotally/actions), [`evidence/ci/remote-ci.json`](evidence/ci/remote-ci.json).
 
+## Accessibility and layout
+
+Checked on 1 December 2026 with axe-core 4.14 (already installed through eslint-plugin-jsx-a11y) running WCAG 2.0, 2.1 and 2.2 A and AA rules inside Playwright against the local stack: every route in light and dark, the connected checkout, the claim journey and a failed order, plus horizontal overflow at 375, 768, 1024 and 1440 px. Result: no violations and no overflow after the fixes listed in the changelog. The audit script is not part of the repository or CI; the e2e suite keeps the overflow, contrast and no-JavaScript regressions covered.
+
 ## Not verified
 
 - **Real QIE Wallet extension.** Automated tests use an injected test wallet; the manual check in [`docs/testing/MANUAL_WALLET_CHECKLIST.md`](docs/testing/MANUAL_WALLET_CHECKLIST.md) has not been performed yet.
 - **Public QIE Testnet.** Waived by the owner on 23 November 2026 (faucet offline); the Mainnet-fork rehearsal replaced it ([`docs/decisions/testnet-waiver.json`](docs/decisions/testnet-waiver.json)).
+- **Real phones.** Layout is checked in emulated viewports only; iOS Safari and Android Chrome have not been checked on devices.
 - **Professional audit.** Not done; see [docs/security/EXTERNAL_REVIEW.md](docs/security/EXTERNAL_REVIEW.md) for the limited review that was.
 
 ## Problems found by testing
