@@ -16,7 +16,11 @@ The contract, its address, the payment token, the caps and all pricing and settl
 - **Resilience.** Content is visible without JavaScript; above-the-fold text reveals on load; the theme follows system changes live.
 - **API.** `GET /merchants/:wallet` answers `200 { data: null }` when there is no profile instead of 404.
 - **Deployment.** The production CSP lists exact RPC and API origins (`scripts/lib/csp.mjs`) instead of `*.qie.digital` and `*.workers.dev`.
-- **Copy.** No em dashes in the UI; accurate pricing-check and release-gate wording; privacy note on merchant images.
+- **Copy.** No em dashes in the UI; accurate pricing-check and release-gate wording; privacy note on merchant images; data-source messages in plain language.
+- **No layout shift.** Order and receipt pages wait briefly for the description (at most 1.5 s, so a slow API never hides the on-chain terms) behind full-height skeletons; the header keeps its width during hydration. Measured cumulative layout shift on the local build: order 0.228 / 0.551 and receipt 0.058 / 0.286 (375 / 1440 px) down to 0 at both widths.
+- **Faster hero.** Above-the-fold hero reveals run as CSS animations from first paint instead of waiting for hydration; headline fully visible in about 1.5 to 2 s instead of 3 to 5 s (local build, 4x CPU throttling).
+- **Transaction guidance.** Checkout shows the two wallet confirmations as steps; after a deposit the buyer sees what happens next with the order's real deadlines; the dashboard totals what can be claimed; keyboard focus moves to Deposit once approval lands.
+- **Wallet guidance.** Phones without a wallet are told to use a wallet app's built-in browser (no WalletConnect yet); the Testnet tip appears only on builds with Testnet.
 
 ## 2026-11-29: Mainnet canary, public checkout
 

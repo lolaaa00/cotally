@@ -6,6 +6,7 @@
 - One payment token per deployment: QUSDC on Mainnet. There is no native-QIE checkout.
 - A merchant can cancel only before the first deposit. No partial fulfilment, instalments or subscriptions.
 - A merchant cannot decline an order once funding has closed. Buyers get their refund only after the acceptance deadline passes (up to 7 days after funding closes). A `decline` needs a new contract version.
+- After a rebate or refund is claimed, its button disappears and keyboard focus is not moved to the confirmation message (the confirmation is announced through a live region).
 - Wallets: injected browser wallets only (QIE Wallet, MetaMask and others through EIP-6963). There is no WalletConnect, so on a phone the site must be opened inside a wallet's own browser.
 - The pricing check runs in the merchant's browser and is advisory. The contract settles whatever terms are signed.
 - Merchant names and profiles are self-described and unverified. QIE ID is not integrated yet.
