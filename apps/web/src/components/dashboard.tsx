@@ -46,7 +46,7 @@ function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: big
         <Link className="font-medium hover:underline" href={orderHref(chainId, orderId)}><OrderTitle orderId={orderId} offerHash={o.offerHash} /></Link>
         <div><StatusBadge status={o.status} /></div>
       </div>
-      <div><span className="text-xs text-muted-foreground sm:hidden">Units </span><span className="tabular">{b.units}</span></div>
+      <div><span className="text-xs text-muted-foreground">Units </span><span className="tabular">{b.units}</span></div>
       <div><span className="text-xs text-muted-foreground">Deposited </span><Amount value={b.deposited} symbol={sym} /></div>
       <div>
         {isUncharged(o.status) ? (

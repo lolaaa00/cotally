@@ -117,7 +117,8 @@ export function OrderPageClient() {
                   </p>
                   <p className="t-meta mt-2">{priceLabel.note}</p>
                 </div>
-                <div className="text-right">
+                {/* Usually wraps under the price (the note is long): keep label and value on one left edge. */}
+                <div>
                   <p className="t-label">Funded</p>
                   <p className="mt-2 whitespace-nowrap text-2xl font-medium tabular" data-testid="funded-units">{o.totalUnits} / {o.maxUnits}</p>
                 </div>

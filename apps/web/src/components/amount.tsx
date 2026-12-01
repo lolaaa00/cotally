@@ -6,7 +6,7 @@ export function Amount({ value, symbol, className, decimals = 6 }: { value: bigi
   return (
     <span className={cn("tabular whitespace-nowrap", className)} title={`${value.toString()} base units`} data-base-units={value.toString()}>
       {formatTokenAmount(value, decimals)}
-      {symbol ? <span className="ml-1 text-muted-foreground">{symbol}</span> : null}
+      {symbol ? <span className="ml-1 text-muted-foreground" data-symbol>{symbol}</span> : null}
     </span>
   );
 }

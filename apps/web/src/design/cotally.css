@@ -71,6 +71,13 @@
   --surface: var(--card);
 }
 
+/* A token symbol inside a primary button or link follows the control's text colour: its default muted grey is
+ * unreadable on the dark (light theme) or citrus (dark theme) primary fill. Unlayered, so it beats the utility. */
+.cot .bg-primary [data-symbol] {
+  color: inherit;
+  opacity: 0.8;
+}
+
 /* ---------- Ivory marketplace surface ----------
  * Warm ivory in both themes (globals.css re-declares the light tokens on .surface-ivory). The semantic
  * tokens below are resolved on <body>, so they are declared again here to follow the ivory values.

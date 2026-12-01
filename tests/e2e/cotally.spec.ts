@@ -192,6 +192,9 @@ test("merchant accepts after funding closes and withdraws; buyers claim rebates;
   await openOrder(buyer, createdOrderId);
   await connect(buyer);
   await expect(buyer.getByTestId("claimable-rebate")).toHaveText(/^30\.00\s*mQUSDC$/);
+  // The token symbol inside the primary claim button uses the button's own text colour (readable), not muted grey.
+  const symbolColour = await buyer.getByTestId("claim-rebate").evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b.querySelector("[data-symbol]")!).color]);
+  expect(symbolColour[1]).toBe(symbolColour[0]);
   await buyer.getByTestId("claim-rebate").click();
   await expect(buyer.getByText("Rebate transferred to your wallet")).toBeVisible();
   await expect(buyer.getByText("Rebate claimed.")).toBeVisible();
