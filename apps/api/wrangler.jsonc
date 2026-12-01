@@ -51,6 +51,7 @@
         "COTALLY_CONTRACT_ADDRESS": "",
         "COTALLY_DEPLOYMENT_BLOCK": "0",
         "ALLOWED_FRONTEND_ORIGIN": "https://cotally.pages.dev",
+        "READONLY_FRONTEND_ORIGINS": "https://preview.cotally.pages.dev",
         "INDEXER_BLOCK_BATCH_SIZE": "2000",
         "INDEXER_CONFIRMATIONS": "2",
         "INDEXER_MAX_RECEIPTS": "20",

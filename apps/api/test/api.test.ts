@@ -66,6 +66,48 @@ describe("configuration", () => {
     const cfg = loadConfig({ ...e, RATE_LIMIT_SALT: "super-secret" });
     expect(cfg.indexerEnabled).toBe(true);
   });
+
+  it("accepts only exact https read-only origins", () => {
+    expect(loadConfig({ ...e, READONLY_FRONTEND_ORIGINS: "https://preview.cotally.test" }).readOnlyOrigins).toEqual(["https://preview.cotally.test"]);
+    expect(loadConfig(e).readOnlyOrigins).toEqual([]);
+    for (const bad of ["*", "https://*.pages.dev", "http://preview.cotally.test", "https://preview.cotally.test/", "https://preview.cotally.test/path"]) {
+      expect(() => loadConfig({ ...e, READONLY_FRONTEND_ORIGINS: bad }), bad).toThrow(/READONLY_FRONTEND_ORIGINS|readOnlyOrigins/);
+    }
+  });
+});
+
+describe("read-only preview origin", () => {
+  const PREVIEW = "https://preview.cotally.test";
+  const withPreview = { ...e, READONLY_FRONTEND_ORIGINS: PREVIEW } as Bindings;
+  const send = (method: string, path: string, headers: Record<string, string>, body?: string) =>
+    app().fetch(new Request(`https://api.cotally.test/api/v1${path}`, { method, headers: { "cf-connecting-ip": `ip-${Math.random()}`, ...headers }, body }), withPreview);
+
+  it("gets CORS for GET and GET preflights", async () => {
+    const get = await send("GET", "/health", { origin: PREVIEW });
+    expect(get.headers.get("access-control-allow-origin")).toBe(PREVIEW);
+    const pre = await send("OPTIONS", "/offers?chainId=1983", { origin: PREVIEW, "access-control-request-method": "GET", "access-control-request-headers": "content-type" });
+    expect(pre.headers.get("access-control-allow-origin")).toBe(PREVIEW);
+  });
+
+  it("cannot write: no CORS for write preflights and writeGuard refuses the origin", async () => {
+    for (const m of ["POST", "PUT"]) {
+      const pre = await send("OPTIONS", "/auth/challenge", { origin: PREVIEW, "access-control-request-method": m, "access-control-request-headers": "content-type" });
+      expect(pre.headers.get("access-control-allow-origin")).toBeNull();
+    }
+    const post = await send("POST", "/auth/challenge", { origin: PREVIEW, "content-type": "application/json" }, JSON.stringify({ address: merchantAcct.address, chainId: 1983, action: "offer.metadata.submit", subject: "x" }));
+    expect(post.status).toBe(403);
+    expect(((await post.json()) as { error: { code: string } }).error.code).toBe("FORBIDDEN_ORIGIN");
+    expect(post.headers.get("access-control-allow-origin")).toBeNull();
+  });
+
+  it("leaves full origins unchanged and rejects other origins", async () => {
+    expect((await send("GET", "/health", { origin: ORIGIN })).headers.get("access-control-allow-origin")).toBe(ORIGIN);
+    const pre = await send("OPTIONS", "/auth/challenge", { origin: ORIGIN, "access-control-request-method": "POST" });
+    expect(pre.headers.get("access-control-allow-origin")).toBe(ORIGIN);
+    for (const o of ["https://evil.example", "https://x.cotally.test", "https://preview.cotally.test.evil.example"]) {
+      expect((await send("GET", "/health", { origin: o })).headers.get("access-control-allow-origin")).toBeNull();
+    }
+  });
 });
 
 describe("health and status", () => {

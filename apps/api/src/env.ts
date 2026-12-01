@@ -8,6 +8,8 @@ export type Bindings = {
   COTALLY_CONTRACT_ADDRESS: string;
   COTALLY_DEPLOYMENT_BLOCK: string;
   ALLOWED_FRONTEND_ORIGIN: string;
+  /** Optional comma-separated exact https origins allowed to read (GET) only, e.g. a Pages preview. Never allowed to write. */
+  READONLY_FRONTEND_ORIGINS?: string;
   INDEXER_BLOCK_BATCH_SIZE?: string;
   INDEXER_CONFIRMATIONS?: string;
   INDEXER_MAX_RECEIPTS?: string;
@@ -24,6 +26,16 @@ const configSchema = z.object({
   contractAddress: addressOrEmpty,
   deploymentBlock: z.coerce.number().int().min(0),
   allowedOrigins: z.array(z.string().url()).min(1),
+  readOnlyOrigins: z.array(
+    z.string().url().refine((o) => {
+      try {
+        const u = new URL(o);
+        return u.protocol === "https:" && !o.includes("*") && u.origin === o;
+      } catch {
+        return false;
+      }
+    }, "READONLY_FRONTEND_ORIGINS entries must be exact https origins (no wildcard, path or trailing slash)"),
+  ),
   batchSize: z.coerce.number().int().min(10).max(10_000), // QIE RPC rejects ranges > 10,000 blocks (probed 2026-11-20)
   confirmations: z.coerce.number().int().min(0).max(1000),
   maxReceipts: z.coerce.number().int().min(1).max(25), // Workers Free: 50 subrequests per invocation
@@ -44,6 +56,7 @@ export function loadConfig(env: Bindings): Config {
     contractAddress: (env.COTALLY_CONTRACT_ADDRESS ?? "").trim(),
     deploymentBlock: env.COTALLY_DEPLOYMENT_BLOCK ?? "0",
     allowedOrigins: (env.ALLOWED_FRONTEND_ORIGIN ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    readOnlyOrigins: (env.READONLY_FRONTEND_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     batchSize: env.INDEXER_BLOCK_BATCH_SIZE ?? "2000",
     confirmations: env.INDEXER_CONFIRMATIONS ?? "2",
     maxReceipts: env.INDEXER_MAX_RECEIPTS ?? "20",

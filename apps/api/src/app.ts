@@ -66,7 +66,13 @@ export function createApp(deps: AppDeps = {}) {
   });
   app.use("*", (c, next) =>
     cors({
-      origin: (origin) => (c.var.cfg.allowedOrigins.includes(origin) ? origin : null),
+      // Full origins may read and write. Read-only origins (e.g. a Pages preview) get CORS for GET requests and their
+      // preflights only, so a browser on that origin cannot call write endpoints; writeGuard below also rejects them.
+      origin: (origin) => {
+        if (c.var.cfg.allowedOrigins.includes(origin)) return origin;
+        const method = c.req.method === "OPTIONS" ? (c.req.header("access-control-request-method") ?? "").toUpperCase() : c.req.method;
+        return c.var.cfg.readOnlyOrigins.includes(origin) && method === "GET" ? origin : null;
+      },
       allowMethods: ["GET", "POST", "PUT", "OPTIONS"],
       allowHeaders: ["content-type"],
       maxAge: 600,
