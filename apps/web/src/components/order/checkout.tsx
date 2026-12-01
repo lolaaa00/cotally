@@ -151,6 +151,8 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
           </div>
         ) : (
           <NetworkGuard chainId={o.chainId}>
+            <div className="space-y-2 rounded-[12px] border border-border px-3.5 py-3" data-testid="before-you-sign">
+            <p className="t-label">Before you sign</p>
             {b ? (
               <dl className="grid grid-cols-2 gap-2 text-xs">
                 <dt className="text-muted-foreground">Your {sym} balance</dt><dd className="text-right" data-testid="token-balance"><Amount value={b.tokenBalance} /></dd>
@@ -161,6 +163,7 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
             <div className="space-y-1 text-xs text-muted-foreground">
               <p className="flex flex-wrap items-center gap-1">You will sign for contract <AddressDisplay address={o.contract} chainId={o.chainId} label="COTALLY contract" /> on chain {o.chainId}</p>
               <p className="flex flex-wrap items-center gap-1">Token <AddressDisplay address={verified.token} chainId={o.chainId} label="token" /> ({verified.symbol})</p>
+            </div>
             </div>
             {insufficient ? <Alert variant="danger" title="Insufficient token balance">You need <Amount value={deposit} symbol={sym} /> but hold <Amount value={b!.tokenBalance} symbol={sym} />.{o.chainId !== 1990 ? " On Testnet, use the MockQUSDC faucet on the dashboard." : ""}</Alert> : null}
             {noGas ? <Alert variant="warning" title="No QIE for gas">Approvals and deposits need native QIE for fees.{o.chainId === 1983 ? " Get Testnet QIE from https://www.qie.digital/faucet." : ""}</Alert> : null}
@@ -187,14 +190,15 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
                 </li>
               </ol>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
+            {/* Stacked: the side column is too narrow for two pill buttons with their amounts side by side. */}
+            <div className="flex flex-col gap-2">
               {needsApproval ? (
                 <Button className="flex-1" disabled={Boolean(qtyError) || insufficient || busy || !ack || walletChain !== o.chainId} onClick={approve} data-testid="approve-button">
-                  1. Approve exactly {formatTokenAmount(deposit)} {sym}
+                  Approve exactly {formatTokenAmount(deposit)} {sym}
                 </Button>
               ) : null}
               <Button ref={joinRef} className="flex-1" disabled={Boolean(qtyError) || insufficient || needsApproval || busy || !ack || walletChain !== o.chainId} onClick={join} data-testid="join-button">
-                {needsApproval ? "2. " : ""}Deposit and join
+                Deposit and join
               </Button>
             </div>
             <TxStatus state={approveTx.state} chainId={o.chainId} successText="Approval confirmed. You can now deposit." onReset={approveTx.reset} onRecheck={approveTx.recheck} />

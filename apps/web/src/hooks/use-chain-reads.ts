@@ -182,5 +182,5 @@ export function useBuyers(chainId: number | undefined, orderIds: bigint[], accou
   const loaded = results.every((r) => r.data);
   const claimable = results.filter((r) => r.data && r.data.claimableRebate + r.data.claimableRefund > 0n);
   const total = claimable.reduce((sum, r) => sum + r.data!.claimableRebate + r.data!.claimableRefund, 0n);
-  return { loaded, total, ordersWithClaims: claimable.length };
+  return { loaded, total, ordersWithClaims: claimable.length, positions: results.map((r) => r.data) };
 }

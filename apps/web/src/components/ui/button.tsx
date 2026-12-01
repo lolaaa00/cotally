@@ -9,7 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.08)_inset] hover:shadow-[0_10px_28px_-12px_rgb(27_22_34/0.55)]",
+        // Disabled primary: a flat muted pill (faded citrus read as muddy olive on aubergine).
+        default: "bg-primary text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.08)_inset] hover:shadow-[0_10px_28px_-12px_rgb(27_22_34/0.55)] disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline: "border border-foreground/20 bg-transparent hover:border-foreground/45 hover:bg-card",
         ghost: "hover:bg-muted",

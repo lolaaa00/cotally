@@ -13,6 +13,7 @@ import { useNetworkStore } from "@/lib/store";
 import { readOrderView } from "@/hooks/use-chain-reads";
 import { useOfferMetadata } from "@/hooks/use-metadata";
 import { OfferImage } from "./brand/offer-image";
+import { SeatRing } from "./brand/seat-ring";
 import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 import { Alert } from "./ui/alert";
@@ -181,7 +182,8 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                       <div className="media-inner h-full w-full"><OfferImage category={cat} alt="" /></div>
                     ) : (
                       // No verified description indexed: a typographic plate, never stand-in imagery.
-                      <div className="media-inner flex h-full w-full items-end justify-between gap-4 bg-[radial-gradient(70%_60%_at_80%_10%,rgb(184_164_247/0.18),transparent_70%)] p-5 text-[#f7f5ef]">
+                      <div className="media-inner relative flex h-full w-full items-end justify-between gap-4 bg-[radial-gradient(70%_60%_at_80%_10%,rgb(184_164_247/0.18),transparent_70%)] p-5 text-[#f7f5ef]">
+                        {r.totalUnits != null ? <SeatRing funded={r.totalUnits} max={r.maxUnits} className="absolute right-6 top-6 size-[46%] max-h-36 max-w-36" /> : null}
                         <span className="font-display text-[5.5rem] leading-[0.8]">{r.orderId.padStart(2, "0")}</span>
                         <span className="pb-1 text-right font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-[#f7f5ef]/55">No verified<br />description</span>
                       </div>

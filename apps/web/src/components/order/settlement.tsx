@@ -8,7 +8,7 @@ import { useBuyer, type OrderView, type VerifiedDeployment } from "@/hooks/use-c
 import { useTxFlow } from "@/hooks/use-tx-flow";
 import { friendlyError } from "@/lib/errors";
 import { tokenSymbol } from "@/lib/config";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { Alert } from "../ui/alert";
@@ -53,6 +53,17 @@ export function BuyerPosition({ o, verified }: { o: OrderView; verified: Verifie
   const rebate = useAction(o, "claimRebate");
   const refund = useAction(o, "claimRefund");
   const sym = tokenSymbol(o.chainId);
+  // The claim button disappears once its claim lands: move keyboard focus to the confirmation, not the page top.
+  const resultRef = useRef<HTMLDivElement>(null);
+  const focusedFor = useRef<string | null>(null);
+  useEffect(() => {
+    const done = [rebate.tx.state, refund.tx.state].find((st) => st.phase === "confirmed");
+    const key = done ? (done.hash ?? "confirmed") : null;
+    if (key && focusedFor.current !== key && resultRef.current) {
+      focusedFor.current = key;
+      resultRef.current.focus();
+    }
+  });
   if (!address) return null;
   const b = buyer.data;
   if (!b) return null;
@@ -97,8 +108,10 @@ export function BuyerPosition({ o, verified }: { o: OrderView; verified: Verifie
         ) : null}
         {rebate.pre ? <Alert variant="warning" live>{rebate.pre}</Alert> : null}
         {refund.pre ? <Alert variant="warning" live>{refund.pre}</Alert> : null}
-        <TxStatus state={rebate.tx.state} chainId={o.chainId} successText="Rebate transferred to your wallet." onReset={rebate.tx.reset} onRecheck={rebate.tx.recheck} />
-        <TxStatus state={refund.tx.state} chainId={o.chainId} successText="Refund transferred to your wallet." onReset={refund.tx.reset} onRecheck={refund.tx.recheck} />
+        <div ref={resultRef} tabIndex={-1} className="space-y-3 outline-none" data-testid="claim-result">
+          <TxStatus state={rebate.tx.state} chainId={o.chainId} successText="Rebate transferred to your wallet." onReset={rebate.tx.reset} onRecheck={rebate.tx.recheck} />
+          <TxStatus state={refund.tx.state} chainId={o.chainId} successText="Refund transferred to your wallet." onReset={refund.tx.reset} onRecheck={refund.tx.recheck} />
+        </div>
       </CardContent>
     </Card>
   );

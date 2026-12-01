@@ -117,8 +117,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByTestId("integrity-verified")).toBeVisible();
   await expect(page.getByTestId("tier-table")).toContainText("90.00");
   // The merchant's name comes from the hash-verified description and is labelled as self-described.
-  await expect(page.getByText("Reentrancy Lab")).toBeVisible();
+  await expect(page.getByText("Reentrancy Lab", { exact: true })).toBeVisible();
   await expect(page.getByText("Given by the merchant, not an identity check.")).toBeVisible();
+  await expect(page.getByTestId("sold-by")).toContainText("Sold by Reentrancy Lab (name given by the merchant");
   await connect(page);
   await expect(page.getByText("Wrong network")).toBeVisible();
   await page.getByTestId("switch-network").click();
@@ -248,10 +249,14 @@ test("failed minimum: buyer claims a full refund; dashboard lists the position",
   // The dashboard summarises what is waiting to be claimed.
   await page.goto("/dashboard");
   await expect(page.getByTestId("claim-summary")).toContainText(/You have 50\.00\s*mQUSDC to claim/);
+  await expect(page.getByTestId("tile-joined")).toBeVisible();
+  await expect(page.getByTestId(`buyer-row-${id}`)).toContainText(/Claim 50\.00\s*mQUSDC/);
   await openOrder(page, id);
   await expect(page.getByTestId("claimable-refund")).toHaveText(/^50\.00\s*mQUSDC$/);
   await page.getByTestId("claim-refund").click();
   await expect(page.getByText("Refund transferred to your wallet")).toBeVisible();
+  // The claim button is gone: keyboard focus lands on the confirmation instead of the top of the page.
+  await expect(page.getByTestId("claim-result")).toBeFocused();
   await expect(page.getByText("Full refund claimed.")).toBeVisible();
   await page.goto("/dashboard");
   await expect(page.getByTestId(`buyer-row-${id}`)).toContainText("Refund claimed");

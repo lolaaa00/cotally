@@ -8,7 +8,7 @@ import { useOrder, useVerifiedDeployment } from "@/hooks/use-chain-reads";
 import { useMetadataSettled, useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, receiptHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
-import { formatDateTime, isUncharged, relativeTime, unitCount } from "@/lib/utils";
+import { formatDateTime, isUncharged, relativeTime, shortAddress, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
 import { Card, CardContent } from "../ui/card";
 import { Button, buttonVariants } from "../ui/button";
@@ -89,6 +89,14 @@ export function OrderPageClient() {
         <div className={media ? "lg:col-span-7" : "lg:col-span-12"}>
           <p className="t-label">{dep.label} · Order #{o.orderId.toString()}</p>
           <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.02em]" data-testid="order-title">{title}</h1>
+          <p className="mt-3 t-meta" data-testid="sold-by">
+            Sold by{" "}
+            {media?.merchantDisplayName ? (
+              <><strong>{media.merchantDisplayName}</strong> (name given by the merchant, not an identity check)</>
+            ) : (
+              <>merchant wallet <span className="font-mono">{shortAddress(o.merchant)}</span></>
+            )}
+          </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <StatusBadge status={liveStatus} />
             <span className="t-meta">Read from the contract at block <span className="tabular">{o.readAtBlock.toString()}</span></span>

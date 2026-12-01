@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { OfferList } from "@/components/offer-list";
 import { Alert } from "@/components/ui/alert";
-import { NetworkFacts } from "@/components/network-facts";
 import { HomeHero } from "@/components/home/home-hero";
 import { Reveal } from "@/components/home/reveal";
 
@@ -99,10 +98,13 @@ export default function Home() {
         <OfferList limit={6} compact />
       </Reveal>
 
-      <Reveal className="grid gap-10 lg:grid-cols-2" aria-label="Networks and limitations">
-        <NetworkFacts />
-        <div className="min-w-0 space-y-4">
+      {/* Limits stated plainly on the home page; network and token diagnostics live on /status. */}
+      <Reveal className="grid gap-10 lg:grid-cols-12" aria-label="Limitations">
+        <div className="lg:col-span-4">
           <h2 className="flex items-center gap-2.5 font-display text-[1.75rem] leading-tight"><ShieldCheck className="size-5" aria-hidden /> What COTALLY does not do</h2>
+          <p className="mt-3 text-muted-foreground">Contract addresses, tokens and live checks are on the <Link href="/status" className="underline underline-offset-4">status page</Link>.</p>
+        </div>
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <Alert variant="warning" title="Payment rules, not delivery guarantees">
             Merchant acceptance finalises the <em>financial</em> order only. COTALLY has no shipping oracle or dispute process: it cannot force a merchant to deliver after
             claiming proceeds. Only buy from merchants whose off-chain fulfilment you trust.
