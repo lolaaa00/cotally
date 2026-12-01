@@ -21,6 +21,12 @@ The contract, its address, the payment token, the caps and all pricing and settl
 - **Faster hero.** Above-the-fold hero reveals run as CSS animations from first paint instead of waiting for hydration; headline fully visible in about 1.5 to 2 s instead of 3 to 5 s (local build, 4x CPU throttling).
 - **Transaction guidance.** Checkout shows the two wallet confirmations as steps; after a deposit the buyer sees what happens next with the order's real deadlines; the dashboard totals what can be claimed; keyboard focus moves to Deposit once approval lands.
 - **Wallet guidance.** Phones without a wallet are told to use a wallet app's built-in browser (no WalletConnect yet); the Testnet tip appears only on builds with Testnet.
+- **Dashboard redesign.** Summary tiles (orders joined, held in open orders, offers created, proceeds to withdraw); each order is a card with its funding bar and minimum, price, status-aware deadline and one primary action (Claim, View order, Review and accept, Withdraw proceeds).
+- **Checkout refinement.** Action buttons stacked so they never overflow the side column; disabled primary buttons are a muted pill instead of faded citrus; balances and contract details grouped under "Before you sign".
+- **Marketplace plates.** Orders without a verified description show a seat ring of their funded units instead of a bare number.
+- **Merchant presentation.** "Sold by" under the order title (hash-verified merchant name, labelled as given by the merchant, or the short merchant wallet).
+- **Home.** Network and token diagnostics moved to the status page.
+- **Claims.** Keyboard focus moves to the confirmation after a rebate or refund claim.
 
 ## 2026-11-29: Mainnet canary, public checkout
 
