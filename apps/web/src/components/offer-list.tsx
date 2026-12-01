@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { usePublicClient } from "wagmi";
 import { ArrowRight, Database, Link2 } from "lucide-react";
 import { cotallyOrdersAbi } from "@cotally/chain";
-import { formatTokenAmount, priceAtUnits, PRODUCT_TYPES, STATUS_KEYS, type StatusKey } from "@cotally/shared";
+import { formatTokenAmount, priceAtUnits, PRODUCT_TYPES, STATUS_KEYS, type PriceTier, type StatusKey } from "@cotally/shared";
 import type { PublicClient } from "viem";
 import { apiFetch, type ApiOffer, type IndexerFreshness } from "@/lib/api";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
@@ -17,7 +17,7 @@ import { Badge } from "./ui/badge";
 import { Skeleton } from "./ui/skeleton";
 import { Alert } from "./ui/alert";
 import { StatusBadge } from "./status-badge";
-import { lowestPrice, relativeTime, sortForDiscovery } from "@/lib/utils";
+import { cardPriceLine, fundingLine, sortForDiscovery } from "@/lib/utils";
 
 type Category = (typeof PRODUCT_TYPES)[number];
 
@@ -37,7 +37,7 @@ type Row = {
   minUnits: number;
   maxUnits: number;
   baseUnitPrice: bigint;
-  bestPrice: bigint;
+  tiers: PriceTier[];
   fundingDeadline: number;
   productType: string | null;
   offerHash: `0x${string}` | null;
@@ -48,6 +48,19 @@ function MerchantName({ offerHash }: { offerHash: `0x${string}` }) {
   const m = useOfferMetadata(offerHash);
   const name = m.data?.status === "VERIFIED" ? m.data.metadata.merchantDisplayName : undefined;
   return name ? <p className="t-meta mt-1.5">Listed by {name} (name given by the merchant)</p> : null;
+}
+
+/** The status-specific price line under the deposit (open: lowest price; closed: the actual outcome). */
+function CardPriceNote({ id, line }: { id: string; line: ReturnType<typeof cardPriceLine> }) {
+  if (!line) return null;
+  const p = (v: bigint) => <strong className="tabular">{formatTokenAmount(v)}</strong>;
+  const text =
+    line.kind === "as-low-as" ? <>As low as {p(line.price)} with enough buyers</>
+    : line.kind === "if-accepted" ? <>Price if the merchant accepts: {p(line.price)}</>
+    : line.kind === "final" ? <>Final price {p(line.price)} for every unit</>
+    : line.kind === "not-charged" ? <>Not charged: every deposit is refundable</>
+    : <>Cancelled before anyone joined</>;
+  return <p className="t-meta mt-1" data-testid={`offer-price-${id}`} data-kind={line.kind}>{text}</p>;
 }
 
 type Result = { rows: Row[]; source: "indexer" | "chain"; freshness?: IndexerFreshness; apiError?: string };
@@ -66,7 +79,7 @@ async function fromChain(client: PublicClient, chainId: number, contract: `0x${s
     minUnits: v.minUnits,
     maxUnits: v.maxUnits,
     baseUnitPrice: v.baseUnitPrice,
-    bestPrice: lowestPrice(v.baseUnitPrice, v.tiers),
+    tiers: [...v.tiers],
     fundingDeadline: Number(v.fundingDeadline),
     productType: null,
     offerHash: null,
@@ -100,7 +113,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
               minUnits: o.minUnits,
               maxUnits: o.maxUnits,
               baseUnitPrice: BigInt(o.baseUnitPrice),
-              bestPrice: lowestPrice(BigInt(o.baseUnitPrice), o.tiers),
+              tiers: (o.tiers ?? []).map((t) => ({ thresholdUnits: t.thresholdUnits, pricePerUnit: BigInt(t.pricePerUnit) })),
               fundingDeadline: o.fundingDeadline,
               productType: o.integrity === "VERIFIED" ? o.productType : null,
               offerHash: o.integrity === "VERIFIED" ? (o.offerHash as `0x${string}`) : null,
@@ -186,7 +199,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                     <span className="font-display text-[1.6rem] leading-none tabular">{formatTokenAmount(r.baseUnitPrice)}</span>
                     <span className="t-meta">{sym} per unit</span>
                   </p>
-                  {r.bestPrice < r.baseUnitPrice && (r.status === "OPEN" || r.status === null) ? <p className="t-meta mt-1" data-testid={`offer-best-${r.orderId}`}>As low as <strong className="tabular">{formatTokenAmount(r.bestPrice)}</strong> with enough buyers</p> : null}
+                  <CardPriceNote id={r.orderId} line={cardPriceLine(r.status, r.baseUnitPrice, r.tiers, r.totalUnits)} />
                   {pct != null ? (
                     <div className="mt-4">
                       <div className="relative h-[3px] bg-border" role="progressbar" aria-valuenow={r.totalUnits!} aria-valuemin={0} aria-valuemax={r.maxUnits} aria-label="Units funded">
@@ -198,7 +211,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
                       </p>
                     </div>
                   ) : null}
-                  <p className="mt-2 t-meta">{((rel) => `${rel.startsWith("in ") ? "Funding closes" : "Funding closed"} ${rel}`)(relativeTime(r.fundingDeadline))}</p>
+                  <p className="mt-2 t-meta">{fundingLine(r.status, r.fundingDeadline, r.totalUnits != null && r.totalUnits >= r.maxUnits)}</p>
                 </Link>
               </li>
             );

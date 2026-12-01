@@ -142,7 +142,7 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByTestId("funded-units")).toHaveText("3 / 20");
   // Explore shows the lowest committed price for an open tiered order (100 -> 90 at 5 -> 81 at 10).
   await page.goto("/explore");
-  await expect(page.getByTestId(`offer-best-${createdOrderId}`)).toContainText("As low as 81.00");
+  await expect(page.getByTestId(`offer-price-${createdOrderId}`)).toContainText("As low as 81.00");
 });
 
 test("unfunded wallet sees insufficient balance and cannot sign", async ({ page }) => {

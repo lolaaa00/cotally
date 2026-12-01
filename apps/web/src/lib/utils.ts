@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { StatusKey } from "@cotally/shared";
+import { priceAtUnits, type PriceTier, type StatusKey } from "@cotally/shared";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -78,6 +78,49 @@ export function discoveryRank(status: StatusKey | null | undefined): number {
 }
 export function sortForDiscovery<T extends { status: StatusKey | null; orderId: string }>(rows: readonly T[]): T[] {
   return [...rows].sort((a, b) => discoveryRank(a.status) - discoveryRank(b.status) || Number(BigInt(b.orderId) - BigInt(a.orderId)));
+}
+
+/**
+ * The price line an offer card shows for its status, from the committed tiers (the same rule the contract
+ * uses to set the clearing price). Null when there is nothing honest to show (for example, units unknown).
+ */
+export type CardPriceLine =
+  | { kind: "as-low-as"; price: bigint }
+  | { kind: "if-accepted"; price: bigint }
+  | { kind: "final"; price: bigint }
+  | { kind: "not-charged" }
+  | { kind: "cancelled" };
+export function cardPriceLine(status: StatusKey | null, baseUnitPrice: bigint, tiers: readonly PriceTier[], totalUnits: number | null): CardPriceLine | null {
+  switch (status) {
+    case null:
+    case "OPEN": {
+      const low = lowestPrice(baseUnitPrice, tiers);
+      return low < baseUnitPrice ? { kind: "as-low-as", price: low } : null;
+    }
+    case "AWAITING_ACCEPTANCE":
+      return totalUnits == null ? null : { kind: "if-accepted", price: priceAtUnits(baseUnitPrice, tiers, totalUnits) };
+    case "ACCEPTED":
+      return totalUnits == null ? null : { kind: "final", price: priceAtUnits(baseUnitPrice, tiers, totalUnits) };
+    case "FAILED_MINIMUM":
+    case "FAILED_ACCEPTANCE":
+      return { kind: "not-charged" };
+    case "CANCELLED":
+      return { kind: "cancelled" };
+  }
+}
+
+/**
+ * The funding line on an offer card. Status wins over the clock: an order that sold out is closed even though
+ * its funding deadline is still ahead, and an order with unknown status falls back to the deadline.
+ */
+export function fundingLine(status: StatusKey | null, fundingDeadline: number, soldOut: boolean, nowMs = Date.now()): string {
+  const rel = relativeTime(fundingDeadline, nowMs);
+  const future = rel.startsWith("in ");
+  if (status === null) return future ? `Funding closes ${rel}` : `Funding closed ${rel}`;
+  if (status === "OPEN") return `Funding closes ${rel}`;
+  if (status === "CANCELLED") return "Cancelled by the merchant";
+  if (future) return soldOut ? "Sold out: funding closed early" : "Funding closed";
+  return `Funding closed ${rel}`;
 }
 
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
-import { activeTierLabel, capacityRoom, failureOutcomeText, isUncharged, lowestPrice, sortForDiscovery } from "./utils";
+import { activeTierLabel, capacityRoom, cardPriceLine, failureOutcomeText, fundingLine, isUncharged, lowestPrice, sortForDiscovery } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -110,5 +110,44 @@ describe("offer discovery order", () => {
     ];
     expect(sortForDiscovery(rows).map((r) => r.orderId)).toEqual(["6", "5", "2", "4", "3", "10", "1", "7"]);
     expect(rows[0]!.orderId).toBe("1"); // the input is not mutated
+  });
+});
+
+describe("offer card price line", () => {
+  const tiers = [{ thresholdUnits: 5, pricePerUnit: 90n }, { thresholdUnits: 10, pricePerUnit: 81n }];
+  it("open offers show the lowest committed price, or nothing without tiers", () => {
+    expect(cardPriceLine("OPEN", 100n, tiers, 3)).toEqual({ kind: "as-low-as", price: 81n });
+    expect(cardPriceLine(null, 100n, tiers, null)).toEqual({ kind: "as-low-as", price: 81n });
+    expect(cardPriceLine("OPEN", 100n, [], 3)).toBeNull();
+  });
+  it("closed offers show the price the contract settles at for the funded units", () => {
+    expect(cardPriceLine("AWAITING_ACCEPTANCE", 100n, tiers, 7)).toEqual({ kind: "if-accepted", price: 90n });
+    expect(cardPriceLine("ACCEPTED", 100n, tiers, 12)).toEqual({ kind: "final", price: 81n });
+    expect(cardPriceLine("ACCEPTED", 100n, tiers, 4)).toEqual({ kind: "final", price: 100n });
+    expect(cardPriceLine("ACCEPTED", 100n, tiers, null)).toBeNull();
+  });
+  it("failed and cancelled offers never show a price", () => {
+    expect(cardPriceLine("FAILED_MINIMUM", 100n, tiers, 1)).toEqual({ kind: "not-charged" });
+    expect(cardPriceLine("FAILED_ACCEPTANCE", 100n, tiers, 6)).toEqual({ kind: "not-charged" });
+    expect(cardPriceLine("CANCELLED", 100n, tiers, 0)).toEqual({ kind: "cancelled" });
+  });
+});
+
+describe("offer card funding line", () => {
+  const now = Date.UTC(2026, 11, 1, 12, 0, 0);
+  const inTwoHours = now / 1000 + 7200;
+  const twoHoursAgo = now / 1000 - 7200;
+  it("open offers count down to the deadline", () => {
+    expect(fundingLine("OPEN", inTwoHours, false, now)).toBe("Funding closes in 2 hours");
+  });
+  it("a sold-out or closed order never says funding closes in the future", () => {
+    expect(fundingLine("ACCEPTED", inTwoHours, true, now)).toBe("Sold out: funding closed early");
+    expect(fundingLine("AWAITING_ACCEPTANCE", inTwoHours, false, now)).toBe("Funding closed");
+    expect(fundingLine("FAILED_ACCEPTANCE", twoHoursAgo, false, now)).toBe("Funding closed 2 hours ago");
+    expect(fundingLine("CANCELLED", inTwoHours, false, now)).toBe("Cancelled by the merchant");
+  });
+  it("unknown status falls back to the deadline", () => {
+    expect(fundingLine(null, inTwoHours, false, now)).toBe("Funding closes in 2 hours");
+    expect(fundingLine(null, twoHoursAgo, false, now)).toBe("Funding closed 2 hours ago");
   });
 });
