@@ -74,6 +74,7 @@ export async function mainnetReadiness() {
   const review = await independentReview();
   if (review.state === "SIGNED_OFF") add("independent-review", true, review.detail);
   else if (review.state === "WAIVED") checks.push({ id: "independent-review", status: "WAIVED", detail: review.detail });
+  else if (review.state === "OWNER_ACCEPTED") checks.push({ id: "independent-review", status: "WAIVED", detail: review.detail });
   else add("independent-review", null, review.detail);
 
   const blocking = checks.filter((c) => c.status === "FAIL" || (c.status === "NOT_RUN" && ["independent-review", "exposure-caps", "deployer-gas-balance"].includes(c.id)));

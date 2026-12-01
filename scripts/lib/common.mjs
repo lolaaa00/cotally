@@ -165,7 +165,19 @@ export async function independentReview() {
     } catch {
       changed = ["(git diff failed)"];
     }
-    if (changed.length) return { state: "STALE", detail: `contract source, compiler config or dependencies changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
+    if (changed.length) {
+      // A post-review lockfile change the reviewer did not see can be accepted by the owner, in the owner's own words.
+      // It is bound to the exact lockfile bytes and to package-lock.json alone (contract source and compiler config
+      // must still be unchanged). It is reported as an owner acceptance, never as reviewer approval or a PASS.
+      if (changed.length === 1 && changed[0] === "package-lock.json") {
+        const lockSha = createHash("sha256").update(await readFile(r("package-lock.json"))).digest("hex");
+        const acc = (rv.postReviewChanges ?? []).find((x) => x.lockfileSha256 === lockSha);
+        const oa = acc?.ownerAcceptance ?? {};
+        if (acc && oa.ownerWords && oa.decidedAt)
+          return { state: "OWNER_ACCEPTED", detail: `limited external review (not an audit) signed off by ${rv.reviewer} at ${String(rv.reviewedCommit).slice(0, 7)}; later change to package-lock.json (${acc.summary}) was NOT reviewed and was accepted by the owner on ${oa.decidedAt}` };
+      }
+      return { state: "STALE", detail: `contract source, compiler config or dependencies changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
+    }
     const renewed = rv.renewal?.date && rv.renewal?.reviewerWords ? `, renewed ${rv.renewal.date}` : "";
     return { state: "SIGNED_OFF", detail: `${rv.kind ? "limited external review (not an audit), " : ""}signed off by ${rv.reviewer} on ${so.date}${renewed} at ${String(rv.reviewedCommit).slice(0, 7)}; source, compiler config and lockfile unchanged since` };
   }

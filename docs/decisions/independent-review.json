@@ -96,5 +96,34 @@
       ]
     },
     "scopeNote": "Renewal of the same limited, AI-assisted contract security review. It does not add new review work, does not reproduce test results, and is not a professional security audit. All original findings (IR-01 to IR-04), conditions and limitations remain applicable."
-  }
+  },
+  "postReviewChanges": [
+    {
+      "commit": "231d4a9b9e45fc3ce9edfe2909a157f1c2b78655",
+      "paths": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "summary": "ws pinned to 8.23.0 for GHSA-37g9-w4hg-h9qr; three nested ws@8.21.0 entries removed",
+      "lockfileSha256": "00521eba17b4187cf8f68608b5dfd3af34ddba8580f017994725adf1515829f8",
+      "reviewedByReviewer": false,
+      "reviewerNotice": {
+        "url": "https://github.com/lolaaa00/cotally/commit/231d4a9b9e45fc3ce9edfe2909a157f1c2b78655#commitcomment-212756329",
+        "postedAt": "2026-12-01T23:07:01Z",
+        "reply": "none"
+      },
+      "facts": [
+        "No change to packages/contracts/contracts, packages/contracts/hardhat.config.ts or packages/contracts/package.json.",
+        "ws reaches the contracts workspace only through test tooling (@nomicfoundation/hardhat-viem -> viem -> ws); that copy moved from 8.21.0 to 8.23.0.",
+        "The compiled CotallyOrders artifact was not rebuilt by the change (same file as the one matched against the on-chain runtime bytecode).",
+        "Full local gate and GitHub Actions run 46766563594 passed on 231d4a9."
+      ],
+      "ownerAcceptance": {
+        "decidedAt": "2026-12-02",
+        "decidedBy": "project owner, in chat",
+        "ownerWords": "[REDACTED: verbatim owner message withheld from the public repository; the original record is retained privately by the owner]",
+        "meaning": "Owner risk acceptance of an unreviewed lockfile change. It is not reviewer approval and does not extend the review scope."
+      }
+    }
+  ]
 }
