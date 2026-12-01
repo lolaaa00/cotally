@@ -4,11 +4,11 @@
   "url": "https://cotally-api-mainnet.ayoolarachi.workers.dev",
   "health": {
     "http": 200,
-    "body": "{\"data\":{\"environment\":\"production\",\"chainId\":1990,\"contractAddress\":\"0xeab448ffa95e1fded268488f2fc8d059baba71ca\",\"database\":\"ok\",\"rpc\":{\"ok\":true,\"chainId\":1990},\"time\":\"2026-11-28T17:13:43.445Z\"},\"error\":null}"
+    "body": "{\"data\":{\"environment\":\"production\",\"chainId\":1990,\"contractAddress\":\"0xeab448ffa95e1fded268488f2fc8d059baba71ca\",\"database\":\"ok\",\"rpc\":{\"ok\":true,\"chainId\":1990},\"time\":\"2026-12-01T18:26:51.878Z\"},\"error\":null}"
   },
   "d1": "cotally-mainnet",
   "contract": "0xEAB448Ffa95E1fdeD268488F2fc8d059BAbA71Ca",
-  "sourceCommit": "510b47a0e7e5983568930f30ba363f816070f627",
-  "deployedAt": "2026-11-28T17:13:43.226Z",
+  "sourceCommit": "515ad1538a9d93d62877180d3dc8367f227d0f7c",
+  "deployedAt": "2026-12-01T18:26:51.960Z",
   "note": "Set NEXT_PUBLIC_API_BASE_URL to this URL (no /api/v1 suffix) before deploying Pages."
 }

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T14:32:05.844Z",
+  "generatedAt": "2026-12-01T18:31:57.749Z",
   "host": "darwin-x64 node v22.23.5",
-  "sourceCommit": "247f10d03970268174c85d71075a970939383b50",
+  "sourceCommit": "515ad1538a9d93d62877180d3dc8367f227d0f7c",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 55,
+      "durationSec": 26,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 53,
+      "durationSec": 25,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 24,
+      "durationSec": 19,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 31,
+      "durationSec": 30,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,9 +43,9 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 32,
+      "durationSec": 17,
       "counts": {
-        "vitestPassed": 70
+        "vitestPassed": 74
       }
     },
     {
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 14,
+      "durationSec": 15,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 195,
+      "durationSec": 121,
       "counts": {
         "playwrightPassed": 18
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-12-01T14:28:52.016Z",
-    "duration": 193761.351,
+    "startTime": "2026-12-01T18:29:58.070Z",
+    "duration": 119607.13,
     "expected": 18,
     "skipped": 0,
     "unexpected": 0,
