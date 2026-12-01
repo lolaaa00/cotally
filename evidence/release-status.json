@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-11-30T18:07:38.065Z",
-  "sourceCommit": "be52270a9368c473d89f059878e9c51ecd90b187",
+  "generatedAt": "2026-12-01T03:47:48.131Z",
+  "sourceCommit": "24316c36be751e37e616f15e27c92702ec05605c",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -78,7 +78,7 @@
       "description": "npm test:unit",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "exit 0 {\"vitestPassed\":55}"
+      "detail": "exit 0 {\"vitestPassed\":68}"
     },
     {
       "id": "local.test:integration",
@@ -92,14 +92,14 @@
       "description": "npm test:e2e",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "exit 0 {\"playwrightPassed\":13}"
+      "detail": "exit 0 {\"playwrightPassed\":15}"
     },
     {
       "id": "local.results-current",
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 5e1980382299cc37a95b68493eb28ce7edb7d10a; HEAD be52270a9368c473d89f059878e9c51ecd90b187; code changed since: none"
+      "detail": "tested 24316c36be751e37e616f15e27c92702ec05605c; HEAD 24316c36be751e37e616f15e27c92702ec05605c; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -163,7 +163,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at be52270a9368c473d89f059878e9c51ecd90b187"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 24316c36be751e37e616f15e27c92702ec05605c"
     },
     {
       "id": "mainnet.readiness",
@@ -206,7 +206,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46299437239 tested e23cf9f; code changed since: .gitignore, apps/web/app/create/page.tsx, apps/web/app/dashboard/page.tsx"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46299437239 tested e23cf9f; code changed since: .gitignore, apps/api/src/app.ts, apps/api/src/env.ts"
     },
     {
       "id": "docs.README.md",
@@ -247,7 +247,7 @@
   "waivedGates": [
     {
       "gate": "TESTNET_VERIFIED",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at be52270a9368c473d89f059878e9c51ecd90b187",
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 24316c36be751e37e616f15e27c92702ec05605c",
       "record": "docs/decisions/testnet-waiver.json"
     }
   ]
