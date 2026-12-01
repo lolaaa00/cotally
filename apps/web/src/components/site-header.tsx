@@ -48,10 +48,10 @@ export function NetworkSelect() {
 
 function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
   return (
-    <Link href={href} aria-current={active ? "page" : undefined} className={cn("group relative px-3 py-2 text-[0.95rem] transition-colors", active ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
+    <Link href={href} aria-current={active ? "page" : undefined} className={cn("group relative whitespace-nowrap px-2.5 py-2 text-[0.95rem] transition-colors xl:px-3", active ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
       {label}
       {/* Underline draws on the "travel" curve; stays drawn for the current page. */}
-      <span aria-hidden className={cn("absolute inset-x-3 bottom-1 h-px origin-left bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]", active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+      <span aria-hidden className={cn("absolute inset-x-2.5 bottom-1 h-px xl:inset-x-3 origin-left bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]", active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
     </Link>
   );
 }
@@ -69,7 +69,7 @@ export function SiteHeader() {
           <BrandMark className="size-7 text-foreground sm:size-8" />
           COTALLY
         </Link>
-        <nav className="hidden items-center md:flex" aria-label="Main">
+        <nav className="hidden items-center lg:flex" aria-label="Main">
           {NAV.map((n) => (
             <NavLink key={n.href} href={n.href} label={n.label} active={pathname === n.href} />
           ))}
@@ -79,13 +79,13 @@ export function SiteHeader() {
             <NetworkSelect />
           </div>
           <WalletButton />
-          <button className="grid size-10 place-items-center rounded-full border border-foreground/15 transition-colors hover:border-foreground/40 md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button className="grid size-10 place-items-center rounded-full border border-foreground/15 transition-colors hover:border-foreground/40 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
       {open ? (
-        <nav className="border-t border-foreground/10 bg-background px-5 pb-8 pt-4 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-foreground/10 bg-background px-5 pb-8 pt-4 lg:hidden" aria-label="Mobile">
           <div className="mb-5 sm:hidden">
             <NetworkSelect />
           </div>

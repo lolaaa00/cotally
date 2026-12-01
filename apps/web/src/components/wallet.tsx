@@ -43,7 +43,7 @@ export function WalletButton() {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" size="sm" data-testid="wallet-connected" aria-label={`Wallet ${address}`}>
+          <Button variant="outline" size="sm" data-testid="wallet-connected" aria-label={`Wallet ${shortAddress(address)}${net ? "" : ", wrong network"}: open wallet details`} title={address}>
             <span className={`size-2 rounded-full ${net ? "bg-success" : "bg-warning"}`} aria-hidden />
             <span className="font-mono">{shortAddress(address)}</span>
           </Button>
@@ -68,7 +68,7 @@ export function WalletButton() {
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); setError(null); }}>
       <DialogTrigger asChild>
         <Button size="sm" data-testid="connect-wallet" aria-label="Connect wallet">
-          <Wallet /><span>Connect<span className="hidden min-[400px]:inline"> wallet</span></span>
+          <Wallet /><span>Connect<span className="hidden min-[400px]:inline lg:hidden xl:inline"> wallet</span></span>
         </Button>
       </DialogTrigger>
       <DialogContent title="Connect a wallet" description="Browser (injected) wallets detected on this device.">

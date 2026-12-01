@@ -114,17 +114,17 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
             {qtyError ?? `${remaining} of ${o.maxUnits} units remaining`}
           </p>
         </div>
-        <dl className="overflow-hidden rounded-[14px] border border-border">
-          <div className="flex items-end justify-between gap-3 bg-muted/60 px-4 py-4">
+        <div className="overflow-hidden rounded-[14px] border border-border">
+          <dl className="flex items-end justify-between gap-3 bg-muted/60 px-4 py-4">
             <dt className="t-label pb-1">Your deposit now</dt>
             <dd className="font-display text-[2.25rem] leading-none" data-testid="deposit-amount"><span key={String(deposit)} className="value-in"><Amount value={deposit} symbol={sym} className="[&>span]:ml-1.5 [&>span]:font-sans [&>span]:text-sm" /></span></dd>
-          </div>
-          <div className="divide-y divide-border px-4">
+          </dl>
+          <dl className="divide-y divide-border px-4">
             <div className="flex justify-between gap-3 py-2.5"><dt className="text-muted-foreground">Price if funding closed with your units</dt><dd><span key={String(priceIfClosedNow)} className="value-in"><Amount value={priceIfClosedNow} symbol={sym} /></span></dd></div>
             <div className="flex justify-between gap-3 py-2.5"><dt className="text-muted-foreground">Potential rebate (not guaranteed)</dt><dd data-testid="potential-rebate"><Amount value={potentialRebate} symbol={sym} /></dd></div>
-          </div>
+          </dl>
           {nt ? <p className="border-t border-border px-4 py-2.5 t-meta">Next step: <strong className="tabular">{nt.thresholdUnits}</strong> total units → <strong className="tabular">{formatTokenAmount(nt.pricePerUnit)} {sym}</strong> per unit.</p> : null}
-        </dl>
+        </div>
         <p className="t-meta" data-testid="failure-outcome">
           {failureOutcomeText(o.minUnits, formatDateTime(o.fundingDeadline).local, formatDateTime(o.acceptanceDeadline).local)}
         </p>
