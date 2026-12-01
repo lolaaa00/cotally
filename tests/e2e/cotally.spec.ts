@@ -29,10 +29,18 @@ test("landing page renders, routes work directly, no fake stats", async ({ page 
   await page.screenshot({ path: "tests/e2e/.artifacts/landing.png", fullPage: true });
 });
 
-test("wallet unavailable: read-only browsing and clear guidance", async ({ page }) => {
+test("wallet unavailable: read-only browsing and clear guidance", async ({ page, browser }) => {
   await page.goto("/");
   await page.getByTestId("connect-wallet").first().click();
   await expect(page.getByText("No browser wallet detected")).toBeVisible();
+  await expect(page.getByTestId("no-wallet")).toContainText("browser wallet extension");
+  // A phone cannot install an extension: it is told to use a wallet app's built-in browser instead.
+  const phone = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const p = await phone.newPage();
+  await p.goto("/");
+  await p.getByTestId("connect-wallet").first().click();
+  await expect(p.getByTestId("no-wallet")).toContainText("inside a wallet app's built-in browser");
+  await phone.close();
 });
 
 test("rejected connection request is reported without state change", async ({ page }) => {
@@ -127,10 +135,12 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   // The ladder previews the buyer's 3 units against the committed schedule (2 more after them reach 90).
   await expect(page.getByTestId("price-ladder")).toContainText("2 more units after yours lowers everyone's price to 90.00 mQUSDC");
   await page.screenshot({ path: "tests/e2e/.artifacts/checkout.png", fullPage: true });
+  await expect(page.getByTestId("join-steps")).toContainText("Approve (current step)");
   await page.getByTestId("risk-ack").check();
   await page.getByTestId("approve-button").click();
   await expect(page.getByText("Approval confirmed")).toBeVisible();
   await expect(page.getByTestId("allowance")).toHaveText("300.00");
+  await expect(page.getByTestId("join-steps")).toContainText("Approved (done)");
   // user cancels the deposit in the wallet
   await rejectNext(page, "eth_sendTransaction");
   await page.getByTestId("join-button").click();
@@ -140,6 +150,9 @@ test("buyer: wrong network, insufficient balance, exact approval, rejected join,
   await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
   await expect(page.getByTestId("position-units")).toHaveText("3");
   await expect(page.getByTestId("funded-units")).toHaveText("3 / 20");
+  // After depositing, the buyer is told what happens next, with the order's real deadlines.
+  await expect(page.getByTestId("next-steps")).toContainText("Funding closes");
+  await expect(page.getByTestId("next-steps")).toContainText("If at least 3 units are funded");
   // Explore shows the lowest committed price for an open tiered order (100 -> 90 at 5 -> 81 at 10).
   await page.goto("/explore");
   await expect(page.getByTestId(`offer-price-${createdOrderId}`)).toContainText("As low as 81.00");
@@ -231,6 +244,11 @@ test("failed minimum: buyer claims a full refund; dashboard lists the position",
   await expect(page.getByTestId("active-tier-label")).toHaveText("← where funding closed (not charged)");
   await expect(page.getByTestId("tier-table")).not.toContainText("provisional");
   await expect(page.getByTestId("price-ladder").locator("figcaption")).toContainText("no price is charged");
+  await expect(page.getByTestId("claimable-refund")).toHaveText(/^50\.00\s*mQUSDC$/);
+  // The dashboard summarises what is waiting to be claimed.
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("claim-summary")).toContainText(/You have 50\.00\s*mQUSDC to claim/);
+  await openOrder(page, id);
   await expect(page.getByTestId("claimable-refund")).toHaveText(/^50\.00\s*mQUSDC$/);
   await page.getByTestId("claim-refund").click();
   await expect(page.getByText("Refund transferred to your wallet")).toBeVisible();
@@ -391,4 +409,74 @@ test("marketplace keeps its ivory canvas in dark mode; the rest of dark mode is 
   await l.goto("/explore");
   expect(await colours(l)).toEqual({ body: ivory, surface: ivory, heading: ink });
   await light.close();
+});
+
+test("order page and receipt do not shift while the order and its description load", async ({ browser }) => {
+  // Real-world latency: the description arrives after the order (it needs the order's offer hash first).
+  const results: Record<string, number> = {};
+  for (const [path, label] of [[`/order?id=31337:${createdOrderId}`, "order"], [`/receipt?id=31337:${createdOrderId}`, "receipt"]] as const) {
+    for (const width of [375, 1440]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width < 800 ? 812 : 900 }, isMobile: width < 800 });
+      const page = await ctx.newPage();
+      await page.route("**/api/v1/metadata/**", async (route) => {
+        await new Promise((r) => setTimeout(r, 800));
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        (window as unknown as { __cls: number }).__cls = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __cls: number }).__cls += e.value;
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      await page.goto(path);
+      await expect(page.getByText(/Smart contract security workshop seat/).first()).toBeVisible();
+      await page.waitForTimeout(3000); // let every late read land
+      results[`${label}@${width}`] = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+      await ctx.close();
+    }
+  }
+  console.log("CLS", JSON.stringify(results));
+  for (const [k, v] of Object.entries(results)) expect(v, `cumulative layout shift on ${k}`).toBeLessThan(0.1);
+});
+
+test("a slow description service never hides the on-chain terms for long", async ({ page }) => {
+  // The order view waits for the description only up to a short cap, then shows the contract terms anyway.
+  await page.route("**/api/v1/metadata/**", async (route) => {
+    await new Promise((r) => setTimeout(r, 6000));
+    await route.continue().catch(() => {});
+  });
+  const started = Date.now();
+  await page.goto(`/order?id=31337:${createdOrderId}`);
+  await expect(page.getByTestId("tier-table")).toBeVisible({ timeout: 4500 });
+  expect(Date.now() - started).toBeLessThan(4500);
+});
+
+test("keyboard-only buyer can approve and deposit without losing their place", async ({ page }) => {
+  const t = chainTools();
+  const id = await t.createOrder({ min: 1, max: 5, base: 2n * USDC, tiers: [{ thresholdUnits: 3, pricePerUnit: USDC }] });
+  await installWallet(page, { rpcUrl: t.s.rpcUrl, account: ACCOUNTS.buyerB.address });
+  await openOrder(page, id);
+  await connect(page);
+  const qty = page.getByTestId("qty-input");
+  await qty.focus();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("1");
+  const tabTo = async (testId: string) => {
+    for (let i = 0; i < 25; i++) {
+      if (await page.evaluate((id) => document.activeElement?.getAttribute("data-testid") === id, testId)) return;
+      await page.keyboard.press("Tab");
+    }
+    throw new Error(`could not reach ${testId} with the keyboard`);
+  };
+  await tabTo("risk-ack");
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("risk-ack")).toBeChecked();
+  await tabTo("approve-button");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Approval confirmed")).toBeVisible();
+  // The approve button disappears after approval: focus must move to the deposit button, not drop to the page.
+  await expect(page.getByTestId("join-button")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Deposit confirmed on-chain")).toBeVisible();
+  await expect(page.getByTestId("position-units")).toHaveText("1");
 });

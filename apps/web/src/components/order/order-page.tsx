@@ -5,12 +5,11 @@ import { useEffect, useState } from "react";
 import { Receipt, RefreshCw } from "lucide-react";
 import { STATUS_COPY, deriveStatus, STATUS_KEYS } from "@cotally/shared";
 import { useOrder, useVerifiedDeployment } from "@/hooks/use-chain-reads";
-import { useOfferMetadata } from "@/hooks/use-metadata";
+import { useMetadataSettled, useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, receiptHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
 import { formatDateTime, isUncharged, relativeTime, unitCount } from "@/lib/utils";
 import { Alert } from "../ui/alert";
-import { Skeleton } from "../ui/skeleton";
 import { Card, CardContent } from "../ui/card";
 import { Button, buttonVariants } from "../ui/button";
 import { Amount } from "../amount";
@@ -21,6 +20,7 @@ import { Checkout } from "./checkout";
 import { BuyerPosition, MerchantPanel } from "./settlement";
 import { PriceLadder } from "../price-ladder";
 import { OfferImage } from "../brand/offer-image";
+import { OrderPageSkeleton } from "./page-skeleton";
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -38,13 +38,14 @@ export function OrderPageClient() {
   const order = useOrder(ref?.chainId, ref?.orderId);
   const verified = useVerifiedDeployment(ref?.chainId);
   const meta = useOfferMetadata(order.data?.offerHash);
+  const ready = useMetadataSettled(Boolean(order.data), meta.isPending);
   const now = useNow();
   const [qtyText, setQtyText] = useState("1");
 
   if (!ref) return <Alert variant="danger" title="Invalid order link">Order links look like <code>/order?id=1990:12</code> (chain ID, then order ID).</Alert>;
   if (!dep) return <Alert variant="danger" title="Network not enabled">Chain {ref.chainId} is not enabled in this build.</Alert>;
   if (!dep.ordersAddress) return <Alert variant="warning" title={`COTALLY is not deployed on ${dep.label}`}>{dep.disabledReason}</Alert>;
-  if (order.isLoading) return <div className="space-y-4" aria-busy><Skeleton className="h-10 w-2/3" /><Skeleton className="h-64" /></div>;
+  if (order.isLoading) return <OrderPageSkeleton />;
   if (order.isError) {
     const notFound = /OrderNotFound/.test(String(order.error));
     return (
@@ -54,6 +55,8 @@ export function OrderPageClient() {
       </Alert>
     );
   }
+  // Wait (briefly) for the description so the image column and description do not push the page around.
+  if (!ready) return <OrderPageSkeleton />;
   const o = order.data!;
   const title = meta.data?.status === "VERIFIED" ? meta.data.metadata.title : `Order #${o.orderId}`;
   // Between 15s refreshes, derive status from the chain clock delta so deadline crossings show immediately.

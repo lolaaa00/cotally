@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { verifyOfferIntegrity, type IntegrityResult } from "@cotally/shared";
 import type { Hex } from "viem";
@@ -26,4 +27,19 @@ export function useOfferMetadata(offerHash: Hex | undefined) {
       }
     },
   });
+}
+
+/**
+ * True once a page may render its order view without the description arriving later and pushing the layout
+ * around: the description lookup has settled (verified, missing, invalid or unavailable), or `capMs` has passed
+ * since the order itself loaded. The cap keeps a slow API from ever hiding the on-chain financial terms.
+ */
+export function useMetadataSettled(orderLoaded: boolean, metaPending: boolean, capMs = 1500) {
+  const [capReached, setCapReached] = useState(false);
+  useEffect(() => {
+    if (!orderLoaded || !metaPending) return;
+    const t = setTimeout(() => setCapReached(true), capMs);
+    return () => clearTimeout(t);
+  }, [orderLoaded, metaPending, capMs]);
+  return orderLoaded && (!metaPending || capReached);
 }

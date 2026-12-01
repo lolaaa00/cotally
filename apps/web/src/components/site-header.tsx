@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { DEPLOYMENT_BY_CHAIN, ENABLED_CHAIN_IDS, explorerAddress } from "@/lib/config";
+import { DEFAULT_CHAIN_ID, DEPLOYMENT_BY_CHAIN, ENABLED_CHAIN_IDS, explorerAddress } from "@/lib/config";
 import { useNetworkStore } from "@/lib/store";
 import { WalletButton } from "./wallet";
 import { BrandMark } from "./brand/brand-mark";
@@ -18,24 +18,26 @@ const NAV = [
 
 export function NetworkSelect() {
   const { viewChainId, setViewChainId } = useNetworkStore();
-  // Persisted store values exist only in the browser; render a neutral placeholder during static prerender.
+  // Persisted store values exist only in the browser. The static prerender shows the build's default network
+  // (the only one in production), so the header keeps its width when the page hydrates.
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
-  const dep = DEPLOYMENT_BY_CHAIN[viewChainId as keyof typeof DEPLOYMENT_BY_CHAIN];
+  const shownChainId = mounted ? viewChainId : DEFAULT_CHAIN_ID;
+  const dep = DEPLOYMENT_BY_CHAIN[shownChainId as keyof typeof DEPLOYMENT_BY_CHAIN];
   return (
     <label className="relative flex h-10 items-center gap-2 rounded-full border border-foreground/15 bg-card/60 pl-3 pr-1 text-[0.82rem] transition-colors hover:border-foreground/35">
       <span className="sr-only">Network</span>
       <span className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em]" aria-hidden>
         <span className={cn("size-1.5 rounded-full", dep?.isProductionValue ? "bg-[#ff8a6b] shadow-[0_0_0_3px_rgb(255_138_107/0.22)]" : "bg-[#d8a63a] shadow-[0_0_0_3px_rgb(216_166_58/0.22)]")} />
-        {mounted ? (dep?.isProductionValue ? "Mainnet" : dep?.chainId === 31337 ? "Local" : "Testnet") : "…"}
+        {dep?.isProductionValue ? "Mainnet" : dep?.chainId === 31337 ? "Local" : "Testnet"}
       </span>
       <select
         aria-label="Network"
         className="h-8 cursor-pointer appearance-none rounded-full bg-transparent pl-1 pr-3 text-[0.82rem] font-medium focus-visible:outline-2 focus-visible:outline-ring"
-        value={mounted ? viewChainId : ""}
+        value={shownChainId}
         onChange={(e) => setViewChainId(Number(e.target.value))}
+        disabled={!mounted}
         data-testid="network-select"
       >
-        {!mounted ? <option value="">Loading</option> : null}
         {ENABLED_CHAIN_IDS.map((id) => (
           <option key={id} value={id}>
             {DEPLOYMENT_BY_CHAIN[id]!.label}

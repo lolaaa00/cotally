@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAccount, useConnect, useConnectors, useDisconnect, useSwitchChain, type Connector } from "wagmi";
 import { AlertTriangle, LogOut, Wallet } from "lucide-react";
 import { NETWORKS, type SupportedChainId } from "@cotally/chain";
@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogTrigger } from "./ui/dialog";
 import { Alert } from "./ui/alert";
 import { AddressDisplay } from "./address";
 import { friendlyError } from "@/lib/errors";
-import { deploymentFor } from "@/lib/config";
+import { deploymentFor, ENABLED_CHAIN_IDS } from "@/lib/config";
 import { shortAddress } from "@/lib/utils";
 
 function useReadyConnectors() {
@@ -31,6 +31,12 @@ function useReadyConnectors() {
 }
 
 export function WalletButton() {
+  // Touch-only devices (phones, tablets) cannot install wallet extensions; they need a wallet app's browser.
+  const touch = useSyncExternalStore(
+    () => () => {},
+    () => window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(pointer: fine)").matches,
+    () => false,
+  );
   const { address, isConnected, chainId, connector } = useAccount();
   const { connectAsync, isPending } = useConnect();
   const { disconnect } = useDisconnect();
@@ -76,7 +82,11 @@ export function WalletButton() {
           {ready === null ? <p className="text-sm text-muted-foreground">Detecting wallets…</p> : null}
           {ready?.length === 0 ? (
             <Alert variant="warning" title="No browser wallet detected">
-              Install QIE Wallet or another EVM browser wallet, then reload. You can still browse offers and receipts without a wallet.
+              <span data-testid="no-wallet">
+                {touch
+                  ? "On a phone, open this page inside a wallet app's built-in browser; COTALLY does not support WalletConnect yet. You can still browse offers and receipts without a wallet."
+                  : "Install QIE Wallet or another EVM browser wallet extension, then reload this page. You can still browse offers and receipts without a wallet."}
+              </span>
             </Alert>
           ) : null}
           {ready?.map((c) => (
@@ -101,9 +111,11 @@ export function WalletButton() {
             </Button>
           ))}
           {error ? <Alert variant="danger" live>{error}</Alert> : null}
-          <p className="pt-2 text-xs text-muted-foreground">
-            QIE Wallet users: QIE Testnet is hidden until you enable the testnet toggle in the wallet. If switching fails, COTALLY will ask your wallet to add the network.
-          </p>
+          {(ENABLED_CHAIN_IDS as number[]).includes(1983) ? (
+            <p className="pt-2 text-xs text-muted-foreground">
+              QIE Wallet users: QIE Testnet is hidden until you enable the testnet toggle in the wallet. If switching fails, COTALLY will ask your wallet to add the network.
+            </p>
+          ) : null}
         </div>
       </DialogContent>
     </Dialog>

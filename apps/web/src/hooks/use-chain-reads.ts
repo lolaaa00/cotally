@@ -1,5 +1,5 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { usePublicClient } from "wagmi";
 import { cotallyOrdersAbi, erc20Abi } from "@cotally/chain";
 import { STATUS_KEYS, type PriceTier, type StatusKey } from "@cotally/shared";
@@ -137,14 +137,14 @@ export function useOrder(chainId: number | undefined, orderId: bigint | undefine
   });
 }
 
-export function useBuyer(chainId: number | undefined, orderId: bigint | undefined, account: Address | undefined) {
+/** Query options for one buyer's live position (shared by useBuyer and useBuyers so they share one cache entry). */
+function buyerQuery(client: PublicClient | undefined, chainId: number | undefined, orderId: bigint | undefined, account: Address | undefined) {
   const dep = deploymentFor(chainId);
-  const client = usePublicClient({ chainId: chainId as never });
-  return useQuery<BuyerView>({
-    queryKey: ["buyer", chainId, dep?.ordersAddress, orderId?.toString(), account],
+  return {
+    queryKey: ["buyer", chainId, dep?.ordersAddress, orderId?.toString(), account] as const,
     enabled: Boolean(client && dep?.ordersAddress && dep?.tokenAddress && orderId && account),
     refetchInterval: 15_000,
-    queryFn: async () => {
+    queryFn: async (): Promise<BuyerView> => {
       const c = client as PublicClient;
       const orders = dep!.ordersAddress!;
       const token = dep!.tokenAddress!;
@@ -167,5 +167,20 @@ export function useBuyer(chainId: number | undefined, orderId: bigint | undefine
         nativeBalance: native,
       };
     },
-  });
+  };
+}
+
+export function useBuyer(chainId: number | undefined, orderId: bigint | undefined, account: Address | undefined) {
+  const client = usePublicClient({ chainId: chainId as never }) as PublicClient | undefined;
+  return useQuery<BuyerView>(buyerQuery(client, chainId, orderId, account));
+}
+
+/** Live positions for several orders, with the total a buyer can claim now. */
+export function useBuyers(chainId: number | undefined, orderIds: bigint[], account: Address | undefined) {
+  const client = usePublicClient({ chainId: chainId as never }) as PublicClient | undefined;
+  const results = useQueries({ queries: orderIds.map((id) => buyerQuery(client, chainId, id, account)) });
+  const loaded = results.every((r) => r.data);
+  const claimable = results.filter((r) => r.data && r.data.claimableRebate + r.data.claimableRefund > 0n);
+  const total = claimable.reduce((sum, r) => sum + r.data!.claimableRebate + r.data!.claimableRefund, 0n);
+  return { loaded, total, ordersWithClaims: claimable.length };
 }

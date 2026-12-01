@@ -123,6 +123,29 @@ export function fundingLine(status: StatusKey | null, fundingDeadline: number, s
   return `Funding closed ${rel}`;
 }
 
+/**
+ * What a buyer with a position should expect next, for the order's live status. Dates are pre-formatted.
+ * Null once the outcome is final (the claim buttons and status copy cover it).
+ */
+export function buyerNextSteps(status: StatusKey, minUnits: number, fundingLocal: string, acceptanceLocal: string): string[] | null {
+  if (status === "OPEN") {
+    return [
+      `Funding closes ${fundingLocal}, or earlier if the order sells out.`,
+      minUnits > 1
+        ? `If at least ${unitCount(minUnits)} are funded, the merchant has until ${acceptanceLocal} to accept. One price is then fixed for everyone and you claim any rebate here or on your dashboard.`
+        : `The merchant then has until ${acceptanceLocal} to accept. One price is fixed for everyone and you claim any rebate here or on your dashboard.`,
+      "If the order fails, you claim your full deposit back here. Nothing is sent automatically, and each claim needs a little QIE for gas.",
+    ];
+  }
+  if (status === "AWAITING_ACCEPTANCE") {
+    return [
+      `Funding has closed. The merchant has until ${acceptanceLocal} to accept.`,
+      "If they accept, claim any rebate here or on your dashboard. If they do not, claim your full deposit back here.",
+    ];
+  }
+  return null;
+}
+
 export function relativeTime(unixSeconds: number | bigint, nowMs = Date.now()): string {
   const diff = Number(unixSeconds) * 1000 - nowMs;
   const abs = Math.abs(diff);

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
 import { cotallyOrdersAbi, erc20Abi } from "@cotally/chain";
@@ -46,6 +46,18 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
   const priceIfClosedNow = qtyError ? o.currentPrice : priceAtUnits(o.baseUnitPrice, o.tiers, o.totalUnits + qty);
   const potentialRebate = qtyError ? 0n : rebateFor(o.baseUnitPrice, priceIfClosedNow, qty);
   const nt = nextTier(o.tiers, o.totalUnits + (qtyError ? 0 : qty));
+
+  // Keyboard and screen-reader users: the approve button disappears once approval lands, so move focus to the
+  // deposit button (once it is enabled) instead of letting it fall back to the top of the page.
+  const joinRef = useRef<HTMLButtonElement>(null);
+  const focusedAfterApproval = useRef<string | null>(null);
+  useEffect(() => {
+    const hash = approveTx.state.phase === "confirmed" ? (approveTx.state.hash ?? "confirmed") : null;
+    if (hash && !(buyer.data ? buyer.data.allowance < deposit : true) && focusedAfterApproval.current !== hash && joinRef.current && !joinRef.current.disabled) {
+      focusedAfterApproval.current = hash;
+      joinRef.current.focus();
+    }
+  });
 
   if (deficit) {
     return (
@@ -162,18 +174,31 @@ export function Checkout({ o, verified, qtyText, setQtyText }: { o: OrderView; v
               </Alert>
             ) : null}
             {preflight ? <Alert variant="warning" live>{preflight}</Alert> : null}
+            <div className="space-y-2" data-testid="join-steps">
+              <p className="text-xs text-muted-foreground">Joining takes two wallet confirmations: first allow COTALLY to take exactly your deposit, then deposit it.</p>
+              <ol className="grid grid-cols-2 gap-2 text-xs" aria-label="Steps to join">
+                <li className={`flex items-center gap-2 rounded-full border px-3 py-1.5 ${needsApproval ? "border-foreground/40 font-medium" : "border-border text-muted-foreground"}`} aria-current={needsApproval ? "step" : undefined}>
+                  <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[0.7rem] ${needsApproval ? "bg-primary text-primary-foreground" : "bg-success-bg text-success"}`} aria-hidden>{needsApproval ? "1" : "✓"}</span>
+                  <span>{needsApproval ? "Approve" : "Approved"}<span className="sr-only">{needsApproval ? " (current step)" : " (done)"}</span></span>
+                </li>
+                <li className={`flex items-center gap-2 rounded-full border px-3 py-1.5 ${!needsApproval ? "border-foreground/40 font-medium" : "border-border text-muted-foreground"}`} aria-current={!needsApproval ? "step" : undefined}>
+                  <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[0.7rem] ${!needsApproval ? "bg-primary text-primary-foreground" : "bg-muted"}`} aria-hidden>2</span>
+                  <span>Deposit<span className="sr-only">{!needsApproval ? " (current step)" : ""}</span></span>
+                </li>
+              </ol>
+            </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               {needsApproval ? (
                 <Button className="flex-1" disabled={Boolean(qtyError) || insufficient || busy || !ack || walletChain !== o.chainId} onClick={approve} data-testid="approve-button">
                   1. Approve exactly {formatTokenAmount(deposit)} {sym}
                 </Button>
               ) : null}
-              <Button className="flex-1" disabled={Boolean(qtyError) || insufficient || needsApproval || busy || !ack || walletChain !== o.chainId} onClick={join} data-testid="join-button">
+              <Button ref={joinRef} className="flex-1" disabled={Boolean(qtyError) || insufficient || needsApproval || busy || !ack || walletChain !== o.chainId} onClick={join} data-testid="join-button">
                 {needsApproval ? "2. " : ""}Deposit and join
               </Button>
             </div>
             <TxStatus state={approveTx.state} chainId={o.chainId} successText="Approval confirmed. You can now deposit." onReset={approveTx.reset} onRecheck={approveTx.recheck} />
-            <TxStatus state={joinTx.state} chainId={o.chainId} successText="Deposit confirmed on-chain. Your position below was re-read from the contract." onReset={joinTx.reset} onRecheck={joinTx.recheck} />
+            <TxStatus state={joinTx.state} chainId={o.chainId} successText="Deposit confirmed on-chain. Your position and what happens next are below, read from the contract." onReset={joinTx.reset} onRecheck={joinTx.recheck} />
           </NetworkGuard>
         )}
       </CardContent>

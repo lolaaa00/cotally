@@ -4,7 +4,7 @@ import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { mockQusdcAbi } from "@cotally/chain";
 import type { Address, PublicClient } from "viem";
-import { readOrderView, useBuyer, useVerifiedDeployment } from "@/hooks/use-chain-reads";
+import { readOrderView, useBuyer, useBuyers, useVerifiedDeployment } from "@/hooks/use-chain-reads";
 import { useWalletOrders } from "@/hooks/use-events";
 import { useTxFlow } from "@/hooks/use-tx-flow";
 import { useNetworkStore } from "@/lib/store";
@@ -69,6 +69,19 @@ function BuyerRow({ chainId, orderId, account }: { chainId: number; orderId: big
         <Link href={receiptHref(chainId, orderId)} className="text-xs text-muted-foreground hover:underline">Receipt</Link>
       </div>
     </li>
+  );
+}
+
+/** What the buyer can claim right now across every order they joined (live contract reads, shared cache). */
+function ClaimSummary({ chainId, ids, account }: { chainId: number; ids: bigint[]; account: Address }) {
+  const s = useBuyers(chainId, ids, account);
+  const sym = tokenSymbol(chainId);
+  if (!s.loaded || s.total === 0n) return null;
+  return (
+    <div role="status" className="rounded-[18px] border border-success/30 bg-success-bg px-5 py-4 text-success" data-testid="claim-summary">
+      <p className="font-display text-[1.6rem] leading-tight">You have <Amount value={s.total} symbol={sym} /> to claim</p>
+      <p className="mt-1 text-[0.9rem]">Across {s.ordersWithClaims === 1 ? "1 order" : `${s.ordersWithClaims} orders`}. Open the order marked Claim below; each claim is one wallet transaction and needs a little QIE for gas.</p>
+    </div>
   );
 }
 
@@ -140,8 +153,9 @@ export function Dashboard() {
   if (!dep?.ordersAddress) return <Alert variant="info" title={`COTALLY is not deployed on ${dep?.label ?? "this network"}`}>{dep?.disabledReason}</Alert>;
   return (
     <div className="space-y-6">
-      {orders.data && !orders.data.complete ? <Alert variant="warning">Scanned only the most recent blocks directly from the chain because the indexer is unavailable. Older orders may be missing; you can still open them by link.</Alert> : null}
-      <p className="t-meta" data-testid="dashboard-source">Order list source: {orders.data?.source === "indexer+chain" ? "indexer plus a direct scan of blocks since its last run" : "direct chain logs"}. Balances and claimable amounts are always live contract reads.</p>
+      {orders.data && !orders.data.complete ? <Alert variant="warning">The search index is unavailable, so only recent blocks were checked. Older orders may be missing; you can still open them by link.</Alert> : null}
+      <p className="t-meta" data-testid="dashboard-source">Your orders were found {orders.data?.source === "indexer+chain" ? "through the search index plus the latest blocks" : "by scanning recent blocks on the chain"}. Balances and claimable amounts are always live contract reads.</p>
+      {orders.data && orders.data.asBuyer.length > 0 ? <ClaimSummary chainId={chainId} ids={orders.data.asBuyer} account={address} /> : null}
       <Card>
         <CardHeader><CardTitle>Orders you joined</CardTitle></CardHeader>
         <CardContent>

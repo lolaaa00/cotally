@@ -120,7 +120,7 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
             })),
           };
         }
-        apiError = "Indexer data is stale; showing direct contract reads.";
+        apiError = "The search index is catching up, so these listings are read straight from the contract.";
       } catch (e) {
         apiError = e instanceof Error ? e.message : "API unavailable";
       }
@@ -155,8 +155,8 @@ export function OfferList({ limit = 12, compact = false }: { limit?: number; com
         {source === "indexer" ? <Database className="mt-[0.2em] size-3.5 shrink-0" aria-hidden /> : <Link2 className="mt-[0.2em] size-3.5 shrink-0" aria-hidden />}
         <span>
         {source === "indexer"
-          ? `Indexed data up to block ${freshness?.lastIndexedBlock ?? "?"} (${freshness?.ageSeconds ?? "?"}s old). Open an offer to read live contract state.`
-          : "Read directly from the QIE contract (live)."}
+          ? `Listings from the search index, updated ${freshness?.ageSeconds != null ? (freshness.ageSeconds < 90 ? `${freshness.ageSeconds} s` : `${Math.round(freshness.ageSeconds / 60)} min`) : "recently"} ago (block ${freshness?.lastIndexedBlock ?? "?"}). Each offer page reads its live terms from the contract.`
+          : "Read directly from the QIE contract, live."}
         {apiError ? <> · {apiError}</> : null}
         </span>
       </p>

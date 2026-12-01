@@ -1,5 +1,5 @@
 "use client";
-import { unitCount } from "@/lib/utils";
+import { buyerNextSteps, formatDateTime, unitCount } from "@/lib/utils";
 import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
 import { cotallyOrdersAbi } from "@cotally/chain";
@@ -72,6 +72,12 @@ export function BuyerPosition({ o, verified }: { o: OrderView; verified: Verifie
           <dt className="text-muted-foreground">Claimable rebate</dt><dd className="text-right" data-testid="claimable-rebate"><Amount value={b.claimableRebate} symbol={sym} /></dd>
           <dt className="text-muted-foreground">Claimable refund</dt><dd className="text-right" data-testid="claimable-refund"><Amount value={b.claimableRefund} symbol={sym} /></dd>
         </dl>
+        {((steps) => steps ? (
+          <div className="rounded-[12px] border border-border bg-muted/50 px-4 py-3" data-testid="next-steps">
+            <p className="t-label">What happens next</p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.875rem] leading-snug">{steps.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+        ) : null)(buyerNextSteps(o.status, o.minUnits, formatDateTime(o.fundingDeadline).local, formatDateTime(o.acceptanceDeadline).local))}
         {b.rebateClaimed ? <Alert variant="success">Rebate claimed.</Alert> : null}
         {b.refundClaimed ? <Alert variant="success">Full refund claimed.</Alert> : null}
         {o.accepted && !b.rebateClaimed && b.claimableRebate === 0n ? <p className="text-xs text-muted-foreground">No discount tier was reached, so there is no rebate. You paid the base price.</p> : null}

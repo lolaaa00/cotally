@@ -29,7 +29,7 @@ export function HomeHero() {
   const saving = useMemo(() => Number(((BASE - price) * 10_000n) / BASE) / 100, [price]);
 
   return (
-    <section ref={root} className="tone-night relative isolate -mt-10 w-screen overflow-hidden sm:-mt-14 [margin-inline:calc(50%-50vw)]">
+    <section ref={root} className="hero-load tone-night relative isolate -mt-10 w-screen overflow-hidden sm:-mt-14 [margin-inline:calc(50%-50vw)]">
       <div className="relative h-[58svh] min-h-[360px] lg:absolute lg:inset-0 lg:h-auto">
         <CollectiveEngine units={units} maxUnits={MAX} tierIndex={tierIndex} framing="right" className="absolute inset-0" label={`Illustration: ${units} of ${MAX} buyers have joined`} />
         {/* Vignette so type stays legible over the lit set. */}
@@ -49,17 +49,17 @@ export function HomeHero() {
             <span className="line-mask" style={d(120)}><span>{"Together, "}</span></span>
             <span className="line-mask" style={d(260)}><span>we buy <em className="text-[var(--citrus)]">better.</em></span></span>
           </h1>
-          <p className="t-lead mt-8 max-w-[34rem]" data-reveal style={d(520)}>
+          <p className="t-lead mt-8 max-w-[34rem]" data-reveal style={d(280)}>
             Buyers pool committed demand; merchants get volume they can plan around. One contract on QIE settles the same price for everyone, and refunds everyone if the group falls short.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3" data-reveal style={d(640)}>
+          <div className="mt-9 flex flex-wrap gap-3" data-reveal style={d(360)}>
             <Link className="btn btn-primary" href="/explore">Browse offers <ArrowRight className="size-4" /></Link>
             <Link className="btn btn-ghost" href="/create">Create a merchant offer</Link>
           </div>
         </div>
 
         {/* Instrument bar: the visitor drives the sculpture. */}
-        <div className="mt-12 lg:mt-0" data-reveal style={d(820)}>
+        <div className="mt-12 lg:mt-0" data-reveal style={d(480)}>
           <div className="chrome-rule" />
           <div className="grid gap-6 pt-6 md:grid-cols-[1.2fr_auto_1fr] md:items-end md:gap-10">
             <label className="block">

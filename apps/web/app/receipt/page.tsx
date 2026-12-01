@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ReceiptView } from "@/components/receipt";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ReceiptSkeleton } from "@/components/order/page-skeleton";
 
 export const metadata: Metadata = { title: "Public receipt" };
 
 export default function ReceiptPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-96" />}>
+    <Suspense fallback={<ReceiptSkeleton />}>
       <ReceiptView />
     </Suspense>
   );

@@ -451,6 +451,26 @@
 .js-reveal .cot .line-mask.is-in > span {
   transform: none;
 }
+/* The home hero is above the fold: its reveals run as CSS animations from first paint instead of waiting for
+ * JavaScript to hydrate (that wait made the hero the slowest largest-contentful-paint on the site). */
+@keyframes cot-line-up {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.js-reveal .cot .hero-load [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: cot-rise 800ms var(--ease-enter) both;
+  animation-delay: var(--d, 0ms);
+}
+.js-reveal .cot .hero-load .line-mask > span {
+  transform: none;
+  transition: none;
+  animation: cot-line-up 1000ms var(--ease-type) both;
+  animation-delay: var(--d, 0ms);
+}
+
 /* Hairline that draws itself (leader lines, rules). */
 .cot .draw {
   transform-origin: left;

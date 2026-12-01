@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { rebateFor } from "@cotally/shared";
 import { useOrder } from "@/hooks/use-chain-reads";
 import { useOrderEvents } from "@/hooks/use-events";
-import { useOfferMetadata } from "@/hooks/use-metadata";
+import { useMetadataSettled, useOfferMetadata } from "@/hooks/use-metadata";
 import { parseOrderRef, orderHref } from "@/lib/order-id";
 import { deploymentFor, tokenSymbol } from "@/lib/config";
 import { formatDateTime, unitCount } from "@/lib/utils";
@@ -14,6 +14,7 @@ import { Amount } from "./amount";
 import { StatusBadge } from "./status-badge";
 import { AddressDisplay, TxLink } from "./address";
 import { IntegrityBanner } from "./order/offer-details";
+import { ReceiptSkeleton } from "./order/page-skeleton";
 
 export function ReceiptView() {
   const ref = parseOrderRef(useSearchParams().get("id"));
@@ -21,10 +22,13 @@ export function ReceiptView() {
   const order = useOrder(ref?.chainId, ref?.orderId);
   const events = useOrderEvents(ref?.chainId, ref?.orderId);
   const meta = useOfferMetadata(order.data?.offerHash);
+  const ready = useMetadataSettled(Boolean(order.data), meta.isPending);
   if (!ref) return <Alert variant="danger" title="Invalid receipt link">Receipt links look like <code>/receipt?id=1990:12</code>.</Alert>;
   if (!dep?.ordersAddress) return <Alert variant="warning" title="Network not available">{dep?.disabledReason ?? `Chain ${ref.chainId} is not enabled.`}</Alert>;
-  if (order.isLoading) return <Skeleton className="h-96" />;
+  if (order.isLoading) return <ReceiptSkeleton />;
   if (order.isError) return <Alert variant="danger" title="Could not read this order from the chain">{/OrderNotFound/.test(String(order.error)) ? "This order does not exist." : "The QIE RPC is not responding. Please retry shortly."}</Alert>;
+  // Wait (briefly) for the description so its title and integrity row do not shift the receipt.
+  if (!ready) return <ReceiptSkeleton />;
   const o = order.data!;
   const sym = tokenSymbol(o.chainId);
   const totalRebates = o.accepted ? rebateFor(o.baseUnitPrice, o.clearingPrice, o.totalUnits) : 0n;
@@ -129,7 +133,7 @@ export function ReceiptView() {
             {events.isLoading ? <Skeleton className="h-24" /> : events.isError ? <Alert variant="warning">Transaction history unavailable (API and RPC log scan failed). Live state above is unaffected.</Alert> : (
               <>
                 <p className="t-meta border-t border-border pt-4">
-                  Source: {events.data!.source === "indexer" ? `indexer, up to block ${events.data!.freshness?.lastIndexedBlock}` : "direct eth_getLogs scan"}{!events.data!.complete ? " (recent blocks only; older history was not scanned)" : ""}.
+                  Source: {events.data!.source === "indexer" ? `the search index, up to block ${events.data!.freshness?.lastIndexedBlock}` : "a direct scan of the chain"}{!events.data!.complete ? " (recent blocks only; older history was not scanned)" : ""}.
                   Withdrawn per events: proceeds <Amount value={sum("MerchantProceedsClaimed")} />, rebates <Amount value={sum("RebateClaimed")} />, refunds <Amount value={sum("RefundClaimed")} />.
                 </p>
                 <ol className="relative ml-1.5 border-l border-border" data-testid="receipt-events">

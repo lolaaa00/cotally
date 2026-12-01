@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { parseOrderRef } from "./order-id";
 import { friendlyError } from "./errors";
-import { activeTierLabel, capacityRoom, cardPriceLine, failureOutcomeText, fundingLine, isUncharged, lowestPrice, sortForDiscovery } from "./utils";
+import { activeTierLabel, buyerNextSteps, capacityRoom, cardPriceLine, failureOutcomeText, fundingLine, isUncharged, lowestPrice, sortForDiscovery } from "./utils";
 
 describe("order URL parsing", () => {
   it("accepts chain:order and rejects everything else", () => {
@@ -149,5 +149,19 @@ describe("offer card funding line", () => {
   it("unknown status falls back to the deadline", () => {
     expect(fundingLine(null, inTwoHours, false, now)).toBe("Funding closes in 2 hours");
     expect(fundingLine(null, twoHoursAgo, false, now)).toBe("Funding closed 2 hours ago");
+  });
+});
+
+describe("buyer next steps", () => {
+  it("open orders explain funding close, acceptance and how claims work", () => {
+    const s = buyerNextSteps("OPEN", 3, "F", "A")!;
+    expect(s[0]).toBe("Funding closes F, or earlier if the order sells out.");
+    expect(s[1]).toContain("If at least 3 units are funded, the merchant has until A to accept.");
+    expect(s[2]).toContain("Nothing is sent automatically");
+    expect(buyerNextSteps("OPEN", 1, "F", "A")![1]).not.toContain("at least");
+  });
+  it("awaiting acceptance names the deadline; final outcomes return null", () => {
+    expect(buyerNextSteps("AWAITING_ACCEPTANCE", 3, "F", "A")![0]).toBe("Funding has closed. The merchant has until A to accept.");
+    for (const s of ["ACCEPTED", "FAILED_MINIMUM", "FAILED_ACCEPTANCE", "CANCELLED"] as const) expect(buyerNextSteps(s, 3, "F", "A")).toBeNull();
   });
 });
