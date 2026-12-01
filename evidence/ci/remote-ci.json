@@ -1,11 +1,16 @@
 {
   "status": "PASS",
   "provider": "GitHub Actions",
-  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46299437239",
-  "runId": 46299437239,
+  "workflow": "CI",
+  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46646710135",
+  "runId": 46646710135,
   "attempt": 1,
-  "headSha": "e23cf9f9a53fc89e8de716b8afab2460f868a81f",
+  "event": "push",
+  "branch": "main",
+  "headSha": "70706e814317b97cd21e087baf4fad7285619131",
   "conclusion": "success",
+  "startedAt": "2026-12-01T12:29:55Z",
+  "completedAt": "2026-12-01T12:33:49Z",
   "jobs": {
     "quality (ubuntu-latest)": "success",
     "quality (windows-latest)": "success",
@@ -14,6 +19,6 @@
     "e2e (ubuntu, local chain)": "success",
     "release preflight (no secrets)": "success"
   },
-  "notes": "Final public-repository cleanup commit. The release preflight job succeeds when it produces its report.",
-  "recordedAt": "2026-11-29"
+  "notes": "Run on the evidence commit for 24316c3 (code identical to 24316c3). The release preflight job succeeds when it produces its report; it does not mean every release gate passed (the external review gate is BLOCKED).",
+  "recordedAt": "2026-12-01"
 }
