@@ -166,7 +166,8 @@ export async function independentReview() {
       changed = ["(git diff failed)"];
     }
     if (changed.length) return { state: "STALE", detail: `contract source, compiler config or dependencies changed since reviewed commit ${String(rv.reviewedCommit).slice(0, 7)}: ${changed.join(", ")}` };
-    return { state: "SIGNED_OFF", detail: `${rv.kind ? "limited external review (not an audit), " : ""}signed off by ${rv.reviewer} on ${so.date} at ${String(rv.reviewedCommit).slice(0, 7)}; source, compiler config and lockfile unchanged since` };
+    const renewed = rv.renewal?.date && rv.renewal?.reviewerWords ? `, renewed ${rv.renewal.date}` : "";
+    return { state: "SIGNED_OFF", detail: `${rv.kind ? "limited external review (not an audit), " : ""}signed off by ${rv.reviewer} on ${so.date}${renewed} at ${String(rv.reviewedCommit).slice(0, 7)}; source, compiler config and lockfile unchanged since` };
   }
   if (rv.status === "WAIVED") {
     const w = rv.ownerWaiver ?? {};

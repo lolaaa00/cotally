@@ -3,9 +3,10 @@
   "kind": "Limited, AI-assisted external contract security review. Not a professional security audit or formal verification.",
   "reviewer": "ometere123",
   "reviewerAccess": "Repository collaborator (accepted invitation; checked via the GitHub API on 2026-11-28).",
-  "provenance": "Initial review text supplied by the project owner on 2026-11-28. The reviewer then posted a public follow-up on the reviewed commit on 2026-11-29 (reviewerComment).",
+  "provenance": "Initial review text supplied by the project owner on 2026-11-28. The reviewer posted a public follow-up on the reviewed commit on 2026-11-29 (reviewerComment) and a public renewal on commit 70706e8 on 2026-12-01 (renewal). Both comments were read through the GitHub API on 2026-12-01.",
   "date": "2026-11-28",
-  "reviewedCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "originalReviewedCommit": "9f78db3d941bc8d9c32bdfa4275a87f781a23490",
+  "reviewedCommit": "70706e814317b97cd21e087baf4fad7285619131",
   "reviewedSourceSha256": {
     "packages/contracts/contracts/CotallyOrders.sol": "8a953f3fbb05bd900011148776066aa40c906a3c555016776447ddf686545fd2"
   },
@@ -74,5 +75,26 @@
     "author": "ometere123",
     "postedAt": "2026-11-29T17:42:27Z",
     "summary": "Confirms the exposure caps, solvency refusal, review-to-build verification, risk documentation and owner authorisations were addressed; notes the 17-transaction Mainnet canary reconciled exactly; no additional Critical or High finding beyond the QUSDC burn risk; considers COTALLY technically ready for submission subject to continued disclosure and monitoring; states it is a limited technical review, not a professional audit, and that test results were examined but not independently reproduced."
+  },
+  "renewal": {
+    "date": "2026-12-01",
+    "commit": "70706e814317b97cd21e087baf4fad7285619131",
+    "url": "https://github.com/lolaaa00/cotally/commit/70706e814317b97cd21e087baf4fad7285619131#commitcomment-212677751",
+    "author": "ometere123",
+    "postedAt": "2026-12-01T14:51:17Z",
+    "reviewerWords": "I renew my contract security sign-off, subject to confirmation that commit b504005 introduces no material changes to the reviewed contract, compiler configuration or contract dependencies. All original findings, conditions and review limitations remain applicable.",
+    "condition": "Commit b504005 introduces no material changes to the reviewed contract, compiler configuration or contract dependencies.",
+    "conditionCheck": {
+      "result": "MET",
+      "checkedOn": "2026-12-01",
+      "method": "git diff --stat 70706e8 b504005 and 70706e8 HEAD over packages/contracts/contracts, packages/contracts/hardhat.config.ts, packages/contracts/package.json and package-lock.json",
+      "findings": [
+        "b504005 changes only JUDGE.md and files under evidence/ (release report, lifecycle, security, test-results, fork-rehearsal, release-status).",
+        "No change to contract source, compiler configuration, contracts package.json or package-lock.json between 70706e8 and b504005, or between 70706e8 and the current HEAD.",
+        "The only covered change since the original reviewed commit 9f78db3 is package-lock.json gaining three.js and its type packages (web app only, apps/web/package.json); that change is already in 70706e8, the commit the renewal was posted on.",
+        "CotallyOrders.sol still matches reviewedSourceSha256."
+      ]
+    },
+    "scopeNote": "Renewal of the same limited, AI-assisted contract security review. It does not add new review work, does not reproduce test results, and is not a professional security audit. All original findings (IR-01 to IR-04), conditions and limitations remain applicable."
   }
 }
