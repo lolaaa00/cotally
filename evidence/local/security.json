@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:29:42.606Z",
+  "generatedAt": "2026-12-02T10:09:26.441Z",
   "tools": {
     "solhint": {
       "status": "PASS",
@@ -255,7 +255,8 @@
           "severity": "moderate",
           "isDirect": false,
           "via": [
-            "minimatch has potential denial of service via globparts amplification"
+            "minimatch has potential denial of service via globparts amplification",
+            "minimatch: minimatch.escape() output matches more or less than the literal input"
           ],
           "fixAvailable": true
         },

@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
-  "generatedAt": "2026-12-01T18:33:37.109Z",
-  "sourceCommit": "515ad1538a9d93d62877180d3dc8367f227d0f7c",
+  "generatedAt": "2026-12-02T10:31:46.417Z",
+  "sourceCommit": "c2a1a32c2533c66e8ee1e9975a1a94eb732cc045",
   "workingTreeClean": true,
   "achieved": [
     "LOCAL_READY",
@@ -70,7 +70,7 @@
       "description": "Test evidence recorded for the current code (docs/evidence-only commits allowed)",
       "status": "PASS",
       "evidence": "evidence/local/test-results.json",
-      "detail": "tested 515ad1538a9d93d62877180d3dc8367f227d0f7c; HEAD 515ad1538a9d93d62877180d3dc8367f227d0f7c; code changed since: none"
+      "detail": "tested c2a1a32c2533c66e8ee1e9975a1a94eb732cc045; HEAD c2a1a32c2533c66e8ee1e9975a1a94eb732cc045; code changed since: none"
     },
     {
       "id": "security.solhint",
@@ -99,9 +99,9 @@
     {
       "id": "external.independent-audit",
       "description": "External security review of the contract (recorded sign-off; a limited review is not an audit)",
-      "status": "PASS",
+      "status": "BLOCKED",
       "evidence": "docs/decisions/independent-review.json",
-      "detail": "limited external review (not an audit), signed off by ometere123 on 2026-11-28, renewed 2026-12-01 at 70706e8; source, compiler config and lockfile unchanged since"
+      "detail": "limited external review (not an audit) signed off by ometere123 at 70706e8; later change to package-lock.json (ws pinned to 8.23.0 for GHSA-37g9-w4hg-h9qr; three nested ws@8.21.0 entries removed) was NOT reviewed and was accepted by the owner on 2026-12-02. This check stays BLOCKED because the reviewer did not review that change."
     },
     {
       "id": "testnet.rpc",
@@ -134,7 +134,7 @@
       "description": "Lifecycle on a local Mainnet fork with real QUSDC (not a Mainnet or Testnet result)",
       "status": "PASS",
       "evidence": "evidence/mainnet/fork-rehearsal.json",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 515ad1538a9d93d62877180d3dc8367f227d0f7c"
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at c2a1a32c2533c66e8ee1e9975a1a94eb732cc045"
     },
     {
       "id": "mainnet.readiness",
@@ -177,7 +177,7 @@
       "description": "GitHub Actions run completed successfully for the current code",
       "status": "NOT_RUN",
       "evidence": "evidence/ci/remote-ci.json",
-      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46646710135 tested 70706e8; code changed since: apps/api/src/app.ts, apps/api/src/env.ts, apps/api/test/api.test.ts"
+      "detail": "recorded run https://github.com/lolaaa00/cotally/actions/runs/46766563594 tested 231d4a9; code changed since: scripts/lib/common.mjs, scripts/preflight.mjs, scripts/prepare-mainnet.mjs"
     },
     {
       "id": "docs.README.md",
@@ -218,8 +218,13 @@
   "waivedGates": [
     {
       "gate": "TESTNET_VERIFIED",
-      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at 515ad1538a9d93d62877180d3dc8367f227d0f7c",
+      "detail": "owner waiver 2026-11-23; fork rehearsal PASS at c2a1a32c2533c66e8ee1e9975a1a94eb732cc045",
       "record": "docs/decisions/testnet-waiver.json"
+    },
+    {
+      "gate": "external.independent-audit",
+      "detail": "limited external review (not an audit) signed off by ometere123 at 70706e8; later change to package-lock.json (ws pinned to 8.23.0 for GHSA-37g9-w4hg-h9qr; three nested ws@8.21.0 entries removed) was NOT reviewed and was accepted by the owner on 2026-12-02",
+      "record": "docs/decisions/independent-review.json"
     }
   ]
 }

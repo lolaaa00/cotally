@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:33:31.769Z",
+  "generatedAt": "2026-12-02T10:31:45.351Z",
   "readOnly": true,
   "status": "MAINNET_CANDIDATE",
   "rpc": "https://rpc1mainnet.qie.digital/",
@@ -136,7 +136,7 @@
     {
       "id": "source-commit",
       "status": "PASS",
-      "detail": "commit 515ad1538a9d93d62877180d3dc8367f227d0f7c"
+      "detail": "commit c2a1a32c2533c66e8ee1e9975a1a94eb732cc045"
     },
     {
       "id": "no-open-critical-high",
@@ -146,12 +146,12 @@
     {
       "id": "testnet-verified",
       "status": "WAIVED",
-      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at 515ad1538a9d93d62877180d3dc8367f227d0f7c"
+      "detail": "NOT verified on Testnet. owner waiver 2026-11-23; fork rehearsal PASS at c2a1a32c2533c66e8ee1e9975a1a94eb732cc045"
     },
     {
       "id": "local-gate",
       "status": "PASS",
-      "detail": "full local gate at 515ad1538a9d93d62877180d3dc8367f227d0f7c"
+      "detail": "full local gate at c2a1a32c2533c66e8ee1e9975a1a94eb732cc045"
     },
     {
       "id": "mainnet-manifest-clean",
@@ -165,10 +165,10 @@
     },
     {
       "id": "independent-review",
-      "status": "PASS",
-      "detail": "limited external review (not an audit), signed off by ometere123 on 2026-11-28, renewed 2026-12-01 at 70706e8; source, compiler config and lockfile unchanged since"
+      "status": "WAIVED",
+      "detail": "limited external review (not an audit) signed off by ometere123 at 70706e8; later change to package-lock.json (ws pinned to 8.23.0 for GHSA-37g9-w4hg-h9qr; three nested ws@8.21.0 entries removed) was NOT reviewed and was accepted by the owner on 2026-12-02"
     }
   ],
-  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=515ad1538a9d93d62877180d3dc8367f227d0f7c",
+  "authorisationPhrase": "I AUTHORISE COTALLY MAINNET DEPLOYMENT chain=1990 token=0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 maxOrderDeposit=50000000 maxTotalLiabilities=200000000 signer=0xf57274fB569327135D88CE6F0e024Fcaf487a638 commit=c2a1a32c2533c66e8ee1e9975a1a94eb732cc045",
   "bytecodeNote": "Runtime bytecode differs between networks only in the immutable paymentToken reference (see compiler.immutableReferences); creation bytecode before constructor args is identical for the same commit."
 }

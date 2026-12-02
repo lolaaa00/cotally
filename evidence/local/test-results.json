@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T18:31:57.749Z",
+  "generatedAt": "2026-12-02T10:11:37.372Z",
   "host": "darwin-x64 node v22.23.5",
-  "sourceCommit": "515ad1538a9d93d62877180d3dc8367f227d0f7c",
+  "sourceCommit": "c2a1a32c2533c66e8ee1e9975a1a94eb732cc045",
   "workingTreeDirty": false,
   "steps": [
     {
@@ -9,7 +9,7 @@
       "command": "npm run build",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 26,
+      "durationSec": 33,
       "counts": {}
     },
     {
@@ -17,7 +17,7 @@
       "command": "npm run typecheck",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 25,
+      "durationSec": 27,
       "counts": {}
     },
     {
@@ -25,7 +25,7 @@
       "command": "npm run lint",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 19,
+      "durationSec": 20,
       "counts": {}
     },
     {
@@ -33,7 +33,7 @@
       "command": "npm run test:contracts",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 30,
+      "durationSec": 27,
       "counts": {
         "nodeTestPassing": 53
       }
@@ -43,7 +43,7 @@
       "command": "npm run test --workspace=packages/shared --workspace=packages/chain --workspace=apps/api --workspace=apps/web",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 17,
+      "durationSec": 20,
       "counts": {
         "vitestPassed": 74
       }
@@ -53,7 +53,7 @@
       "command": "npm run test:integration",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 6,
+      "durationSec": 5,
       "counts": {
         "lifecycleChecksPassed": 27,
         "lifecycleChecks": 27,
@@ -65,7 +65,7 @@
       "command": "npm run test:security",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 15,
+      "durationSec": 13,
       "counts": {}
     },
     {
@@ -73,15 +73,15 @@
       "command": "npm run test:e2e",
       "exitCode": 0,
       "status": "PASS",
-      "durationSec": 121,
+      "durationSec": 119,
       "counts": {
         "playwrightPassed": 18
       }
     }
   ],
   "playwrightStats": {
-    "startTime": "2026-12-01T18:29:58.070Z",
-    "duration": 119607.13,
+    "startTime": "2026-12-02T10:09:40.069Z",
+    "duration": 117232.111,
     "expected": 18,
     "skipped": 0,
     "unexpected": 0,

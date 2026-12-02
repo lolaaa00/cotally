@@ -2,23 +2,23 @@
   "status": "PASS",
   "provider": "GitHub Actions",
   "workflow": "CI",
-  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46646710135",
-  "runId": 46646710135,
+  "runUrl": "https://github.com/lolaaa00/cotally/actions/runs/46766563594",
+  "runId": 46766563594,
   "attempt": 1,
   "event": "push",
   "branch": "main",
-  "headSha": "70706e814317b97cd21e087baf4fad7285619131",
+  "headSha": "231d4a9b9e45fc3ce9edfe2909a157f1c2b78655",
   "conclusion": "success",
-  "startedAt": "2026-12-01T12:29:55Z",
-  "completedAt": "2026-12-01T12:33:49Z",
+  "startedAt": "2026-12-01T23:06:38Z",
+  "completedAt": "2026-12-01T23:16:30Z",
   "jobs": {
-    "quality (ubuntu-latest)": "success",
-    "quality (windows-latest)": "success",
+    "e2e (ubuntu, local chain)": "success",
     "quality (macos-latest)": "success",
     "contracts + security (ubuntu)": "success",
-    "e2e (ubuntu, local chain)": "success",
+    "quality (ubuntu-latest)": "success",
+    "quality (windows-latest)": "success",
     "release preflight (no secrets)": "success"
   },
-  "notes": "Run on the evidence commit for 24316c3 (code identical to 24316c3). The release preflight job succeeds when it produces its report; it does not mean every release gate passed (the external review gate is BLOCKED).",
-  "recordedAt": "2026-12-01"
+  "notes": "Run on 231d4a9 (ws pinned to 8.23.0 for GHSA-37g9-w4hg-h9qr). The earlier run on b8da6e0 (46760648603) failed on npm audit before this fix. The release preflight job succeeds when it produces its report; it does not mean every release gate passed (at 231d4a9 the external review gate was STALE; it is now an owner acceptance of the unreviewed lockfile change, reported as waived, not passed).",
+  "recordedAt": "2026-12-02"
 }
